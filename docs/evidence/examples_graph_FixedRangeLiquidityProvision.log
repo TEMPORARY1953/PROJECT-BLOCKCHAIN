@@ -1,0 +1,81 @@
+{
+  "status": "found",
+  "symbol": {
+    "uid": "Class:fractal/strategies/fixed_range_liquidity_provision.py:FixedRangeLiquidityProvision",
+    "name": "FixedRangeLiquidityProvision",
+    "kind": "Class",
+    "filePath": "fractal/strategies/fixed_range_liquidity_provision.py",
+    "startLine": 35,
+    "endLine": 148
+  },
+  "epistemic": "lower-bound",
+  "boundaries": [
+    "BaseStrategy is an interface with 34 implementations; callers that bind via the interface (e.g. a DI container or dynamic dispatch) are not traced to the concrete symbol — actual impact may be higher."
+  ],
+  "causes": {
+    "scopeExtractionFiles": 0,
+    "receiverTyping": 0,
+    "dispatchBoundary": 34,
+    "externalBoundary": 0,
+    "undecidedSatisfaction": 0,
+    "callableValueReferences": 0
+  },
+  "incoming": {
+    "imports": [
+      {
+        "uid": "File:fractal/strategies/__init__.py",
+        "name": "__init__.py",
+        "filePath": "fractal/strategies/__init__.py"
+      }
+    ]
+  },
+  "outgoing": {
+    "extends": [
+      {
+        "uid": "Class:fractal/core/base/strategy/strategy.py:BaseStrategy",
+        "name": "BaseStrategy",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      }
+    ],
+    "method_overrides": [
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy.predict#0",
+        "name": "predict",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      },
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy.set_up#0",
+        "name": "set_up",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      }
+    ],
+    "has_method": [
+      {
+        "uid": "Method:fractal/strategies/fixed_range_liquidity_provision.py:FixedRangeLiquidityProvision.__init__",
+        "name": "__init__",
+        "filePath": "fractal/strategies/fixed_range_liquidity_provision.py"
+      },
+      {
+        "uid": "Method:fractal/strategies/fixed_range_liquidity_provision.py:FixedRangeLiquidityProvision._exact_pair_mode#0",
+        "name": "_exact_pair_mode",
+        "filePath": "fractal/strategies/fixed_range_liquidity_provision.py"
+      },
+      {
+        "uid": "Method:fractal/strategies/fixed_range_liquidity_provision.py:FixedRangeLiquidityProvision.predict#0",
+        "name": "predict",
+        "filePath": "fractal/strategies/fixed_range_liquidity_provision.py"
+      },
+      {
+        "uid": "Method:fractal/strategies/fixed_range_liquidity_provision.py:FixedRangeLiquidityProvision.set_up#0",
+        "name": "set_up",
+        "filePath": "fractal/strategies/fixed_range_liquidity_provision.py"
+      }
+    ]
+  },
+  "processes": []
+}
+
+STDERR:
+
+  GitNexus Context (1.6.12)
+{"level":40,"time":1796553789007,"name":"gitnexus","msg":"GitNexus: FTS extension unavailable; continuing without FTS features. load-only policy (no install attempted); LOAD fts failed: Binder exception: Extension: fts is an official extension and has not been installed. You can install it by: install fts."}

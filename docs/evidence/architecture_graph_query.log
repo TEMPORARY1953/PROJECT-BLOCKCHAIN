@@ -1,0 +1,20 @@
+{
+  "processes": [],
+  "process_symbols": [],
+  "definitions": [],
+  "timing": {
+    "bm25": 0.9,
+    "vector": 4.1,
+    "merge": 0,
+    "symbol_lookup": 0,
+    "ranking": 0,
+    "formatting": 0,
+    "wall": 5.7
+  },
+  "warning": "FTS extension failed to load — keyword search degraded (load-only policy (no install attempted); LOAD fts failed: Binder exception: Extension: fts is an official extension and has not been installed. You can install it by: install fts). Run `gitnexus doctor` for details, then `gitnexus analyze --repair-fts` with network access to reinstall. (resolved: fractal-defi/branch:main, indexed 2026-12-06T10:27:56.182Z)"
+}
+
+STDERR:
+
+  GitNexus Query (1.6.12)
+{"level":40,"time":1796553034624,"name":"gitnexus","msg":"GitNexus: FTS extension unavailable; continuing without FTS features. load-only policy (no install attempted); LOAD fts failed: Binder exception: Extension: fts is an official extension and has not been installed. You can install it by: install fts."}

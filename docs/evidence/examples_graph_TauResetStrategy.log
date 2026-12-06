@@ -1,0 +1,145 @@
+{
+  "status": "found",
+  "symbol": {
+    "uid": "Class:fractal/strategies/tau_reset_strategy.py:TauResetStrategy",
+    "name": "TauResetStrategy",
+    "kind": "Class",
+    "filePath": "fractal/strategies/tau_reset_strategy.py",
+    "startLine": 36,
+    "endLine": 183
+  },
+  "epistemic": "lower-bound",
+  "boundaries": [
+    "BaseStrategy is an interface with 34 implementations; callers that bind via the interface (e.g. a DI container or dynamic dispatch) are not traced to the concrete symbol — actual impact may be higher."
+  ],
+  "causes": {
+    "scopeExtractionFiles": 0,
+    "receiverTyping": 0,
+    "dispatchBoundary": 34,
+    "externalBoundary": 0,
+    "undecidedSatisfaction": 0,
+    "callableValueReferences": 0
+  },
+  "incoming": {
+    "extends": [
+      {
+        "uid": "Class:tests/core/test_strategies_config_lock_ins.py:_Probe",
+        "name": "_Probe",
+        "filePath": "tests/core/test_strategies_config_lock_ins.py"
+      }
+    ],
+    "imports": [
+      {
+        "uid": "File:examples/tau_reset/backtest.py",
+        "name": "backtest.py",
+        "filePath": "examples/tau_reset/backtest.py"
+      },
+      {
+        "uid": "File:fractal/strategies/__init__.py",
+        "name": "__init__.py",
+        "filePath": "fractal/strategies/__init__.py"
+      },
+      {
+        "uid": "File:scripts/smoke/imports.py",
+        "name": "imports.py",
+        "filePath": "scripts/smoke/imports.py"
+      },
+      {
+        "uid": "File:tests/core/invariant_testing/test_tau_reset_invariants.py",
+        "name": "test_tau_reset_invariants.py",
+        "filePath": "tests/core/invariant_testing/test_tau_reset_invariants.py"
+      },
+      {
+        "uid": "File:tests/core/test_strategies_config_lock_ins.py",
+        "name": "test_strategies_config_lock_ins.py",
+        "filePath": "tests/core/test_strategies_config_lock_ins.py"
+      },
+      {
+        "uid": "File:tests/core/test_tau_reset_real_data.py",
+        "name": "test_tau_reset_real_data.py",
+        "filePath": "tests/core/test_tau_reset_real_data.py"
+      },
+      {
+        "uid": "File:tests/mlflow_tests/scripts/run_tau_reset_pipeline.py",
+        "name": "run_tau_reset_pipeline.py",
+        "filePath": "tests/mlflow_tests/scripts/run_tau_reset_pipeline.py"
+      },
+      {
+        "uid": "File:tests/mlflow_tests/scripts/run_tau_reset_single.py",
+        "name": "run_tau_reset_single.py",
+        "filePath": "tests/mlflow_tests/scripts/run_tau_reset_single.py"
+      }
+    ]
+  },
+  "outgoing": {
+    "extends": [
+      {
+        "uid": "Class:fractal/core/base/strategy/strategy.py:BaseStrategy",
+        "name": "BaseStrategy",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      }
+    ],
+    "method_overrides": [
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy.predict#0",
+        "name": "predict",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      },
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy.set_up#0",
+        "name": "set_up",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      }
+    ],
+    "has_method": [
+      {
+        "uid": "Method:fractal/strategies/tau_reset_strategy.py:TauResetStrategy.__init__",
+        "name": "__init__",
+        "filePath": "fractal/strategies/tau_reset_strategy.py"
+      },
+      {
+        "uid": "Method:fractal/strategies/tau_reset_strategy.py:TauResetStrategy._deposit_to_lp#0",
+        "name": "_deposit_to_lp",
+        "filePath": "fractal/strategies/tau_reset_strategy.py"
+      },
+      {
+        "uid": "Method:fractal/strategies/tau_reset_strategy.py:TauResetStrategy._rebalance#0",
+        "name": "_rebalance",
+        "filePath": "fractal/strategies/tau_reset_strategy.py"
+      },
+      {
+        "uid": "Method:fractal/strategies/tau_reset_strategy.py:TauResetStrategy.predict#0",
+        "name": "predict",
+        "filePath": "fractal/strategies/tau_reset_strategy.py"
+      },
+      {
+        "uid": "Method:fractal/strategies/tau_reset_strategy.py:TauResetStrategy.set_up#0",
+        "name": "set_up",
+        "filePath": "fractal/strategies/tau_reset_strategy.py"
+      }
+    ],
+    "has_property": [
+      {
+        "uid": "Property:fractal/strategies/tau_reset_strategy.py:TauResetStrategy.tick_spacing",
+        "name": "tick_spacing",
+        "filePath": "fractal/strategies/tau_reset_strategy.py"
+      },
+      {
+        "uid": "Property:fractal/strategies/tau_reset_strategy.py:TauResetStrategy.token0_decimals",
+        "name": "token0_decimals",
+        "filePath": "fractal/strategies/tau_reset_strategy.py"
+      },
+      {
+        "uid": "Property:fractal/strategies/tau_reset_strategy.py:TauResetStrategy.token1_decimals",
+        "name": "token1_decimals",
+        "filePath": "fractal/strategies/tau_reset_strategy.py"
+      }
+    ]
+  },
+  "processes": []
+}
+
+STDERR:
+
+  GitNexus Context (1.6.12)
+{"level":40,"time":1796553788290,"name":"gitnexus","msg":"GitNexus: FTS extension unavailable; continuing without FTS features. load-only policy (no install attempted); LOAD fts failed: Binder exception: Extension: fts is an official extension and has not been installed. You can install it by: install fts."}

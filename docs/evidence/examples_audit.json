@@ -1,0 +1,1324 @@
+{
+  "checked_at_utc": "2026-12-06T10:43:09.273534+00:00",
+  "commit": "5a2812054f9fba669c6c829f9d8b4b9ed7cc0586",
+  "scope": "AST inventory, source imports, existing constructors and synthetic helper only; no historical runs, model training, grids or paid LLM calls",
+  "example_directories": [
+    {
+      "path": "examples/agentic_trader",
+      "python_files": 5,
+      "notebooks": [],
+      "readme_exists": true
+    },
+    {
+      "path": "examples/basis",
+      "python_files": 2,
+      "notebooks": [],
+      "readme_exists": false
+    },
+    {
+      "path": "examples/dex_replication_backtest",
+      "python_files": 4,
+      "notebooks": [],
+      "readme_exists": true
+    },
+    {
+      "path": "examples/holder",
+      "python_files": 3,
+      "notebooks": [],
+      "readme_exists": false
+    },
+    {
+      "path": "examples/ml_funding_rate_forecasting",
+      "python_files": 4,
+      "notebooks": [
+        "examples/ml_funding_rate_forecasting/notebooks/baseline_research.ipynb"
+      ],
+      "readme_exists": true
+    },
+    {
+      "path": "examples/morpho_supply",
+      "python_files": 5,
+      "notebooks": [],
+      "readme_exists": true
+    },
+    {
+      "path": "examples/pendle_pt_backtests",
+      "python_files": 4,
+      "notebooks": [],
+      "readme_exists": true
+    },
+    {
+      "path": "examples/quick_start",
+      "python_files": 1,
+      "notebooks": [
+        "examples/quick_start/quick_start.ipynb"
+      ],
+      "readme_exists": false
+    },
+    {
+      "path": "examples/susde_pt_carry",
+      "python_files": 3,
+      "notebooks": [
+        "examples/susde_pt_carry/analysis.ipynb"
+      ],
+      "readme_exists": true
+    },
+    {
+      "path": "examples/tau_reset",
+      "python_files": 2,
+      "notebooks": [],
+      "readme_exists": false
+    }
+  ],
+  "python_file_count": 47,
+  "source_inventory": [
+    {
+      "path": "examples/agentic_trader/backtest.py",
+      "sha256": "81427001e32fd2f358efb88420f1b1aa49fe9f887185bcb7ade0d3c65fe0871f",
+      "classes": [
+        {
+          "name": "AgentTradingStrategyParams",
+          "line": 21,
+          "bases": [
+            "BaseStrategyParams"
+          ]
+        },
+        {
+          "name": "AgentTradingStrategy",
+          "line": 28,
+          "bases": [
+            "BaseStrategy[AgentTradingStrategyParams]"
+          ]
+        }
+      ],
+      "imports": [
+        "import time",
+        "from dataclasses import dataclass",
+        "from datetime import datetime, timezone",
+        "from agents import Agent, Runner, function_tool",
+        "from openai_agent import AgentAction, create_agent",
+        "from prompts import NEUTRAL_PROMPT",
+        "from fractal.core.base import Action, ActionToTake, BaseStrategy, BaseStrategyParams, NamedEntity, Observation",
+        "from fractal.core.base.observations import ObservationsStorage, SQLiteObservationsStorage",
+        "from fractal.core.entities.simple.spot import SimpleSpotExchange, SimpleSpotExchangeGlobalState, SimpleSpotExchangeInternalState",
+        "from fractal.loaders import LoaderType",
+        "from fractal.loaders.binance import BinanceKlinesLoader"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/agentic_trader/dashboard.py",
+      "sha256": "4541b82a481d62443ee5326b4688b84169c34fa50e23a8d7cb1ba48c3c53d692",
+      "classes": [],
+      "imports": [
+        "import re",
+        "import textwrap",
+        "from datetime import datetime",
+        "import dash",
+        "import pandas as pd",
+        "import plotly.graph_objects as go",
+        "from dash import dcc, html"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/agentic_trader/grid.py",
+      "sha256": "547322062af5ed38424945a29346c0ad16504586c4d529459ff02e79af28f24b",
+      "classes": [],
+      "imports": [
+        "import sys",
+        "import warnings",
+        "from pathlib import Path",
+        "from datetime import datetime",
+        "from prompts import BEARISH_PROMPT, BULLISH_PROMPT, NEUTRAL_PROMPT",
+        "from sklearn.model_selection import ParameterGrid",
+        "from examples.agentic_trader.backtest import AgentTradingStrategy",
+        "from fractal.core.base import Observation",
+        "from fractal.core.base.observations import SQLiteObservationsStorage",
+        "from fractal.core.entities.simple.spot import SimpleSpotExchangeGlobalState",
+        "from fractal.core.pipeline import DefaultPipeline, ExperimentConfig, MLflowConfig",
+        "from fractal.loaders import LoaderType",
+        "from fractal.loaders.binance import BinanceKlinesLoader"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/agentic_trader/openai_agent.py",
+      "sha256": "9be149b49c76c0e8c0da1062be78284f16c8cbaec6a170e00460cc1c18dd7cad",
+      "classes": [
+        {
+          "name": "AgentAction",
+          "line": 6,
+          "bases": [
+            "BaseModel"
+          ]
+        }
+      ],
+      "imports": [
+        "from agents import Agent",
+        "from pydantic import BaseModel"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "examples/agentic_trader/prompts.py",
+      "sha256": "7b873a6825bda611aebbdbbbee2b9d0d2de6d53b2e5dcb387f32af0d2a459cd3",
+      "classes": [],
+      "imports": [],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "examples/basis/backtest.py",
+      "sha256": "39e4f193043f60b10487ffde2a9b436fdfb6eec5c037cf59efe8f08cab268601",
+      "classes": [],
+      "imports": [
+        "from datetime import datetime, timezone",
+        "import pandas as pd",
+        "from fractal.core.base import Observation",
+        "from fractal.core.entities import HyperliquidGlobalState, UniswapV3LPGlobalState",
+        "from fractal.loaders.base_loader import LoaderType",
+        "from fractal.loaders.binance import BinanceFundingLoader, BinancePriceLoader",
+        "from fractal.loaders.hyperliquid import HyperliquidFundingRatesLoader, HyperliquidPerpsPricesLoader",
+        "from fractal.loaders.structs import PriceHistory, RateHistory",
+        "from fractal.strategies.hyperliquid_basis import HyperliquidBasis, HyperliquidBasisParams"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/basis/grid.py",
+      "sha256": "f81b387cc04a220e4c89b7cca3a4dd30dd56912c0be2184377d9ff5b5afcb17f",
+      "classes": [],
+      "imports": [
+        "import os",
+        "import warnings",
+        "from datetime import datetime, timezone",
+        "import numpy as np",
+        "from backtest import build_observations",
+        "from sklearn.model_selection import ParameterGrid",
+        "from fractal.core.pipeline import DefaultPipeline, ExperimentConfig, MLflowConfig",
+        "from fractal.strategies.hyperliquid_basis import HyperliquidBasis"
+      ],
+      "getenv_variable_names_only": [
+        "AWS_ACCESS_KEY_ID",
+        "AWS_SECRET_ACCESS_KEY",
+        "MLFLOW_URI"
+      ],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/dex_replication_backtest/backtest.py",
+      "sha256": "f8699e097cd7afa3506ee42005c4091f4d682e2a9796f1bc1fbf67318442dd0a",
+      "classes": [],
+      "imports": [
+        "import os",
+        "import time",
+        "import pandas as pd",
+        "from helpers import anchor_first_bar, append_head_bar, build_observations, get_w3, load_positions, position_ground_truth, to_notional_frame",
+        "from fractal.core.entities import UniswapV3LPEntity",
+        "from fractal.loaders.base_loader import LoaderType",
+        "from fractal.loaders.thegraph.uniswap_v3 import UniswapV3BasePoolHourDataLoader",
+        "from fractal.strategies import FixedRangeLiquidityProvision, FixedRangeLiquidityProvisionParams"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/dex_replication_backtest/helpers.py",
+      "sha256": "268d62381dabc3abd59125cf541c05a47c7c52ba49add2525119dcc3cebb6431",
+      "classes": [],
+      "imports": [
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import pandas as pd",
+        "from web3 import Web3",
+        "from fractal.core.base import Observation",
+        "from fractal.core.entities import UniswapV3LPGlobalState"
+      ],
+      "getenv_variable_names_only": [
+        "BASE_RPC_URL"
+      ],
+      "has_main_guard": false
+    },
+    {
+      "path": "examples/dex_replication_backtest/methods_grid_backtests.py",
+      "sha256": "a82122d62fb68d0c69e4e4b3d6b7235e32788cf794dfb9f6bbb992287d66766b",
+      "classes": [],
+      "imports": [
+        "import os",
+        "import time",
+        "import pandas as pd",
+        "from backtest import RESULTS_DIR, load_replication_data, run_replication",
+        "from helpers import get_w3, load_positions",
+        "from fractal.core.entities import UniswapV3LPEntity",
+        "from fractal.core.entities.models.uniswap_v3_fees import get_liquidity_delta",
+        "from fractal.loaders import LoaderType, UniswapV3SwapsLoader"
+      ],
+      "getenv_variable_names_only": [
+        "BASE_RPC_URL"
+      ],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/dex_replication_backtest/plot_methods_grid.py",
+      "sha256": "d6c0e379d58cab00403db355a2cbfdbe26a1cf471f45b934ee925b63bdceca3f",
+      "classes": [],
+      "imports": [
+        "from __future__ import annotations",
+        "import sys",
+        "from pathlib import Path",
+        "import matplotlib.pyplot as plt",
+        "import pandas as pd"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/holder/binance_entity.py",
+      "sha256": "0a6c551de06c8d9375ecd65891c83f8069bae43666216a708bfe68fa191932b9",
+      "classes": [
+        {
+          "name": "BinanceGlobalState",
+          "line": 8,
+          "bases": [
+            "GlobalState"
+          ]
+        },
+        {
+          "name": "BinanceInternalState",
+          "line": 13,
+          "bases": [
+            "BaseSpotInternalState"
+          ]
+        },
+        {
+          "name": "BinanceSpot",
+          "line": 18,
+          "bases": [
+            "BaseSpotEntity"
+          ]
+        }
+      ],
+      "imports": [
+        "from dataclasses import dataclass",
+        "from fractal.core.base import GlobalState",
+        "from fractal.core.entities import BaseSpotEntity, BaseSpotInternalState"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "examples/holder/holder_pipeline.py",
+      "sha256": "a8fe836387bfa9313f17feabe1932b39fbf31f0aaa078ee970a6e6013aec5117",
+      "classes": [],
+      "imports": [
+        "import warnings",
+        "import numpy as np",
+        "from binance_entity import BinanceGlobalState",
+        "from holder_strategy import BinanceHodlerStrategy",
+        "from sklearn.model_selection import ParameterGrid",
+        "from fractal.core.base import Observation",
+        "from fractal.core.pipeline import DefaultPipeline, ExperimentConfig, MLflowConfig",
+        "from fractal.loaders import BinanceDayPriceLoader, LoaderType"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/holder/holder_strategy.py",
+      "sha256": "1d348615d71d5d6133ec9d9707e4bcb775111b296fbb9c7cb1fefbf266591166",
+      "classes": [
+        {
+          "name": "HolderStrategyParams",
+          "line": 11,
+          "bases": [
+            "BaseStrategyParams"
+          ]
+        },
+        {
+          "name": "HodlerStrategy",
+          "line": 18,
+          "bases": [
+            "BaseStrategy[HolderStrategyParams]"
+          ]
+        },
+        {
+          "name": "BinanceHodlerStrategy",
+          "line": 60,
+          "bases": [
+            "HodlerStrategy"
+          ]
+        }
+      ],
+      "imports": [
+        "from dataclasses import dataclass",
+        "from binance_entity import BinanceGlobalState, BinanceSpot",
+        "from fractal.core.base import Action, ActionToTake, BaseStrategy, BaseStrategyParams, NamedEntity, Observation",
+        "from fractal.core.entities import BaseSpotEntity",
+        "from fractal.loaders import BinanceDayPriceLoader, LoaderType"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/ml_funding_rate_forecasting/utils/create_features.py",
+      "sha256": "840cafb49c8b4fec9af85cfaaf290d97444be3d5113eadd0d1016e0698e8b9ab",
+      "classes": [],
+      "imports": [
+        "import numpy as np",
+        "import pandas as pd",
+        "from scipy.stats import linregress",
+        "from statsmodels.tsa.stattools import acf"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "examples/ml_funding_rate_forecasting/utils/get_data.py",
+      "sha256": "44648000483af93ab65f2f0dcab13c3b09168962d206a3ff10350aba1fc71110",
+      "classes": [],
+      "imports": [
+        "import pandas as pd",
+        "import requests",
+        "from tqdm import tqdm",
+        "from fractal.loaders.base_loader import LoaderType",
+        "from fractal.loaders.binance import BinanceFundingLoader, BinancePriceLoader, BinanceSpotPriceLoader"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "examples/ml_funding_rate_forecasting/utils/metrics.py",
+      "sha256": "037ef94af0e7929bf63a6d433aff19e843d7325ad88e3bcb1d8704fe6e8d9b2b",
+      "classes": [],
+      "imports": [
+        "import numpy as np"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "examples/ml_funding_rate_forecasting/utils/process_data.py",
+      "sha256": "ee070a0af841e27fe458dbfb2e18155e3267b4b35b96a94dda10dacfd08c154d",
+      "classes": [],
+      "imports": [
+        "import glob",
+        "import pandas as pd"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "examples/morpho_supply/backtest.py",
+      "sha256": "dddaa962e13b06a746546756687ea116eaf894befe7241bcb0c6b10dd6105323",
+      "classes": [],
+      "imports": [
+        "import argparse",
+        "import json",
+        "import os",
+        "from datetime import datetime, timedelta, timezone",
+        "from helpers import CASH_NAME, DEFAULT_GAS_USD_PER_LEG, GAS_USD_BY_CHAIN, load_panels, load_registry, observations, select, static_reference_apy",
+        "from fractal.core.entities.simple.spot import SimpleSpotExchange",
+        "from fractal.strategies.morpho_supply_allocation import MorphoSupplyAllocationParams, MorphoSupplyAllocationStrategy",
+        "from fractal.strategies.morpho_supply_rotation import MorphoSupplyRotationParams, MorphoSupplyRotationStrategy"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/morpho_supply/baude_replication.py",
+      "sha256": "b1ff6327b15f3f2ee8b3267a27efd4cd5b206505ac50e08537618f726af01d5e",
+      "classes": [],
+      "imports": [
+        "import argparse",
+        "import os",
+        "from datetime import datetime, timedelta, timezone",
+        "import pandas as pd",
+        "from helpers import CASH_NAME, DEFAULT_GAS_USD_PER_LEG, GAS_USD_BY_CHAIN, MarketPanel, load_panels, load_registry, observations, select",
+        "from fractal.core.entities.simple.spot import SimpleSpotExchange",
+        "from fractal.loaders.morpho_markets import MorphoMarketListing",
+        "from fractal.strategies.morpho_supply_allocation import MorphoSupplyAllocationParams, MorphoSupplyAllocationStrategy"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/morpho_supply/discover.py",
+      "sha256": "1fbbb28317d9975e8cca5a79c2085c24360f42c9a4b1208abd5e2c7a62b9c0fd",
+      "classes": [],
+      "imports": [
+        "import argparse",
+        "import dataclasses",
+        "import os",
+        "import pandas as pd",
+        "from fractal.loaders.morpho_markets import MorphoMarketListing, MorphoMarketsLoader, discover_chains"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/morpho_supply/helpers.py",
+      "sha256": "be3abd9e507574e0e79ed98c99c449a766478c224eaa1c1063c9099e249e07b3",
+      "classes": [
+        {
+          "name": "MarketPanel",
+          "line": 45,
+          "bases": []
+        }
+      ],
+      "imports": [
+        "import dataclasses",
+        "import os",
+        "from dataclasses import dataclass",
+        "import numpy as np",
+        "import pandas as pd",
+        "from fractal.core.base import Observation",
+        "from fractal.core.entities.protocols.morpho_supply import MorphoSupplyGlobalState",
+        "from fractal.core.entities.simple.spot import SimpleSpotExchangeGlobalState",
+        "from fractal.loaders.morpho import MorphoLoaderException, MorphoMarketLoader, get_market_info",
+        "from fractal.loaders.morpho_markets import MorphoMarketListing",
+        "from fractal.strategies.morpho_supply_rotation import market_entity_name"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "examples/morpho_supply/validate_formulas.py",
+      "sha256": "b186511e2f74657e4e333d7d3d6133db8b8dc500eaa8803ba4e8bbcedd15f210",
+      "classes": [],
+      "imports": [
+        "import json",
+        "import os",
+        "import sys",
+        "import numpy as np",
+        "import pandas as pd",
+        "from fractal.core.entities.models.morpho_math import adaptive_curve_borrow_apr, borrow_apy_from_per_second_rate, from_wad",
+        "from fractal.loaders._http import HttpClient",
+        "from fractal.loaders.morpho import graphql_query"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/pendle_pt_backtests/grid.py",
+      "sha256": "53a4a2bd29afdee2fb779ae45b136f2225d863532a09b6b9983a2d11fd5f08da",
+      "classes": [],
+      "imports": [
+        "import os",
+        "import sys",
+        "import warnings",
+        "from helpers import build_leveraged_frame, leveraged_observations, load_registry, window",
+        "from sklearn.model_selection import ParameterGrid",
+        "from fractal.core.pipeline import DefaultPipeline, ExperimentConfig, MLflowConfig",
+        "from fractal.strategies import MorphoLeveragedPT"
+      ],
+      "getenv_variable_names_only": [
+        "AWS_ACCESS_KEY_ID",
+        "AWS_SECRET_ACCESS_KEY",
+        "MLFLOW_URI"
+      ],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/pendle_pt_backtests/hedged_pt_backtest.py",
+      "sha256": "39e736205a43311de76f242ac9dab499d731af53676e629b11c7fa9b51f21c2b",
+      "classes": [],
+      "imports": [
+        "import os",
+        "import sys",
+        "import pandas as pd",
+        "from helpers import RESULTS_DIR, build_hedged_frame, hedged_observations, load_registry, window",
+        "from fractal.strategies import PerpHedgedPT, PerpHedgedPTParams"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/pendle_pt_backtests/helpers.py",
+      "sha256": "3bbbaca09c4b6cc6aef77404e5da5218b125625bf53850ee185594b0c7449003",
+      "classes": [],
+      "imports": [
+        "import json",
+        "import math",
+        "import os",
+        "from datetime import datetime, timedelta, timezone",
+        "import pandas as pd",
+        "from fractal.core.base import Observation",
+        "from fractal.core.base.strategy import StrategyResult",
+        "from fractal.core.entities import BorosGlobalState, HyperliquidGlobalState, MorphoGlobalState, PendlePTGlobalState",
+        "from fractal.core.entities.models.pendle_math import linear_discount_oracle_price",
+        "from fractal.loaders import BinanceFundingLoader, BinancePriceLoader, BorosMarketLoader, MorphoMarketLoader, PendleMarketLoader",
+        "from fractal.loaders.boros import get_market_info as boros_market_info",
+        "from fractal.loaders.pendle import get_market_info as pendle_market_info"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "examples/pendle_pt_backtests/leveraged_pt_backtest.py",
+      "sha256": "9b17a3d8971ac4a4f15a29f5ad7844bc74f1d1edabc6078ca674df61a70ac2b4",
+      "classes": [],
+      "imports": [
+        "import os",
+        "import sys",
+        "import pandas as pd",
+        "from helpers import RESULTS_DIR, build_leveraged_frame, leveraged_observations, leveraged_summary, load_registry, window",
+        "from fractal.strategies import MorphoLeveragedPT, MorphoLeveragedPTParams"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/quick_start/quick_start.py",
+      "sha256": "7f968841caebdcd3b970c30d1af09323b9f28849f450ec10332f03adfcda4902",
+      "classes": [
+        {
+          "name": "LendingParams",
+          "line": 38,
+          "bases": [
+            "BaseStrategyParams"
+          ]
+        },
+        {
+          "name": "PassiveLenderStrategy",
+          "line": 44,
+          "bases": [
+            "BaseStrategy[LendingParams]"
+          ]
+        }
+      ],
+      "imports": [
+        "from dataclasses import dataclass",
+        "from datetime import datetime, timedelta, timezone",
+        "from fractal.core.base import Action, ActionToTake, BaseStrategy, BaseStrategyParams, NamedEntity, Observation",
+        "from fractal.core.entities import SimpleLendingEntity, SimpleLendingGlobalState"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/susde_pt_carry/grid.py",
+      "sha256": "e1637c45ac9466677daf1213c14ca6f9e5c07782f3619d77ac6078b86be394c0",
+      "classes": [],
+      "imports": [
+        "import os",
+        "import sys",
+        "import warnings",
+        "from helpers import build_frame, load_registry, observations, window",
+        "from run import make_params",
+        "from sklearn.model_selection import ParameterGrid",
+        "from fractal.core.pipeline import DefaultPipeline, ExperimentConfig, MLflowConfig",
+        "from fractal.strategies import MorphoRateHedgedLeveragedPT"
+      ],
+      "getenv_variable_names_only": [
+        "AWS_ACCESS_KEY_ID",
+        "AWS_SECRET_ACCESS_KEY",
+        "MLFLOW_URI"
+      ],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/susde_pt_carry/helpers.py",
+      "sha256": "55da674ef6be8bc4c51935360eb9ec99dd20ad6a7ee6073261e86fd6d5474899",
+      "classes": [],
+      "imports": [
+        "import json",
+        "import math",
+        "import os",
+        "import sys",
+        "from datetime import datetime",
+        "from pathlib import Path",
+        "import pandas as pd",
+        "from examples.pendle_pt_backtests.helpers import build_leveraged_frame, sy_exchange_rate, window",
+        "from fractal.core.base import Observation",
+        "from fractal.core.base.strategy import StrategyResult",
+        "from fractal.core.entities import BorosGlobalState, MorphoGlobalState, PendlePTGlobalState",
+        "from fractal.loaders import BinanceFundingLoader, BinancePriceLoader, BorosMarketLoader",
+        "from fractal.loaders.boros import get_market_info as boros_market_info"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "examples/susde_pt_carry/run.py",
+      "sha256": "8cef50d42d96086e931217319aa96d277b16a718016c5b2c8f3a0a0d123717ba",
+      "classes": [],
+      "imports": [
+        "import os",
+        "import sys",
+        "import pandas as pd",
+        "from helpers import RESULTS_DIR, VARIANTS, build_frame, load_registry, observations, summarise, window",
+        "from fractal.strategies import MorphoRateHedgedLeveragedPT, MorphoRateHedgedLeveragedPTParams"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/tau_reset/backtest.py",
+      "sha256": "4f49ab31d759a9f31be65150eaa36f9f9526f8385c48e90582c48b9c669e4d6f",
+      "classes": [],
+      "imports": [
+        "import os",
+        "from datetime import datetime, timezone",
+        "import pandas as pd",
+        "from fractal.core.base import Observation",
+        "from fractal.core.entities import UniswapV3LPGlobalState",
+        "from fractal.loaders.base_loader import LoaderType",
+        "from fractal.loaders.binance import BinanceHourPriceLoader, BinanceMinutePriceLoader",
+        "from fractal.loaders.structs import PoolHistory, PriceHistory",
+        "from fractal.loaders.thegraph.uniswap_v3 import EthereumUniswapV3Loader, UniswapV3EthereumPoolHourDataLoader, UniswapV3EthereumPoolMinuteDataLoader",
+        "from fractal.strategies.tau_reset_strategy import TauResetParams, TauResetStrategy"
+      ],
+      "getenv_variable_names_only": [
+        "THE_GRAPH_API_KEY"
+      ],
+      "has_main_guard": true
+    },
+    {
+      "path": "examples/tau_reset/grid.py",
+      "sha256": "ec1e391843609ef2c08018f97ac7d2a2fb01aa4bc15abe5617c61473b37c343a",
+      "classes": [],
+      "imports": [
+        "import os",
+        "import sys",
+        "import warnings",
+        "from pathlib import Path",
+        "from datetime import datetime, timezone",
+        "import numpy as np",
+        "from sklearn.model_selection import ParameterGrid",
+        "from examples.tau_reset.backtest import THE_GRAPH_API_KEY, TauResetStrategy, build_observations",
+        "from fractal.core.pipeline import DefaultPipeline, ExperimentConfig, MLflowConfig"
+      ],
+      "getenv_variable_names_only": [
+        "AWS_ACCESS_KEY_ID",
+        "AWS_SECRET_ACCESS_KEY",
+        "MLFLOW_URI"
+      ],
+      "has_main_guard": true
+    },
+    {
+      "path": "fractal/strategies/__init__.py",
+      "sha256": "83170a803363098873db0a8dbf1eac6ddf421a1b4c60f698afaa2ea0d10537da",
+      "classes": [],
+      "imports": [
+        "from fractal.strategies.basis_trading_strategy import BasisTradingStrategy, BasisTradingStrategyHyperparams",
+        "from fractal.strategies.fixed_range_liquidity_provision import FixedRangeLiquidityProvision, FixedRangeLiquidityProvisionException, FixedRangeLiquidityProvisionParams",
+        "from fractal.strategies.hedged_pt import HedgedPTException, HedgedPTParams, HedgedPTStrategy",
+        "from fractal.strategies.leveraged_pt import LeveragedPTException, LeveragedPTParams, LeveragedPTStrategy",
+        "from fractal.strategies.morpho_leveraged_pt import MorphoLeveragedPT, MorphoLeveragedPTParams",
+        "from fractal.strategies.morpho_rate_hedged_leveraged_pt import MorphoRateHedgedLeveragedPT, MorphoRateHedgedLeveragedPTParams",
+        "from fractal.strategies.morpho_supply_allocation import MorphoSupplyAllocationParams, MorphoSupplyAllocationStrategy",
+        "from fractal.strategies.morpho_supply_common import MorphoSupplyBaseParams",
+        "from fractal.strategies.morpho_supply_rotation import MorphoSupplyRotationParams, MorphoSupplyRotationStrategy",
+        "from fractal.strategies.perp_hedged_pt import PerpHedgedPT, PerpHedgedPTParams",
+        "from fractal.strategies.rate_hedged_leveraged_pt import RateHedgedLeveragedPTParams, RateHedgedLeveragedPTStrategy",
+        "from fractal.strategies.tau_reset_strategy import TauResetParams, TauResetStrategy"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "fractal/strategies/basis_trading_strategy.py",
+      "sha256": "33e926932fb1abb2d3de4d872f5e4e62b1c51b7d90815ae9ad8bf4ba9c5e9290",
+      "classes": [
+        {
+          "name": "BasisTradingStrategyException",
+          "line": 8,
+          "bases": [
+            "Exception"
+          ]
+        },
+        {
+          "name": "BasisTradingStrategyHyperparams",
+          "line": 29,
+          "bases": [
+            "BaseStrategyParams"
+          ]
+        },
+        {
+          "name": "BasisTradingStrategy",
+          "line": 44,
+          "bases": [
+            "BaseStrategy[BasisTradingStrategyHyperparams]"
+          ]
+        }
+      ],
+      "imports": [
+        "import math",
+        "from dataclasses import dataclass",
+        "from fractal.core.base import Action, ActionToTake, BaseStrategy, BaseStrategyParams",
+        "from fractal.core.entities import BasePerpEntity, BaseSpotEntity"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "fractal/strategies/fixed_range_liquidity_provision.py",
+      "sha256": "68963f2382a97defab81239fc9689249046ff6f31aebdf9530856316382f022a",
+      "classes": [
+        {
+          "name": "FixedRangeLiquidityProvisionException",
+          "line": 7,
+          "bases": [
+            "Exception"
+          ]
+        },
+        {
+          "name": "FixedRangeLiquidityProvisionParams",
+          "line": 12,
+          "bases": [
+            "BaseStrategyParams"
+          ]
+        },
+        {
+          "name": "FixedRangeLiquidityProvision",
+          "line": 35,
+          "bases": [
+            "BaseStrategy[FixedRangeLiquidityProvisionParams]"
+          ]
+        }
+      ],
+      "imports": [
+        "from dataclasses import dataclass",
+        "from fractal.core.base import Action, ActionToTake, BaseStrategy, BaseStrategyParams, NamedEntity",
+        "from fractal.core.entities import UniswapV3LPConfig, UniswapV3LPEntity"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "fractal/strategies/hedged_pt.py",
+      "sha256": "25a680d53be2ce1e54e254ad12911d0bfaa8225b936f5a030a40766e64003eac",
+      "classes": [
+        {
+          "name": "HedgedPTException",
+          "line": 35,
+          "bases": [
+            "Exception"
+          ]
+        },
+        {
+          "name": "_Once",
+          "line": 39,
+          "bases": []
+        },
+        {
+          "name": "HedgedPTParams",
+          "line": 53,
+          "bases": [
+            "BaseStrategyParams"
+          ]
+        },
+        {
+          "name": "HedgedPTStrategy",
+          "line": 80,
+          "bases": [
+            "BaseStrategy[HedgedPTParams]"
+          ]
+        }
+      ],
+      "imports": [
+        "from collections.abc import Callable",
+        "from dataclasses import dataclass",
+        "from fractal.core.base import Action, ActionToTake, BaseStrategy, BaseStrategyParams",
+        "from fractal.core.base.time import SECONDS_PER_DAY",
+        "from fractal.core.entities import BasePerpEntity, BorosEntity, PendlePTEntity"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "fractal/strategies/hyperliquid_basis.py",
+      "sha256": "47beaa9bc64e36d449e44f10661ce3a084e06b91b05f4e1d62037229cc631baf",
+      "classes": [
+        {
+          "name": "HyperliquidBasisParams",
+          "line": 9,
+          "bases": [
+            "BasisTradingStrategyHyperparams"
+          ]
+        },
+        {
+          "name": "HyperliquidBasis",
+          "line": 22,
+          "bases": [
+            "BasisTradingStrategy"
+          ]
+        }
+      ],
+      "imports": [
+        "from dataclasses import dataclass",
+        "from fractal.core.base.strategy import NamedEntity",
+        "from fractal.core.entities import HyperliquidEntity, UniswapV3SpotEntity",
+        "from fractal.strategies.basis_trading_strategy import BasisTradingStrategy, BasisTradingStrategyHyperparams"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "fractal/strategies/leveraged_pt.py",
+      "sha256": "ad46d13df911e5f754a081c7062316472f7248fd4d7f26095afd9173118d3256",
+      "classes": [
+        {
+          "name": "LeveragedPTException",
+          "line": 42,
+          "bases": [
+            "Exception"
+          ]
+        },
+        {
+          "name": "_Once",
+          "line": 46,
+          "bases": []
+        },
+        {
+          "name": "LeveragedPTParams",
+          "line": 87,
+          "bases": [
+            "BaseStrategyParams"
+          ]
+        },
+        {
+          "name": "LeveragedPTStrategy",
+          "line": 130,
+          "bases": [
+            "BaseStrategy[LeveragedPTParams]"
+          ]
+        }
+      ],
+      "imports": [
+        "import math",
+        "from collections import deque",
+        "from collections.abc import Callable",
+        "from dataclasses import dataclass",
+        "from fractal.core.base import Action, ActionToTake, BaseStrategy, BaseStrategyParams",
+        "from fractal.core.base.time import SECONDS_PER_DAY",
+        "from fractal.core.entities import BaseLendingEntity, PendlePTEntity"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "fractal/strategies/morpho_leveraged_pt.py",
+      "sha256": "b54028b080b34a8122daa2967e2d1af2d0b14e217e6776d9437949f8a6cbb2b6",
+      "classes": [
+        {
+          "name": "MorphoLeveragedPTParams",
+          "line": 10,
+          "bases": [
+            "LeveragedPTParams"
+          ]
+        },
+        {
+          "name": "MorphoLeveragedPT",
+          "line": 24,
+          "bases": [
+            "LeveragedPTStrategy"
+          ]
+        }
+      ],
+      "imports": [
+        "from dataclasses import dataclass",
+        "from fractal.core.base.strategy import NamedEntity",
+        "from fractal.core.entities import MorphoEntity, PendlePTConfig, PendlePTEntity",
+        "from fractal.strategies.leveraged_pt import LeveragedPTParams, LeveragedPTStrategy"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "fractal/strategies/morpho_rate_hedged_leveraged_pt.py",
+      "sha256": "5dbb8224332a81f47cf216476fc26bee8278f967c89e43408753293f84b2c181",
+      "classes": [
+        {
+          "name": "MorphoRateHedgedLeveragedPTParams",
+          "line": 11,
+          "bases": [
+            "RateHedgedLeveragedPTParams",
+            "MorphoLeveragedPTParams"
+          ]
+        },
+        {
+          "name": "MorphoRateHedgedLeveragedPT",
+          "line": 23,
+          "bases": [
+            "RateHedgedLeveragedPTStrategy",
+            "MorphoLeveragedPT"
+          ]
+        }
+      ],
+      "imports": [
+        "from dataclasses import dataclass",
+        "from fractal.core.base.strategy import NamedEntity",
+        "from fractal.core.entities import BorosEntity",
+        "from fractal.strategies.morpho_leveraged_pt import MorphoLeveragedPT, MorphoLeveragedPTParams",
+        "from fractal.strategies.rate_hedged_leveraged_pt import RateHedgedLeveragedPTParams, RateHedgedLeveragedPTStrategy"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "fractal/strategies/morpho_supply_allocation.py",
+      "sha256": "0989d90188b04e00173f122a1fd6a9b4ef5e1559a3e704aadb35715a4bbd85bf",
+      "classes": [
+        {
+          "name": "MorphoSupplyAllocationParams",
+          "line": 80,
+          "bases": [
+            "MorphoSupplyBaseParams"
+          ]
+        },
+        {
+          "name": "MorphoSupplyAllocationStrategy",
+          "line": 108,
+          "bases": [
+            "BaseStrategy[MorphoSupplyAllocationParams]"
+          ]
+        }
+      ],
+      "imports": [
+        "import math",
+        "from collections import deque",
+        "from collections.abc import Sequence",
+        "from dataclasses import dataclass, fields",
+        "import numpy as np",
+        "from fractal.core.base.entity import BaseEntity",
+        "from fractal.core.base.strategy import ActionToTake, BaseStrategy, NamedEntity",
+        "from fractal.core.entities.protocols.morpho_supply import MorphoSupplyGlobalState",
+        "from fractal.loaders.morpho_markets import MorphoMarketListing",
+        "from fractal.strategies.morpho_supply_common import MorphoSupplyBaseParams, build_supply_entity, is_selectable, market_entity_name, validate_common_params"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "fractal/strategies/morpho_supply_common.py",
+      "sha256": "48d8d3237fb58e6414c07ba486b5056456f91651e229727e09e90941360764b7",
+      "classes": [
+        {
+          "name": "MorphoSupplyBaseParams",
+          "line": 82,
+          "bases": [
+            "BaseStrategyParams"
+          ]
+        }
+      ],
+      "imports": [
+        "import math",
+        "from dataclasses import dataclass, field",
+        "from fractal.core.base.strategy import BaseStrategyParams",
+        "from fractal.core.base.time import SECONDS_PER_YEAR",
+        "from fractal.core.entities.protocols.morpho_supply import MorphoSupplyEntity",
+        "from fractal.loaders.morpho_markets import MorphoMarketListing"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "fractal/strategies/morpho_supply_rotation.py",
+      "sha256": "fbfd552447b6ce6d7f0d9ca015fc605b27e97061adb334603937f217c18ecddd",
+      "classes": [
+        {
+          "name": "MorphoSupplyRotationParams",
+          "line": 46,
+          "bases": [
+            "MorphoSupplyBaseParams"
+          ]
+        },
+        {
+          "name": "MorphoSupplyRotationStrategy",
+          "line": 75,
+          "bases": [
+            "BaseStrategy[MorphoSupplyRotationParams]"
+          ]
+        }
+      ],
+      "imports": [
+        "import math",
+        "from collections import deque",
+        "from collections.abc import Sequence",
+        "from dataclasses import dataclass",
+        "from fractal.core.base.entity import BaseEntity",
+        "from fractal.core.base.strategy import ActionToTake, BaseStrategy, NamedEntity",
+        "from fractal.loaders.morpho_markets import MorphoMarketListing",
+        "from fractal.strategies.morpho_supply_common import MorphoSupplyBaseParams, build_supply_entity, is_selectable, market_entity_name, validate_common_params"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "fractal/strategies/perp_hedged_pt.py",
+      "sha256": "d495b5f1d1dd420f7132e854dd7a29e975a27b02cefce2e18a183558658eb87e",
+      "classes": [
+        {
+          "name": "PerpHedgedPTParams",
+          "line": 12,
+          "bases": [
+            "HedgedPTParams"
+          ]
+        },
+        {
+          "name": "PerpHedgedPT",
+          "line": 35,
+          "bases": [
+            "HedgedPTStrategy"
+          ]
+        }
+      ],
+      "imports": [
+        "from dataclasses import dataclass",
+        "from fractal.core.base.strategy import NamedEntity",
+        "from fractal.core.entities import BorosEntity, HyperliquidEntity, PendlePTConfig, PendlePTEntity, SimplePerpEntity",
+        "from fractal.strategies.hedged_pt import HedgedPTException, HedgedPTParams, HedgedPTStrategy"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "fractal/strategies/rate_hedged_leveraged_pt.py",
+      "sha256": "790bb9680e4206f4cc6d58de2b8b5596d70508e06b4ec42a95dbec46d752f290",
+      "classes": [
+        {
+          "name": "RateHedgedLeveragedPTParams",
+          "line": 40,
+          "bases": [
+            "LeveragedPTParams"
+          ]
+        },
+        {
+          "name": "RateHedgedLeveragedPTStrategy",
+          "line": 66,
+          "bases": [
+            "LeveragedPTStrategy"
+          ]
+        }
+      ],
+      "imports": [
+        "from dataclasses import dataclass",
+        "from fractal.core.base import Action, ActionToTake, BaseStrategy",
+        "from fractal.core.entities import BorosEntity",
+        "from fractal.strategies.leveraged_pt import LeveragedPTException, LeveragedPTParams, LeveragedPTStrategy, _Once"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    },
+    {
+      "path": "fractal/strategies/tau_reset_strategy.py",
+      "sha256": "15dee51005957463ae9fdf8304dbcf14e0a2e83d9faf189ec962c7ecc2e4cfa1",
+      "classes": [
+        {
+          "name": "TauResetException",
+          "line": 7,
+          "bases": [
+            "Exception"
+          ]
+        },
+        {
+          "name": "TauResetParams",
+          "line": 19,
+          "bases": [
+            "BaseStrategyParams"
+          ]
+        },
+        {
+          "name": "TauResetStrategy",
+          "line": 36,
+          "bases": [
+            "BaseStrategy[TauResetParams]"
+          ]
+        }
+      ],
+      "imports": [
+        "from dataclasses import dataclass",
+        "from fractal.core.base import Action, ActionToTake, BaseStrategy, BaseStrategyParams, NamedEntity",
+        "from fractal.core.entities import UniswapV3LPConfig, UniswapV3LPEntity"
+      ],
+      "getenv_variable_names_only": [],
+      "has_main_guard": false
+    }
+  ],
+  "library_strategy_classes": [
+    {
+      "name": "BasisTradingStrategy",
+      "module": "fractal.strategies.basis_trading_strategy",
+      "abstract": false
+    },
+    {
+      "name": "FixedRangeLiquidityProvision",
+      "module": "fractal.strategies.fixed_range_liquidity_provision",
+      "abstract": false
+    },
+    {
+      "name": "HedgedPTStrategy",
+      "module": "fractal.strategies.hedged_pt",
+      "abstract": false
+    },
+    {
+      "name": "HyperliquidBasis",
+      "module": "fractal.strategies.hyperliquid_basis",
+      "abstract": false
+    },
+    {
+      "name": "LeveragedPTStrategy",
+      "module": "fractal.strategies.leveraged_pt",
+      "abstract": false
+    },
+    {
+      "name": "MorphoLeveragedPT",
+      "module": "fractal.strategies.morpho_leveraged_pt",
+      "abstract": false
+    },
+    {
+      "name": "MorphoRateHedgedLeveragedPT",
+      "module": "fractal.strategies.morpho_rate_hedged_leveraged_pt",
+      "abstract": false
+    },
+    {
+      "name": "MorphoSupplyAllocationStrategy",
+      "module": "fractal.strategies.morpho_supply_allocation",
+      "abstract": false
+    },
+    {
+      "name": "MorphoSupplyRotationStrategy",
+      "module": "fractal.strategies.morpho_supply_rotation",
+      "abstract": false
+    },
+    {
+      "name": "PerpHedgedPT",
+      "module": "fractal.strategies.perp_hedged_pt",
+      "abstract": false
+    },
+    {
+      "name": "RateHedgedLeveragedPTStrategy",
+      "module": "fractal.strategies.rate_hedged_leveraged_pt",
+      "abstract": false
+    },
+    {
+      "name": "TauResetStrategy",
+      "module": "fractal.strategies.tau_reset_strategy",
+      "abstract": false
+    }
+  ],
+  "constructors": [
+    {
+      "name": "PassiveLenderStrategy",
+      "entities": [
+        "LENDING"
+      ],
+      "status": "constructed",
+      "run_executed": false
+    },
+    {
+      "name": "HyperliquidBasis",
+      "entities": [
+        "HEDGE",
+        "SPOT"
+      ],
+      "status": "constructed",
+      "run_executed": false
+    },
+    {
+      "name": "TauResetStrategy",
+      "entities": [
+        "UNISWAP_V3"
+      ],
+      "status": "constructed",
+      "run_executed": false
+    },
+    {
+      "name": "FixedRangeLiquidityProvision",
+      "entities": [
+        "UNISWAP_V3"
+      ],
+      "status": "constructed",
+      "run_executed": false
+    },
+    {
+      "name": "V2HoldStrategy (existing notebook class)",
+      "entities": [
+        "POOL"
+      ],
+      "status": "constructed",
+      "run_executed": false
+    }
+  ],
+  "quick_start_generator_check": {
+    "input_class": "synthetic technical fixture only",
+    "days": 1,
+    "observations": 25,
+    "actual_hourly_rate": 0.0020833333333333333,
+    "annual_rate_divided_by_8760": 5.707762557077626e-06,
+    "ratio": 365.0,
+    "limitation": "Generator divides annual input by requested hours, so days!=365 changes rate normalization",
+    "run_executed": false
+  },
+  "notebook_v2_cell_zero_based": 26,
+  "graph_contexts": [
+    {
+      "name": "BasisTradingStrategy",
+      "args": [
+        "context",
+        "BasisTradingStrategy",
+        "--repo",
+        "fractal-defi",
+        "--file",
+        "fractal/strategies/basis_trading_strategy.py",
+        "--limit",
+        "20"
+      ],
+      "exit_code": 0,
+      "log": "docs/evidence/examples_graph_BasisTradingStrategy.log",
+      "status": "found",
+      "epistemic": "lower-bound",
+      "boundaries": [
+        "BaseStrategy is an interface with 34 implementations; callers that bind via the interface (e.g. a DI container or dynamic dispatch) are not traced to the concrete symbol — actual impact may be higher."
+      ]
+    },
+    {
+      "name": "TauResetStrategy",
+      "args": [
+        "context",
+        "TauResetStrategy",
+        "--repo",
+        "fractal-defi",
+        "--file",
+        "fractal/strategies/tau_reset_strategy.py",
+        "--limit",
+        "20"
+      ],
+      "exit_code": 0,
+      "log": "docs/evidence/examples_graph_TauResetStrategy.log",
+      "status": "found",
+      "epistemic": "lower-bound",
+      "boundaries": [
+        "BaseStrategy is an interface with 34 implementations; callers that bind via the interface (e.g. a DI container or dynamic dispatch) are not traced to the concrete symbol — actual impact may be higher."
+      ]
+    },
+    {
+      "name": "FixedRangeLiquidityProvision",
+      "args": [
+        "context",
+        "FixedRangeLiquidityProvision",
+        "--repo",
+        "fractal-defi",
+        "--file",
+        "fractal/strategies/fixed_range_liquidity_provision.py",
+        "--limit",
+        "20"
+      ],
+      "exit_code": 0,
+      "log": "docs/evidence/examples_graph_FixedRangeLiquidityProvision.log",
+      "status": "found",
+      "epistemic": "lower-bound",
+      "boundaries": [
+        "BaseStrategy is an interface with 34 implementations; callers that bind via the interface (e.g. a DI container or dynamic dispatch) are not traced to the concrete symbol — actual impact may be higher."
+      ]
+    }
+  ]
+}

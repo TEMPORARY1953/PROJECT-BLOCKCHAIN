@@ -1,0 +1,80 @@
+
+vendor\fractal-defi\tests\core\test_step_immutability.py::test_step_does_not_mutate_action_args PASSED [  1%]
+vendor\fractal-defi\tests\core\test_step_immutability.py::test_register_entity_rejects_non_base_entity PASSED [  3%]
+vendor\fractal-defi\tests\core\test_step_immutability.py::test_register_entity_rejects_empty_name PASSED [  5%]
+vendor\fractal-defi\tests\core\test_step_immutability.py::test_register_entity_rejects_non_string_name PASSED [  7%]
+vendor\fractal-defi\tests\core\test_step_immutability.py::test_register_entity_rejects_duplicate_name PASSED [  9%]
+vendor\fractal-defi\tests\core\test_strategy_transfer.py::test_transfer_returns_deposit_first_withdraw_second PASSED [ 11%]
+vendor\fractal-defi\tests\core\test_strategy_transfer.py::test_transfer_rejects_self_loop PASSED [ 13%]
+vendor\fractal-defi\tests\core\test_strategy_transfer.py::test_transfer_rejects_unknown_entity PASSED [ 15%]
+vendor\fractal-defi\tests\core\test_strategy_transfer.py::test_transfer_with_literal_amount_runs_through_step PASSED [ 16%]
+vendor\fractal-defi\tests\core\test_strategy_transfer.py::test_transfer_with_delegate_conserves_value_across_step PASSED [ 18%]
+vendor\fractal-defi\tests\core\test_strategy_total_balance.py::test_total_balance_zero_when_no_entities PASSED [ 20%]
+vendor\fractal-defi\tests\core\test_strategy_total_balance.py::test_total_balance_single_entity_equals_entity_balance PASSED [ 22%]
+vendor\fractal-defi\tests\core\test_strategy_total_balance.py::test_total_balance_aggregates_across_entities PASSED [ 24%]
+vendor\fractal-defi\tests\core\test_strategy_total_balance.py::test_total_balance_reflects_position_value_changes PASSED [ 26%]
+vendor\fractal-defi\tests\core\test_strategy_total_balance.py::test_total_balance_with_borrowed_and_collateral PASSED [ 28%]
+vendor\fractal-defi\tests\core\test_observation_sqlite_storage.py::test_read_all SKIPPED [ 30%]
+vendor\fractal-defi\tests\core\test_observation_sqlite_storage.py::test_write_read PASSED [ 32%]
+vendor\fractal-defi\tests\core\test_execution_telemetry.py::test_spot_buy_sell_records_notional_and_fee PASSED [ 33%]
+vendor\fractal-defi\tests\core\test_execution_telemetry.py::test_deposit_withdraw_and_transfer_are_not_recorded PASSED [ 35%]
+vendor\fractal-defi\tests\core\test_execution_telemetry.py::test_perp_open_records_fee_and_rejected_trade_records_nothing PASSED [ 37%]
+vendor\fractal-defi\tests\core\test_execution_telemetry.py::test_perp_close_position_records_the_closing_leg PASSED [ 39%]
+vendor\fractal-defi\tests\core\test_execution_telemetry.py::test_simple_pool_open_close_records_swapped_half_only PASSED [ 41%]
+vendor\fractal-defi\tests\core\test_execution_telemetry.py::test_uniswap_v2_lp_open_close_records_swapped_half_only PASSED [ 43%]
+vendor\fractal-defi\tests\core\test_execution_telemetry.py::test_boros_open_records_taker_fee_times_time_to_maturity PASSED [ 45%]
+vendor\fractal-defi\tests\core\test_execution_telemetry.py::test_pendle_buy_sell_record_implicit_execution_cost PASSED [ 47%]
+vendor\fractal-defi\tests\core\test_execution_telemetry.py::test_run_returns_execution_records_and_construction_stays_backward_compatible PASSED [ 49%]
+vendor\fractal-defi\tests\core\test_execution_telemetry.py::test_ledger_reset_gives_each_run_its_own_snapshot PASSED [ 50%]
+vendor\fractal-defi\tests\core\test_execution_telemetry.py::test_ledger_isolated_per_strategy_instance PASSED [ 52%]
+vendor\fractal-defi\tests\core\test_execution_telemetry.py::test_entity_recorder_off_by_default_outside_strategies PASSED [ 54%]
+vendor\fractal-defi\tests\core\test_execution_telemetry.py::test_perp_label_returns_to_open_after_a_close PASSED [ 56%]
+vendor\fractal-defi\tests\core\test_execution_telemetry.py::test_pickled_strategy_round_trips_and_records_into_its_own_ledger PASSED [ 58%]
+vendor\fractal-defi\tests\core\test_execution_telemetry.py::test_registered_entity_pickles_on_its_own PASSED [ 60%]
+vendor\fractal-defi\tests\core\test_execution_telemetry.py::test_trading_on_deepcopied_entity_leaves_original_ledger_untouched PASSED [ 62%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_params_to_dict_accepts_plain_dict PASSED [ 64%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_params_to_dict_returns_a_copy_for_dict PASSED [ 66%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_params_to_dict_accepts_dataclass_subclass_of_base_strategy_params PASSED [ 67%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_params_to_dict_accepts_plain_object_with_dict PASSED [ 69%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_params_to_dict_rejects_non_convertible PASSED [ 71%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_aws_env_vars_unchanged_when_config_is_none PASSED [ 73%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_aws_env_vars_unchanged_when_config_is_empty_string PASSED [ 75%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_aws_env_vars_set_when_config_provides_them PASSED [ 77%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_pipeline_does_not_connect_mlflow_on_init PASSED [ 79%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_ensure_connected_runs_connect_only_once PASSED [ 81%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_run_triggers_lazy_connect PASSED [ 83%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_grid_step_triggers_lazy_connect_when_called_directly PASSED [ 84%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_step_size_default_is_24 PASSED [ 86%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_scenario_uses_configured_step_size PASSED [ 88%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_grid_step_logs_params_for_dataclass_subclass PASSED [ 90%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_grid_step_logs_params_for_plain_dict PASSED [ 92%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_grid_step_invokes_run_name_formatter PASSED [ 94%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_run_iterates_grid_calling_grid_step_per_params PASSED [ 96%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_default_pipeline_subclasses_pipeline PASSED [ 98%]
+vendor\fractal-defi\tests\core\test_pipeline.py::test_pipeline_is_abstract PASSED [100%]
+
+============================== warnings summary ===============================
+tests/core/test_pipeline.py::test_scenario_uses_configured_step_size
+  C:\Users\vcoj0\OneDrive\Рабочий стол\Defi\FinalProject\vendor\fractal-defi\fractal\core\pipeline.py:209: RuntimeWarning: Mean of empty slice
+    f"{prefix}_cvar05_sharpe": sharpe[sharpe < np.quantile(sharpe, 0.05)].mean(),
+
+tests/core/test_pipeline.py::test_scenario_uses_configured_step_size
+  C:\Users\vcoj0\OneDrive\Рабочий стол\Defi\FinalProject\.venv-phase0\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+    ret = ret.dtype.type(ret / rcount)
+
+tests/core/test_pipeline.py::test_scenario_uses_configured_step_size
+  C:\Users\vcoj0\OneDrive\Рабочий стол\Defi\FinalProject\vendor\fractal-defi\fractal\core\pipeline.py:210: RuntimeWarning: Mean of empty slice
+    f"{prefix}_cvar05_apy": apy[apy < np.quantile(apy, 0.05)].mean(),
+
+tests/core/test_pipeline.py::test_scenario_uses_configured_step_size
+  C:\Users\vcoj0\OneDrive\Рабочий стол\Defi\FinalProject\vendor\fractal-defi\fractal\core\pipeline.py:211: RuntimeWarning: Mean of empty slice
+    f"{prefix}_cvar05_cagr": cagr[cagr < np.quantile(cagr, 0.05)].mean(),
+
+tests/core/test_pipeline.py::test_scenario_uses_configured_step_size
+  C:\Users\vcoj0\OneDrive\Рабочий стол\Defi\FinalProject\vendor\fractal-defi\fractal\core\pipeline.py:212: RuntimeWarning: Mean of empty slice
+    f"{prefix}_cvar05_max_drawdown": max_dd[max_dd < np.quantile(max_dd, 0.05)].mean(),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 52 passed, 1 skipped, 5 warnings in 2.42s ==================
+
+STDERR:

@@ -1,0 +1,73 @@
+PAGE 1
+Project. DeFi Strategy
+The goal is to turn a DeFi strategy idea into a reproducible research project: choose a baseline, define the problem,
+implement the algorithm using fractal-defi, test it on historical data, compare it against the baselines, quantify
+performance and risks, and document the results in a mini whitepaper-style report.
+Strategy Options
+1. Basis Trading
+Design and backtest a basis-trading strategy:
+spot-perpetual basis arbitrage with a funding rate collecting
+perpetual-perpetual funding-rate arbitrage
+2. Tau-Reset Liquidity Management
+Design and backtest a tau-reset liquidity management strategy for concentrated liquidity AMMs such as Uniswap V3.
+The strategy should rebalance or reset the liquidity range according to a reset interval τ, price movement threshold,
+volatility estimate, or another rule.
+Requirements
+The final result must be a whitepaper-style document in pdf format (4-5 content pages max) and a reproducible GitHub
+repository that includes:
+1. Problem statement: define the strategy objective, market assumptions, target instruments, constraints, and expected
+source of alpha or risk premium.
+2. Formal description: provide a mathematical or algorithmic description of the strategy, including variables, parameters,
+objective function, constraints, and decision rules.
+3. Data description: explain what data was used, where it was obtained from, the selected period, cleaning procedure,
+limitations, and assumptions.
+4. Strategy improvement: explain what baseline strategy (options 1 or 2 or custom) was taken as a starting point and how
+it was improved.
+5. Calibration: if the strategy has tunable parameters, describe how they were selected.
+6. Backtesting protocol: define execution assumptions, transaction costs, gas costs if relevant, slippage, funding
+payments, rebalancing rules, and regime split.
+7. Backtest implementation: implement the strategy using fractal-defi
+8. Baseline comparison: compare the proposed strategy against an appropriate baseline:
+a. if you adopt and improve an existing strategy than the results from this source should be the baseline 
+b. for tau-reset strategy additional baselines: buy & hold, uniswap v2 pool, uniswap v3 passive management
+c. for basis strategy: risk neutral yield (lending protocols), fixed static leverage with no rebalancing
+9. Metrics and plots: include quantitative performance and risk analysis, common metrics that you can use (but you
+should decide that fit your strategy better)
+net PnL
+annualised return
+sharpe ratio
+maximum drawdown
+turnover, fees, and transaction costs
+10. References: include papers, documentation, blog posts, protocol docs, data sources, and code references used in the
+project.
+Project. DeFi Strategy
+1
+PAGE 2
+11. Extra +1: a verified pull request to fractal-defi, for example:
+new data loader
+fixed issue
+bug fix in an existing example
+12. Extra +2: a significant contribution to the core library, for example:
+new entity type
+new strategy abstraction
+major issue fix
+new reusable protocol integration
+major data processing or simulation improvement
+13. Extra +3: a custom DeFi strategy that you have to confirm with project owners
+14. LLM transparency: LLMs can be used for analysis and development, but the full chat transcript must be provided
+for reproducibility.
+Resources
+https://app.uniswap.org/whitepaper-v3.pdf
+https://arxiv.org/abs/2605.05089
+https://arxiv.org/html/2106.12033v5
+https://arxiv.org/abs/2505.15338
+https://github.com/Logarithm-Labs/fractal-defi
+Advanced Resources
+https://panoptic.xyz/research
+https://github.com/yield-basis/yb-paper/blob/master/leveraged-liquidity-paper.pdf
+https://arxiv.org/abs/2601.14005
+https://arxiv.org/abs/2608.24206
+https://arxiv.org/abs/2603.01344
+https://arxiv.org/html/2411.12375v2
+Project. DeFi Strategy
+2

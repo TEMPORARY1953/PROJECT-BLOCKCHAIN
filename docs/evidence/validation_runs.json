@@ -1,0 +1,64 @@
+[
+  {
+    "name": "pip_check",
+    "command": [
+      "C:\\Users\\vcoj0\\OneDrive\\Рабочий стол\\Defi\\FinalProject\\.venv-phase0\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "started_at_utc": "2026-12-06T10:11:00.962622+00:00",
+    "exit_code": 0,
+    "log": "docs\\evidence\\pip_check.log"
+  },
+  {
+    "name": "quick_start_synthetic",
+    "command": [
+      "C:\\Users\\vcoj0\\OneDrive\\Рабочий стол\\Defi\\FinalProject\\.venv-phase0\\Scripts\\python.exe",
+      "vendor/fractal-defi/examples/quick_start/quick_start.py"
+    ],
+    "started_at_utc": "2026-12-06T10:11:05.155870+00:00",
+    "exit_code": 0,
+    "log": "docs\\evidence\\quick_start_synthetic.log"
+  },
+  {
+    "name": "loader_smoke",
+    "command": [
+      "C:\\Users\\vcoj0\\OneDrive\\Рабочий стол\\Defi\\FinalProject\\.venv-phase0\\Scripts\\python.exe",
+      "scripts/phase0/check_loaders.py"
+    ],
+    "started_at_utc": "2026-12-06T10:11:12.426316+00:00",
+    "exit_code": 0,
+    "log": "docs\\evidence\\loader_smoke.log"
+  },
+  {
+    "name": "upstream_offline_tests",
+    "command": [
+      "C:\\Users\\vcoj0\\OneDrive\\Рабочий стол\\Defi\\FinalProject\\.venv-phase0\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-c",
+      "vendor/fractal-defi/pytest.ini",
+      "-o",
+      "addopts=",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp=tmp/pytest-phase0",
+      "-m",
+      "not integration and not slow and not benchmark",
+      "vendor/fractal-defi/tests/core/test_basis_trading_strategy.py",
+      "vendor/fractal-defi/tests/core/test_tau_reset_strategy.py",
+      "vendor/fractal-defi/tests/core/test_hyperliquid_liquidation.py",
+      "vendor/fractal-defi/tests/core/test_hyperliquid_funding_order.py",
+      "vendor/fractal-defi/tests/core/test_strategy_result_risk_metrics.py",
+      "vendor/fractal-defi/tests/core/test_strategy_derived_metrics.py",
+      "vendor/fractal-defi/tests/core/test_uniswap_v3_fees_model.py",
+      "vendor/fractal-defi/tests/core/test_uniswap_v3_lp_protocol_fee.py",
+      "vendor/fractal-defi/tests/core/test_uniswap_v3_lp.py"
+    ],
+    "started_at_utc": "2026-12-06T10:11:15.158658+00:00",
+    "exit_code": 0,
+    "log": "docs\\evidence\\upstream_offline_tests.log"
+  }
+]

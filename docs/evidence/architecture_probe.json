@@ -1,0 +1,54 @@
+{
+  "checked_at_utc": "2026-12-06T10:29:39.396934+00:00",
+  "commit": "5a2812054f9fba669c6c829f9d8b4b9ed7cc0586",
+  "scope": "Synthetic technical framework contracts only; no valid market or strategy-performance results",
+  "checks": {
+    "step_order_and_lazy_arguments": {
+      "status": "passed",
+      "observed_trace": [
+        "validate",
+        "storage.write",
+        "update.A",
+        "update.B",
+        "predict",
+        "delegate",
+        "execute.B.deposit",
+        "delegate",
+        "execute.A.withdraw"
+      ]
+    },
+    "result_snapshots_detached_from_live_state": {
+      "status": "passed"
+    },
+    "run_does_not_reset_positions": {
+      "status": "confirmed",
+      "synthetic_balance_after_empty_rerun": 101.0
+    },
+    "base_run_accepts_duplicate_and_reversed_timestamps": {
+      "status": "confirmed"
+    },
+    "strict_missing_entity_rejected": {
+      "status": "passed"
+    },
+    "multi_action_step_has_no_rollback": {
+      "status": "confirmed",
+      "exception": "SimpleSpotExchangeException",
+      "synthetic_A_cash_after_abort": 100.0,
+      "synthetic_B_cash_after_abort": 200.0,
+      "interpretation": "Aborted run only; no valid return or PnL exists"
+    },
+    "launcher_creates_fresh_positions": {
+      "status": "passed"
+    },
+    "sqlite_storage_allows_duplicate_timestamps": {
+      "status": "confirmed"
+    },
+    "loader_sql_backend_is_not_implemented": {
+      "status": "confirmed"
+    },
+    "dataclass_annotations_do_not_enforce_numeric_types": {
+      "status": "confirmed",
+      "executed_strategy": false
+    }
+  }
+}

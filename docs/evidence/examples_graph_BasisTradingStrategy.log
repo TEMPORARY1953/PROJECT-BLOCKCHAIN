@@ -1,0 +1,145 @@
+{
+  "status": "found",
+  "symbol": {
+    "uid": "Class:fractal/strategies/basis_trading_strategy.py:BasisTradingStrategy",
+    "name": "BasisTradingStrategy",
+    "kind": "Class",
+    "filePath": "fractal/strategies/basis_trading_strategy.py",
+    "startLine": 44,
+    "endLine": 262
+  },
+  "epistemic": "lower-bound",
+  "boundaries": [
+    "BaseStrategy is an interface with 34 implementations; callers that bind via the interface (e.g. a DI container or dynamic dispatch) are not traced to the concrete symbol — actual impact may be higher."
+  ],
+  "causes": {
+    "scopeExtractionFiles": 0,
+    "receiverTyping": 0,
+    "dispatchBoundary": 34,
+    "externalBoundary": 0,
+    "undecidedSatisfaction": 0,
+    "callableValueReferences": 0
+  },
+  "incoming": {
+    "extends": [
+      {
+        "uid": "Class:fractal/strategies/hyperliquid_basis.py:HyperliquidBasis",
+        "name": "HyperliquidBasis",
+        "filePath": "fractal/strategies/hyperliquid_basis.py"
+      },
+      {
+        "uid": "Class:tests/core/invariant_testing/test_basis_invariants.py:_TestableBasis",
+        "name": "_TestableBasis",
+        "filePath": "tests/core/invariant_testing/test_basis_invariants.py"
+      },
+      {
+        "uid": "Class:tests/core/test_basis_trading_strategy.py:_Bad",
+        "name": "_Bad",
+        "filePath": "tests/core/test_basis_trading_strategy.py"
+      },
+      {
+        "uid": "Class:tests/core/test_basis_trading_strategy.py:_TestableBasis",
+        "name": "_TestableBasis",
+        "filePath": "tests/core/test_basis_trading_strategy.py"
+      }
+    ],
+    "imports": [
+      {
+        "uid": "File:fractal/strategies/__init__.py",
+        "name": "__init__.py",
+        "filePath": "fractal/strategies/__init__.py"
+      },
+      {
+        "uid": "File:fractal/strategies/hyperliquid_basis.py",
+        "name": "hyperliquid_basis.py",
+        "filePath": "fractal/strategies/hyperliquid_basis.py"
+      },
+      {
+        "uid": "File:scripts/smoke/imports.py",
+        "name": "imports.py",
+        "filePath": "scripts/smoke/imports.py"
+      },
+      {
+        "uid": "File:tests/core/invariant_testing/test_basis_invariants.py",
+        "name": "test_basis_invariants.py",
+        "filePath": "tests/core/invariant_testing/test_basis_invariants.py"
+      },
+      {
+        "uid": "File:tests/core/test_basis_trading_strategy.py",
+        "name": "test_basis_trading_strategy.py",
+        "filePath": "tests/core/test_basis_trading_strategy.py"
+      },
+      {
+        "uid": "File:tests/core/test_hyperliquid_basis_real_data.py",
+        "name": "test_hyperliquid_basis_real_data.py",
+        "filePath": "tests/core/test_hyperliquid_basis_real_data.py"
+      },
+      {
+        "uid": "File:tests/core/test_strategies_config_lock_ins.py",
+        "name": "test_strategies_config_lock_ins.py",
+        "filePath": "tests/core/test_strategies_config_lock_ins.py"
+      }
+    ]
+  },
+  "outgoing": {
+    "extends": [
+      {
+        "uid": "Class:fractal/core/base/strategy/strategy.py:BaseStrategy",
+        "name": "BaseStrategy",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      }
+    ],
+    "has_method": [
+      {
+        "uid": "Function:fractal/strategies/basis_trading_strategy.py:BasisTradingStrategy._rebalance._delegate_bought_product@182:12#2",
+        "name": "_delegate_bought_product",
+        "filePath": "fractal/strategies/basis_trading_strategy.py"
+      },
+      {
+        "uid": "Method:fractal/strategies/basis_trading_strategy.py:BasisTradingStrategy._deposit_into_strategy#0",
+        "name": "_deposit_into_strategy",
+        "filePath": "fractal/strategies/basis_trading_strategy.py"
+      },
+      {
+        "uid": "Method:fractal/strategies/basis_trading_strategy.py:BasisTradingStrategy._rebalance#0",
+        "name": "_rebalance",
+        "filePath": "fractal/strategies/basis_trading_strategy.py"
+      },
+      {
+        "uid": "Method:fractal/strategies/basis_trading_strategy.py:BasisTradingStrategy.predict#0",
+        "name": "predict",
+        "filePath": "fractal/strategies/basis_trading_strategy.py"
+      },
+      {
+        "uid": "Method:fractal/strategies/basis_trading_strategy.py:BasisTradingStrategy.set_up#0",
+        "name": "set_up",
+        "filePath": "fractal/strategies/basis_trading_strategy.py"
+      }
+    ],
+    "method_overrides": [
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy.predict#0",
+        "name": "predict",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      },
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy.set_up#0",
+        "name": "set_up",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      }
+    ],
+    "has_property": [
+      {
+        "uid": "Property:fractal/strategies/basis_trading_strategy.py:BasisTradingStrategy._deposited",
+        "name": "_deposited",
+        "filePath": "fractal/strategies/basis_trading_strategy.py"
+      }
+    ]
+  },
+  "processes": []
+}
+
+STDERR:
+
+  GitNexus Context (1.6.12)
+{"level":40,"time":1796553787598,"name":"gitnexus","msg":"GitNexus: FTS extension unavailable; continuing without FTS features. load-only policy (no install attempted); LOAD fts failed: Binder exception: Extension: fts is an official extension and has not been installed. You can install it by: install fts."}

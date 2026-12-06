@@ -1,0 +1,95 @@
+{
+  "fractal_defi": "1.4.0",
+  "retrieved_at_utc": "2026-12-06T10:11:15.101658+00:00",
+  "purpose": "availability and schema only; no strategy performance inference",
+  "results": [
+    {
+      "loader": "BinanceSpotPriceLoader",
+      "rows": 4,
+      "columns": [
+        "price"
+      ],
+      "timezone": "UTC",
+      "first": "2026-12-01 00:00:00+00:00",
+      "last": "2026-12-01 03:00:00+00:00",
+      "monotonic": true,
+      "duplicates": 0,
+      "missing_values": 0,
+      "gaps_seconds": [
+        3600.0
+      ],
+      "cache_replay_equal": true,
+      "status": "passed"
+    },
+    {
+      "loader": "BinancePriceLoader",
+      "rows": 4,
+      "columns": [
+        "price"
+      ],
+      "timezone": "UTC",
+      "first": "2026-12-01 00:00:00+00:00",
+      "last": "2026-12-01 03:00:00+00:00",
+      "monotonic": true,
+      "duplicates": 0,
+      "missing_values": 0,
+      "gaps_seconds": [
+        3600.0
+      ],
+      "cache_replay_equal": true,
+      "status": "passed"
+    },
+    {
+      "loader": "BinanceFundingLoader",
+      "rows": 1,
+      "columns": [
+        "rate"
+      ],
+      "timezone": "UTC",
+      "first": "2026-12-01 00:00:00+00:00",
+      "last": "2026-12-01 00:00:00+00:00",
+      "monotonic": true,
+      "duplicates": 0,
+      "missing_values": 0,
+      "gaps_seconds": [],
+      "cache_replay_equal": true,
+      "status": "passed"
+    },
+    {
+      "loader": "HyperliquidPerpsPricesLoader",
+      "rows": 4,
+      "columns": [
+        "price"
+      ],
+      "timezone": "UTC",
+      "first": "2026-12-01 00:00:00+00:00",
+      "last": "2026-12-01 03:00:00+00:00",
+      "monotonic": true,
+      "duplicates": 0,
+      "missing_values": 0,
+      "gaps_seconds": [
+        3600.0
+      ],
+      "cache_replay_equal": true,
+      "status": "passed"
+    },
+    {
+      "loader": "HyperliquidFundingRatesLoader",
+      "rows": 3,
+      "columns": [
+        "rate"
+      ],
+      "timezone": "UTC",
+      "first": "2026-12-01 00:00:00+00:00",
+      "last": "2026-12-01 02:00:00+00:00",
+      "monotonic": true,
+      "duplicates": 0,
+      "missing_values": 0,
+      "gaps_seconds": [
+        3600.0
+      ],
+      "cache_replay_equal": true,
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "status": "found",
+  "symbol": {
+    "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy.step#1",
+    "name": "step",
+    "kind": "Method",
+    "filePath": "fractal/core/base/strategy/strategy.py",
+    "startLine": 335,
+    "endLine": 376
+  },
+  "epistemic": "exact",
+  "incoming": {
+    "has_method": [
+      {
+        "uid": "Class:fractal/core/base/strategy/strategy.py:BaseStrategy",
+        "name": "BaseStrategy",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      }
+    ],
+    "calls": [
+      {
+        "uid": "Function:tests/core/invariant_testing/test_hedged_pt_invariants.py:test_hedge_is_delta_neutral_after_every_step",
+        "name": "test_hedge_is_delta_neutral_after_every_step",
+        "filePath": "tests/core/invariant_testing/test_hedged_pt_invariants.py"
+      },
+      {
+        "uid": "Function:tests/core/invariant_testing/test_hedged_pt_invariants.py:test_rebalances_do_not_print_money",
+        "name": "test_rebalances_do_not_print_money",
+        "filePath": "tests/core/invariant_testing/test_hedged_pt_invariants.py"
+      },
+      {
+        "uid": "Function:tests/core/test_execution_telemetry.py:_step",
+        "name": "_step",
+        "filePath": "tests/core/test_execution_telemetry.py"
+      },
+      {
+        "uid": "Function:tests/core/test_execution_telemetry.py:test_ledger_isolated_per_strategy_instance",
+        "name": "test_ledger_isolated_per_strategy_instance",
+        "filePath": "tests/core/test_execution_telemetry.py"
+      },
+      {
+        "uid": "Function:tests/core/test_execution_telemetry.py:test_ledger_isolated_per_strategy_instance",
+        "name": "test_ledger_isolated_per_strategy_instance",
+        "filePath": "tests/core/test_execution_telemetry.py"
+      },
+      {
+        "uid": "Function:tests/core/test_framework_lockins.py:test_invalid_observation_does_not_reach_storage",
+        "name": "test_invalid_observation_does_not_reach_storage",
+        "filePath": "tests/core/test_framework_lockins.py"
+      },
+      {
+        "uid": "Function:tests/core/test_framework_lockins.py:test_valid_observation_is_persisted_once",
+        "name": "test_valid_observation_is_persisted_once",
+        "filePath": "tests/core/test_framework_lockins.py"
+      },
+      {
+        "uid": "Function:tests/core/test_hedged_pt_strategy.py:test_boros_leg_opens_lazily_when_the_yu_market_lists_after_entry",
+        "name": "test_boros_leg_opens_lazily_when_the_yu_market_lists_after_entry",
+        "filePath": "tests/core/test_hedged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_hedged_pt_strategy.py:test_boros_leg_opens_lazily_when_the_yu_market_lists_after_entry",
+        "name": "test_boros_leg_opens_lazily_when_the_yu_market_lists_after_entry",
+        "filePath": "tests/core/test_hedged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_hedged_pt_strategy.py:test_early_exit_closes_a_live_boros_leg",
+        "name": "test_early_exit_closes_a_live_boros_leg",
+        "filePath": "tests/core/test_hedged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_hedged_pt_strategy.py:test_early_exit_closes_a_live_boros_leg",
+        "name": "test_early_exit_closes_a_live_boros_leg",
+        "filePath": "tests/core/test_hedged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_hedged_pt_strategy.py:test_early_exit_closes_a_live_boros_leg",
+        "name": "test_early_exit_closes_a_live_boros_leg",
+        "filePath": "tests/core/test_hedged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_hedged_pt_strategy.py:test_entry_hedges_the_pt_delta_and_boros_matches_the_hedge",
+        "name": "test_entry_hedges_the_pt_delta_and_boros_matches_the_hedge",
+        "filePath": "tests/core/test_hedged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_hedged_pt_strategy.py:test_liquidated_hedge_is_refunded_from_pt",
+        "name": "test_liquidated_hedge_is_refunded_from_pt",
+        "filePath": "tests/core/test_hedged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_hedged_pt_strategy.py:test_margin_rebalance_lands_on_target_leverage_and_resyncs_boros",
+        "name": "test_margin_rebalance_lands_on_target_leverage_and_resyncs_boros",
+        "filePath": "tests/core/test_hedged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_hedged_pt_strategy.py:test_maturity_gates",
+        "name": "test_maturity_gates",
+        "filePath": "tests/core/test_hedged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_hedged_pt_strategy.py:test_maturity_gates",
+        "name": "test_maturity_gates",
+        "filePath": "tests/core/test_hedged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_hedged_pt_strategy.py:test_partial_observations_without_boros_are_accepted",
+        "name": "test_partial_observations_without_boros_are_accepted",
+        "filePath": "tests/core/test_hedged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_hedged_pt_strategy.py:test_partial_observations_without_boros_are_accepted",
+        "name": "test_partial_observations_without_boros_are_accepted",
+        "filePath": "tests/core/test_hedged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_hedged_pt_strategy.py:test_predict_branches_after_entry",
+        "name": "test_predict_branches_after_entry",
+        "filePath": "tests/core/test_hedged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_hedged_pt_strategy.py:test_predict_branches_after_entry",
+        "name": "test_predict_branches_after_entry",
+        "filePath": "tests/core/test_hedged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_leveraged_pt_strategy.py:test_carry_gate_uses_the_smoothed_borrow_apy",
+        "name": "test_carry_gate_uses_the_smoothed_borrow_apy",
+        "filePath": "tests/core/test_leveraged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_leveraged_pt_strategy.py:test_early_exit_uses_sell_and_wiped_position_raises",
+        "name": "test_early_exit_uses_sell_and_wiped_position_raises",
+        "filePath": "tests/core/test_leveraged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_leveraged_pt_strategy.py:test_early_exit_uses_sell_and_wiped_position_raises",
+        "name": "test_early_exit_uses_sell_and_wiped_position_raises",
+        "filePath": "tests/core/test_leveraged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_leveraged_pt_strategy.py:test_entry_action_list_shape_and_order",
+        "name": "test_entry_action_list_shape_and_order",
+        "filePath": "tests/core/test_leveraged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_leveraged_pt_strategy.py:test_flash_entry_list",
+        "name": "test_flash_entry_list",
+        "filePath": "tests/core/test_leveraged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_leveraged_pt_strategy.py:test_full_seizure_with_slack_cash_left_raises_instead_of_relevering",
+        "name": "test_full_seizure_with_slack_cash_left_raises_instead_of_relevering",
+        "filePath": "tests/core/test_leveraged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_leveraged_pt_strategy.py:test_maturity_gate_at_entry",
+        "name": "test_maturity_gate_at_entry",
+        "filePath": "tests/core/test_leveraged_pt_strategy.py"
+      },
+      {
+        "uid": "Function:tests/core/test_leveraged_pt_strategy.py:test_observation_with_missing_entity_is_rejected",
+        "name": "test_observation_with_missing_entity_is_rejected",
+        "filePath": "tests/core/test_leveraged_pt_strategy.py"
+      }
+    ]
+  },
+  "outgoing": {
+    "calls": [
+      {
+        "uid": "Method:fractal/core/base/entity.py:BaseEntity.execute#1",
+        "name": "execute",
+        "filePath": "fractal/core/base/entity.py"
+      },
+      {
+        "uid": "Method:fractal/core/base/entity.py:BaseEntity.update_state#1",
+        "name": "update_state",
+        "filePath": "fractal/core/base/entity.py"
+      },
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy._debug#1",
+        "name": "_debug",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      },
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy._debug#1",
+        "name": "_debug",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      },
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy._debug#1",
+        "name": "_debug",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      },
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy._debug#1",
+        "name": "_debug",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      },
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy._debug#1",
+        "name": "_debug",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      },
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy._debug#1",
+        "name": "_debug",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      },
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy._debug#1",
+        "name": "_debug",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      },
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy._validate_observation#1",
+        "name": "_validate_observation",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      },
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy.get_entity#1",
+        "name": "get_entity",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      },
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy.get_entity#1",
+        "name": "get_entity",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      },
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy.predict#0",
+        "name": "predict",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      }
+    ]
+  },
+  "processes": []
+}
+
+STDERR:
+
+  GitNexus Context (1.6.12)
+{"level":40,"time":1796553035138,"name":"gitnexus","msg":"GitNexus: FTS extension unavailable; continuing without FTS features. load-only policy (no install attempted); LOAD fts failed: Binder exception: Extension: fts is an official extension and has not been installed. You can install it by: install fts."}

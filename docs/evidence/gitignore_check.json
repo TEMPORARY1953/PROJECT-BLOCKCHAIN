@@ -1,0 +1,102 @@
+[
+  {
+    "path": ".venv-phase0/Scripts/python.exe",
+    "expected_ignored": true,
+    "observed_ignored": true
+  },
+  {
+    "path": "vendor/fractal-defi/setup.py",
+    "expected_ignored": true,
+    "observed_ignored": true
+  },
+  {
+    "path": ".env",
+    "expected_ignored": true,
+    "observed_ignored": true
+  },
+  {
+    "path": ".env.local",
+    "expected_ignored": true,
+    "observed_ignored": true
+  },
+  {
+    "path": ".env.example",
+    "expected_ignored": false,
+    "observed_ignored": false
+  },
+  {
+    "path": ".env.template",
+    "expected_ignored": false,
+    "observed_ignored": false
+  },
+  {
+    "path": "credentials/api.json",
+    "expected_ignored": true,
+    "observed_ignored": true
+  },
+  {
+    "path": "data/raw/huge.csv",
+    "expected_ignored": true,
+    "observed_ignored": true
+  },
+  {
+    "path": "data/README.md",
+    "expected_ignored": false,
+    "observed_ignored": false
+  },
+  {
+    "path": "data/.gitkeep",
+    "expected_ignored": false,
+    "observed_ignored": false
+  },
+  {
+    "path": "outputs/run.csv",
+    "expected_ignored": true,
+    "observed_ignored": true
+  },
+  {
+    "path": "tmp/foo",
+    "expected_ignored": true,
+    "observed_ignored": true
+  },
+  {
+    "path": "runs/Strategy/run/logs/debug.log",
+    "expected_ignored": true,
+    "observed_ignored": true
+  },
+  {
+    "path": "profile-artifacts/backtest.prof",
+    "expected_ignored": true,
+    "observed_ignored": true
+  },
+  {
+    "path": "quick_start_result.csv",
+    "expected_ignored": true,
+    "observed_ignored": true
+  },
+  {
+    "path": "docs/evidence/public_api_probe.json",
+    "expected_ignored": false,
+    "observed_ignored": false
+  },
+  {
+    "path": "notebooks/eda.ipynb",
+    "expected_ignored": false,
+    "observed_ignored": false
+  },
+  {
+    "path": "results/summary.csv",
+    "expected_ignored": false,
+    "observed_ignored": false
+  },
+  {
+    "path": "requirements-phase0.lock.txt",
+    "expected_ignored": false,
+    "observed_ignored": false
+  },
+  {
+    "path": "llm_transcripts/session.jsonl",
+    "expected_ignored": false,
+    "observed_ignored": false
+  }
+]

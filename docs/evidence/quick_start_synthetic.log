@@ -1,0 +1,5 @@
+simulating 8761 hourly observations (1 year @ 5% APY)
+metrics: StrategyMetrics(accumulated_return=np.float64(0.05127094636609697), apy=np.float64(0.05127094636609697), sharpe=0.0, max_drawdown=0.0, cagr=0.05127094636609697, sortino=inf, calmar=inf, var_95=0.0, cvar_95=0.0, omega_ratio=inf, time_in_drawdown=0.0, fees_paid=0.0, turnover=0.0, fee_drag=0.0)
+final balance: 10,512.7095
+closed-form  : 10,512.7095
+mismatch     : 7.639755e-11

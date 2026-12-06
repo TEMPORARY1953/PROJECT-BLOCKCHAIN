@@ -1,0 +1,76 @@
+# Python environments and generated files
+.venv*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# Secrets and local service configuration
+.env
+.env.*
+!.env.example
+!.env.template
+secrets/
+credentials/
+*.pem
+*.key
+.aws/
+.codex/
+
+# Third-party checkout: reproduce from docs/evidence/upstream.json
+/vendor/
+
+# Large/reproducible datasets and runtime artifacts
+/data/*
+!/data/README.md
+!/data/.gitkeep
+/datasets/
+/fractal_data/
+/outputs/
+/artifacts/
+/mlruns/
+/mlartifacts/
+/logs/
+/runs/
+/profile-artifacts/
+/quick_start_result.csv
+/tmp/
+/.cache/
+*.parquet
+*.feather
+*.arrow
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.npz
+*.npy
+*.zip
+*.tar
+*.gz
+*.sqlite
+*.sqlite3
+*.db
+
+# Editor/OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+
+# Keep notebooks, small evidence/results, dependency locks and LLM transcripts.
+# No blanket ignore for *.csv, *.ipynb, *.json, *.md, *.txt or llm_transcripts/.

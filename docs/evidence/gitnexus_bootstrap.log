@@ -1,0 +1,54 @@
+﻿npm.cmd : 
+строка:2 знак:109
++ ... s-fractal'; npm.cmd --cache 'C:/Users/vcoj0/OneDrive/Рабочий стол/Def ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  GitNexus Analyzer (1.6.12)
+
+  GitNexus Analyzer (1.6.12)
+{"level":40,"time":1796552749830,"name":"gitnexus","truncation":{"truncated":true,"entryPointCandidatesDropped":365,"en
+tryPointsUnexplored":0,"walksCutByBudget":18,"tracesDepthCapped":0,"calleesDropped":186,"processesDropped":0},"msg":"[p
+rocesses] 395 flows reported, but whole flows are MISSING: 365 of 565 candidate entry point(s) never ranked in, 0 ranke
+d entry point(s) never traced, 0 deduplicated flow(s) dropped at maxProcesses, 0 trace(s) cut at maxTraceDepth, 186 cal
+lee(s) skipped at maxBranching, 18 walk(s) cut by the per-entry trace budget. An absent flow does NOT mean the code pat
+h does not exist."}
+{"level":40,"time":1796552752438,"name":"gitnexus","msg":"GitNexus: FTS extension unavailable; continuing without FTS f
+eatures. extension install for fts failed with exit code 1: Error: IO exception: Failed to create directory C:\\Users\\
+vcoj0/.lbdb/extension/0.18.1/win_amd64/ due to: IO exception: Directory C:\\Users\\vcoj0/.lbdb/extension/0.18.1/win_amd
+64 cannot be created. Check if it exists and remove it.; LOAD fts had failed: Binder exception: Extension: fts is an of
+ficial extension and has not been installed. You can install it by: install fts."}
+[2K
+FTS extension unavailable; skipping search-index creation. Full-text/BM25 search will be disabled until the LadybugDB FTS extension is installed once with network access (GITNEXUS_LBUG_EXTENSION_INSTALL=auto) or pre-installed for offline use. Run `gitnexus doctor` for details.
+
+  Analysis failed: EPERM: operation not permitted, mkdir 'C:\Users\vcoj0\.gitnexus'
+Error: EPERM: operation not permitted, mkdir 'C:\Users\vcoj0\.gitnexus'
+    at async Object.mkdir (node:internal/fs/promises:859:10)
+    at async writeRegistry (file:///C:/Users/vcoj0/OneDrive/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D1%81%D1%82%D
+0%BE%D0%BB/Defi/FinalProject/.cache/npm/_npx/e9d0974d303a22d1/node_modules/gitnexus/dist/storage/repo-manager.js:687:5)
+    at async registerRepoUnlocked (file:///C:/Users/vcoj0/OneDrive/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D1%81%
+D1%82%D0%BE%D0%BB/Defi/FinalProject/.cache/npm/_npx/e9d0974d303a22d1/node_modules/gitnexus/dist/storage/repo-manager.js
+:946:5)
+    at async withRegistryLock (file:///C:/Users/vcoj0/OneDrive/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D1%81%D1%8
+2%D0%BE%D0%BB/Defi/FinalProject/.cache/npm/_npx/e9d0974d303a22d1/node_modules/gitnexus/dist/storage/repo-manager.js:484
+:16)
+    at async runFullAnalysisInner (file:///C:/Users/vcoj0/OneDrive/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D1%81%
+D1%82%D0%BE%D0%BB/Defi/FinalProject/.cache/npm/_npx/e9d0974d303a22d1/node_modules/gitnexus/dist/core/run-analyze.js:335
+5:29)
+    at async runFullAnalysis (file:///C:/Users/vcoj0/OneDrive/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D1%81%D1%82
+%D0%BE%D0%BB/Defi/FinalProject/.cache/npm/_npx/e9d0974d303a22d1/node_modules/gitnexus/dist/core/run-analyze.js:654:16)
+    at async analyzeCommandImpl (file:///C:/Users/vcoj0/OneDrive/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D1%81%D1
+%82%D0%BE%D0%BB/Defi/FinalProject/.cache/npm/_npx/e9d0974d303a22d1/node_modules/gitnexus/dist/cli/analyze.js:1155:24)
+    at async analyzeCommand (file:///C:/Users/vcoj0/OneDrive/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D1%81%D1%82%
+D0%BE%D0%BB/Defi/FinalProject/.cache/npm/_npx/e9d0974d303a22d1/node_modules/gitnexus/dist/cli/analyze.js:585:9)
+    at async analyzeOrWatchCommandWithRunnerIdentity (file:///C:/Users/vcoj0/OneDrive/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0
+%B8%D0%B9%20%D1%81%D1%82%D0%BE%D0%BB/Defi/FinalProject/.cache/npm/_npx/e9d0974d303a22d1/node_modules/gitnexus/dist/cli/
+analyze.js:610:5)
+    at async Command.<anonymous> (file:///C:/Users/vcoj0/OneDrive/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D1%81%D
+1%82%D0%BE%D0%BB/Defi/FinalProject/.cache/npm/_npx/e9d0974d303a22d1/node_modules/gitnexus/dist/cli/lazy-action.js:60:9)
+npm notice
+npm notice New major version of npm available! 11.16.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

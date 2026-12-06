@@ -1,0 +1,146 @@
+{
+  "status": "found",
+  "symbol": {
+    "uid": "Method:fractal/core/base/entity.py:BaseEntity.execute#1",
+    "name": "execute",
+    "kind": "Method",
+    "filePath": "fractal/core/base/entity.py",
+    "startLine": 170,
+    "endLine": 183
+  },
+  "epistemic": "lower-bound",
+  "boundaries": [
+    "1 call site invoking `execute` was dropped at index time because the receiver's type could not be established (e.g. an unresolved constructor, factory or chained expression). Those callers are absent from this result — actual impact may be higher."
+  ],
+  "causes": {
+    "scopeExtractionFiles": 0,
+    "receiverTyping": 1,
+    "dispatchBoundary": 0,
+    "externalBoundary": 0,
+    "undecidedSatisfaction": 0,
+    "callableValueReferences": 0
+  },
+  "incoming": {
+    "has_method": [
+      {
+        "uid": "Class:fractal/core/base/entity.py:BaseEntity",
+        "name": "BaseEntity",
+        "filePath": "fractal/core/base/entity.py"
+      }
+    ],
+    "calls": [
+      {
+        "uid": "Function:tests/core/test_aave.py:test_action_redeem_via_execute_routes_to_repay",
+        "name": "test_action_redeem_via_execute_routes_to_repay",
+        "filePath": "tests/core/test_aave.py"
+      },
+      {
+        "uid": "Function:tests/core/test_boros.py:test_update_state_validation_and_dispatch",
+        "name": "test_update_state_validation_and_dispatch",
+        "filePath": "tests/core/test_boros.py"
+      },
+      {
+        "uid": "Function:tests/core/test_boros.py:test_update_state_validation_and_dispatch",
+        "name": "test_update_state_validation_and_dispatch",
+        "filePath": "tests/core/test_boros.py"
+      },
+      {
+        "uid": "Function:tests/core/test_deposit_withdraw_default.py:test_execute_deposit_on_cashless_entity_propagates_not_implemented",
+        "name": "test_execute_deposit_on_cashless_entity_propagates_not_implemented",
+        "filePath": "tests/core/test_deposit_withdraw_default.py"
+      },
+      {
+        "uid": "Function:tests/core/test_misc_lockins.py:test_execute_unavailable_action_error_message_clean",
+        "name": "test_execute_unavailable_action_error_message_clean",
+        "filePath": "tests/core/test_misc_lockins.py"
+      },
+      {
+        "uid": "Function:tests/core/test_morpho.py:test_actions_use_lending_argument_names_through_execute",
+        "name": "test_actions_use_lending_argument_names_through_execute",
+        "filePath": "tests/core/test_morpho.py"
+      },
+      {
+        "uid": "Function:tests/core/test_morpho.py:test_actions_use_lending_argument_names_through_execute",
+        "name": "test_actions_use_lending_argument_names_through_execute",
+        "filePath": "tests/core/test_morpho.py"
+      },
+      {
+        "uid": "Function:tests/core/test_morpho.py:test_actions_use_lending_argument_names_through_execute",
+        "name": "test_actions_use_lending_argument_names_through_execute",
+        "filePath": "tests/core/test_morpho.py"
+      },
+      {
+        "uid": "Function:tests/core/test_morpho.py:test_actions_use_lending_argument_names_through_execute",
+        "name": "test_actions_use_lending_argument_names_through_execute",
+        "filePath": "tests/core/test_morpho.py"
+      },
+      {
+        "uid": "Function:tests/core/test_pendle_pt.py:test_actions_dispatch_through_execute_with_spot_argument_names",
+        "name": "test_actions_dispatch_through_execute_with_spot_argument_names",
+        "filePath": "tests/core/test_pendle_pt.py"
+      },
+      {
+        "uid": "Function:tests/core/test_pendle_pt.py:test_actions_dispatch_through_execute_with_spot_argument_names",
+        "name": "test_actions_dispatch_through_execute_with_spot_argument_names",
+        "filePath": "tests/core/test_pendle_pt.py"
+      },
+      {
+        "uid": "Function:tests/core/test_pendle_pt.py:test_actions_dispatch_through_execute_with_spot_argument_names",
+        "name": "test_actions_dispatch_through_execute_with_spot_argument_names",
+        "filePath": "tests/core/test_pendle_pt.py"
+      },
+      {
+        "uid": "Function:tests/core/test_pendle_pt.py:test_actions_dispatch_through_execute_with_spot_argument_names",
+        "name": "test_actions_dispatch_through_execute_with_spot_argument_names",
+        "filePath": "tests/core/test_pendle_pt.py"
+      },
+      {
+        "uid": "Function:tests/core/test_pendle_pt.py:test_actions_dispatch_through_execute_with_spot_argument_names",
+        "name": "test_actions_dispatch_through_execute_with_spot_argument_names",
+        "filePath": "tests/core/test_pendle_pt.py"
+      },
+      {
+        "uid": "Method:examples/holder/holder_strategy.py:HodlerStrategy.__deposit_into_exchange#0",
+        "name": "__deposit_into_exchange",
+        "filePath": "examples/holder/holder_strategy.py"
+      },
+      {
+        "uid": "Method:fractal/core/base/strategy/strategy.py:BaseStrategy.step#1",
+        "name": "step",
+        "filePath": "fractal/core/base/strategy/strategy.py"
+      },
+      {
+        "uid": "Method:tests/core/test_base_entity.py:TestHodler.test_action_buy#1",
+        "name": "test_action_buy",
+        "filePath": "tests/core/test_base_entity.py"
+      },
+      {
+        "uid": "Method:tests/core/test_base_entity.py:TestHodler.test_action_sell#1",
+        "name": "test_action_sell",
+        "filePath": "tests/core/test_base_entity.py"
+      }
+    ]
+  },
+  "outgoing": {
+    "calls": [
+      {
+        "uid": "Method:fractal/core/base/entity.py:BaseEntity.get_available_actions#0",
+        "name": "get_available_actions",
+        "filePath": "fractal/core/base/entity.py"
+      }
+    ]
+  },
+  "processes": [
+    {
+      "id": "proc_28_set_up",
+      "name": "Set_up → Get_available_actions",
+      "step_index": 4,
+      "step_count": 5
+    }
+  ]
+}
+
+STDERR:
+
+  GitNexus Context (1.6.12)
+{"level":40,"time":1796553035768,"name":"gitnexus","msg":"GitNexus: FTS extension unavailable; continuing without FTS features. load-only policy (no install attempted); LOAD fts failed: Binder exception: Extension: fts is an official extension and has not been installed. You can install it by: install fts."}

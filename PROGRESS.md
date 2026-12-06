@@ -1,0 +1,95 @@
+# Ход работы
+
+## 2026-12-06 — Phase 0: Technical reconnaissance
+
+**Статус:** технические задачи разведки выполнены; сверка семинара остаётся незавершённой из-за отсутствия источника. Следующая фаза не начата. Стратегия, гипотеза и математическая модель не выбраны.
+
+### Сделано и подтверждено
+
+1. Прочитаны AGENTS/PROJECT/PLAN и две страницы официального PDF; выполнены текстовое извлечение и визуальная проверка обеих страниц. Обязательные требования и бонусы отделены от дополнительных локальных правил.
+2. Клонирован официальный fractal-defi в `vendor/fractal-defi`. Закреплён commit `5a2812054f9fba669c6c829f9d8b4b9ed7cc0586`, пакет `1.4.0`, upstream дата 03.12.2026. `git status --porcelain --untracked-files=no` пуст. **112 установленных Python-файлов пакета побайтно совпадают с checkout** по SHA256.
+3. Изучены движок, метрики, grid/MLflow, стратегии, LP/perp/lending сущности и loaders. Определены недостающие benchmark runner, ограничения execution и качества примеров.
+4. Создана изолированная диагностическая `.venv-phase0` с CPython 3.12.14; зафиксированы 109 строк freeze. `pip check` пройден. Это среда Phase 0, не начало реализации исследования.
+5. Выполнены публичные микропробы API: цены и funding BTC/ETH Binance/Hyperliquid; несколько старых окон, checksum архива, metadata/gas RPC. Первый набор: 20 запросов и 29 154 байта ответов. Большие datasets/ZIP не скачивались; follow-up диагностировал отказ Aave и требования archive RPC.
+6. Все 5 проверенных библиотечных loaders вернули непустые данные, UTC, сортированный уникальный индекс без NaN; чтение cache совпало. Проверка ограничена 01.12.2026 00:00–03:00 UTC, не доказывает полноту длинного периода.
+7. Готовый `examples/quick_start/quick_start.py` выполнен offline на **синтетической** постоянной ставке. Он проверяет начисление/движок, не историческую доходность. Несовпадение с его closed-form: около `7.64e-11`.
+8. Пройдены **170 upstream offline tests**, 2 RuntimeWarning в тестах вырожденных NAV/returns. Проверены basis rebalance, Tau-reset, funding order/liquidation, финансовые метрики, LP fees/gas. Live integration tests, калибровка и полноценные исторические бэктесты не запускались.
+9. Проверены 17 правил `.gitignore` во временном локальном git-репозитории: venv/vendor/secrets/data игнорируются, notebooks/evidence/lock/transcripts сохраняются.
+10. Сохранены полные доступные пользовательские/ассистентские сообщения текущего диалога, без пересказа. Экспорт сделан до окончания сессии; финальный ответ требует обновления экспорта. Внутренние инструкции, рассуждения и tool telemetry в пользовательскую историю не включены.
+
+### Артефакты
+
+- `docs/REQUIREMENTS_ANALYSIS.md` — требования и разделение ролей.
+- `docs/FRACTAL_REVIEW.md` — архитектура, метрики, baseline, ограничения кода.
+- `docs/DATA_AVAILABILITY.md` — данные, API, ключи, глубина, качество и малые проверки.
+- `docs/STRATEGY_COMPARISON.md` — сравнительная таблица и **оценки** трудоёмкости/срока, без выбора стратегии.
+- `docs/evidence/` — raw API-пробы, результаты loaders/tests, provenance и команды в `VALIDATION.md`.
+- `.gitignore`, `requirements-phase0.lock.txt`, `scripts/phase0/` — техническая воспроизводимость разведки.
+- `llm_transcripts/` — доступный диалог, metadata и правила финального экспорта.
+- `PLAN.md` обновлён по фактическому выполнению; `DECISIONS.md` фиксирует только технические решения.
+
+### Выполненные команды
+
+Основные команды: `git clone --depth 1` (после TLS-ошибки с разовым `-c http.sslBackend=openssl`), `git rev-parse HEAD`, `python -m venv`, `pip install ./vendor/fractal-defi pypdf pymupdf pytest pytest-timeout`, `pip freeze`, `pip check`, `pdftoppm`, три API/loader скрипта и `run_validation.py` (quick start + выбранный pytest), `capture_evidence.py`, `export_session.py`. Полные воспроизводимые команды и exit codes: [docs/evidence/VALIDATION.md](docs/evidence/VALIDATION.md), [validation_runs.json](docs/evidence/validation_runs.json).
+
+### Проблемы и ограничения
+
+- Семинар не найден: его содержание, включая после 30:00, **не анализировалось**.
+- Aave API: HTTP 403 Cloudflare на трёх вариантах запроса; historical lending baseline остаётся незакрытой зависимостью.
+- The Graph: ключ не использовался, V2/V3 histories через gateway не подтверждены.
+- Publicnode: исторические eth_call на V2/V3 требуют personal token; доступ к block metadata не означает доступ к archive state. Бесплатность/условия такого токена не выяснены, платные сервисы не использовались.
+- HL старые 1h candles пусты при наличии funding; official retention 5000 свечей.
+- Basis example использует одну futures цену для обеих ног и venue proxy. Ethereum Tau pool loaders Hour/Minute растягивают daily data. Эти примеры нельзя без исправления observation builders считать корректным baseline проекта.
+- Vendor source не исправлялся; найденные ограничения подробно описаны, PR не создавался.
+- Python не был в PATH; использован установленный runtime по абсолютному пути. Установка заняла несколько минут. В корне workspace нет `.git`; `git status` из корня пытался подниматься к недоступному home. Git операции проводились только в явных vendor/tmp репозиториях; пользовательский репозиторий не создавался и не публиковался.
+- Метрики/fees финансовой стратегии на реальных данных здесь не оценивались. Длинные data-quality проверки не проводились.
+
+### Что требуется от пользователя и что далее
+
+Для завершения сверки требований нужен путь/ссылка на расшифровку семинара. Затем пользователь выбирает семейство и явно разрешает Phase 1. Предлагаемый следующий этап по существующему PLAN — Environment and baseline: реальные согласованные данные, их качество и воспроизведение исходного baseline. Автоматического перехода нет.
+
+После финального ответа нужно обновить транскрипт этой сессии и сохранить полные отдельные диалоги ChatGPT, если они использовались. Это не заменяется PROGRESS/DECISIONS.
+
+## 2026-12-06 — дополнение: README и документация fractal-defi
+
+**Выполнено в Phase 0:** изучены README, ARCHITECTURE, CONTRIBUTING, relevant release notes, narrative Sphinx pages/config, docs об agent setup и profiling, DEX replication README и real-data раздел quick_start notebook. Структурный offline audit всех 114 RST-страниц нашёл 91 automodule, для каждого существует source file/package; проверенные toctree targets существуют. Это не полный Sphinx build и не проверка каждого docstring.
+
+**Исправлены прежние выводы:**
+
+- В quick_start.ipynb есть готовые V2HoldStrategy и B&H 50/50; раньше обзор их упустил. Для общего benchmark их нужно адаптировать; историческая часть не выполнялась. Notebook называет цену spot, но фактически использует Binance futures loader.
+- FRED loader **без ключа**, через fredgraph.csv. Предыдущая отметка FRED key была ошибочной. Ряд Treasury yield не заменяет DeFi lending baseline.
+- Корректное имя generic spot entity — `SimpleSpotExchange`, не SimpleSpotEntity.
+
+**Ограничения документации:** старый SSH install recipe, отсутствующий путь quick_start в CONTRIBUTING, datetime.UTC в inline README при поддержке Python 3.10, ошибочное поле MLflowConfig.debug. Подробный DEX README ограничивает общий exact replication тезис: dilution bias, head-dependent reference window, approximate mint correction fallback и per-event tick crossing. Числа upstream не объявляются нашими результатами.
+
+**Артефакты:** обновлены FRACTAL_REVIEW, DATA_AVAILABILITY, STRATEGY_COMPARISON, PLAN, PROGRESS, DECISIONS, VALIDATION; созданы `scripts/phase0/audit_documentation.py` и `docs/evidence/documentation_audit.json`. В .gitignore добавлены документированные runs/profiles и генерируемый quick_start_result.csv, расширены проверки capture_evidence.py.
+
+**Команды/проверки:** `python -X utf8 scripts/phase0/audit_documentation.py` — exit 0; `python scripts/phase0/capture_evidence.py` — неизменённый vendor, 112 совпадающих source files, 20/20 ignore checks. Новые API-запросы, calibration и исторические backtests не выполнялись. Ранее пройденные 170 тестов не запускались повторно, так как изменены только отчёты и технический audit.
+
+**Нерешённое и далее:** Sphinx отсутствует в диагностическом venv, HTML build не проводился; это не мешает чтению исходной документации. Источник семинара по-прежнему отсутствует. Решения о стратегии и Phase 1 остаются за пользователем. Экспорт диалога дополнен доступными сообщениями; финальный ответ снова потребует обновления snapshot.
+
+## 2026-12-06 — углублённая проверка архитектуры
+
+**Сделано:** разобраны слои loader → typed histories → Observation builder → strategy/entities → result/ledger, lifecycle конструктора и run, интерфейсы spot/perp/lending/pool, persistence и Launcher/MLflow. Создана `docs/ARCHITECTURE_MAP.md` с Mermaid-диаграммой, путями source, проверенными контрактами и пределами применимости. Обновлены FRACTAL_REVIEW, PLAN, DECISIONS и VALIDATION.
+
+**Graph inspection:** использована инструкция GitNexus из vendor. В свежем clone runner/index отсутствовали. Bootstrap сначала отказал из-за записи registry/FTS extension вне workspace; причина найдена, registry перенесён поддерживаемым GITNEXUS_HOME в `tmp/`. Index-only успешно создал граф закреплённого commit: 451 file, 5961 nodes, 16677 edges, 395 flows. FTS недоступен; keyword query пустой с warning, точечные context step/execute работают. Execute context lower-bound, process walks ограничены; полнота graph не заявляется. Vendor tracked source clean, все 112 установленных files совпадают по hashes.
+
+**Реальные технические запуски:** `scripts/phase0/probe_architecture.py` — 10 checks на явно синтетических fixtures и upstream test harness, без новой trading strategy/market dataset. Подтверждены порядок шага, lazy args, deepcopy snapshots, fresh Launcher entities, сохранение позиций при повторном run; обнаружены принимаемые duplicate/reversed timestamps, неатомарный transfer, duplicate storage rows, unimplemented SQL loader и отсутствие runtime numeric type enforcement dataclass.
+
+`scripts/phase0/run_architecture_checks.py` выполнил graph list/status/query/context и 6 выбранных offline test files: **52 passed, 1 skipped, 5 warnings**, exit 0. Пропущен ручной test_read_all; warnings в pipeline empty cvar tail (строгое < q05 на одинаковых window metrics). MLflow замокан, сервер и рыночные API не использовались. Это новый отдельный прогон, не повтор исходных 170 тестов.
+
+**Новые артефакты:** ARCHITECTURE_MAP.md, два architecture-скрипта, `docs/evidence/architecture_probe.json`, `architecture_runs.json`, `architecture_tests.log`, graph/bootstrap/retry logs. Регенерирован upstream/hash/ignore evidence; доступный transcript обновлён. Команды воспроизведения — VALIDATION.md.
+
+**Ограничения/решения:** исследования доходности, calibration и новая стратегия не выполнялись. Graph FTS/полнота динамических связей остаются ограничениями; source не исправлялся. Семинар не появился. От пользователя по-прежнему нужен его источник; Phase 1 — только после выбора семейства и явного разрешения.
+
+## 2026-12-06 — Python и зависимости
+
+**Сделано:** сверены setup.py, requirements.txt, pre-commit config, CI matrix, example requirements, Dockerfile и installed package metadata. Создана `docs/ENVIRONMENT_REVIEW.md`; обновлены FRACTAL_REVIEW, PLAN, PROGRESS, DECISIONS и VALIDATION. Добавлены `scripts/phase0/audit_dependencies.py` и `docs/evidence/dependency_audit.json` с hashes источников.
+
+**Выполненная команда:** `python -X utf8 scripts/phase0/audit_dependencies.py`, exit 0. Проверены isolated CPython 3.12.14/win-amd64, 6 runtime constraints и их соответствие metadata, равенство requirements.txt спискам runtime+dev, все 109 текущих pins и pip check. Новые пакеты не устанавливались, Python не обновлялся; финансовые тесты не повторялись, так как runtime не менялся.
+
+**Выводы/ограничения:** fractal декларирует Python 3.10–3.13, но текущие NumPy 2.5.5/SciPy 1.18.1/contourpy 1.4.0/networkx 3.7 требуют >=3.12. Для hypothetical Python 3.10 Requires-Python отвергает 25 текущих pins, для 3.11 — 4; это metadata audit, не попытки установки. На 3.13 metadata-only конфликтов не найдено, но эта среда не тестировалась. Native wheels относятся к cp312/win-amd64; freeze содержит Windows-only и PDF/test пакеты. Pip 25.0.1 установлен; временные build dependencies не попадают в freeze.
+
+**Дополнительные зависимости:** web3, Sphinx, ipykernel, CatBoost/HDBSCAN/statsmodels отсутствуют и не нужны для уже выполненных subset checks. Stock DEX replication/notebook/ML examples потребуют своих пакетов. Docker server использует MLflow 2.14.1, текущий client — 3.18.0; end-to-end совместимость не проверялась и несовместимость не утверждается.
+
+**Решения пользователя/далее:** для этой технической проверки решений не требуется. Семинар всё ещё нужен для сверки требований. Phase 1 и финальная research environment — только после явного разрешения. Snapshot доступного диалога дополнен, финальный ответ потребует обновления экспорта.

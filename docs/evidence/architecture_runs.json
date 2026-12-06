@@ -1,0 +1,121 @@
+{
+  "checked_at_utc": "2026-12-06T10:30:39.576772+00:00",
+  "commands": [
+    {
+      "name": "architecture_graph_list",
+      "args": [
+        "list"
+      ],
+      "exit_code": 0,
+      "log": "docs/evidence/architecture_graph_list.log"
+    },
+    {
+      "name": "architecture_graph_status",
+      "args": [
+        "status",
+        "--repo",
+        "fractal-defi"
+      ],
+      "exit_code": 0,
+      "log": "docs/evidence/architecture_graph_status.log"
+    },
+    {
+      "name": "architecture_graph_query",
+      "args": [
+        "query",
+        "BaseStrategy",
+        "--repo",
+        "fractal-defi",
+        "--limit",
+        "2"
+      ],
+      "exit_code": 0,
+      "log": "docs/evidence/architecture_graph_query.log"
+    },
+    {
+      "name": "architecture_graph_step",
+      "args": [
+        "context",
+        "step",
+        "--repo",
+        "fractal-defi",
+        "--file",
+        "fractal/core/base/strategy/strategy.py",
+        "--limit",
+        "30"
+      ],
+      "exit_code": 0,
+      "log": "docs/evidence/architecture_graph_step.log"
+    },
+    {
+      "name": "architecture_graph_execute",
+      "args": [
+        "context",
+        "execute",
+        "--repo",
+        "fractal-defi",
+        "--file",
+        "fractal/core/base/entity.py",
+        "--limit",
+        "30"
+      ],
+      "exit_code": 0,
+      "log": "docs/evidence/architecture_graph_execute.log"
+    },
+    {
+      "name": "architecture_tests",
+      "command": [
+        "C:\\Users\\vcoj0\\OneDrive\\Рабочий стол\\Defi\\FinalProject\\.venv-phase0\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-c",
+        "vendor/fractal-defi/pytest.ini",
+        "-o",
+        "addopts=",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=tmp/pytest-architecture",
+        "-m",
+        "not integration and not slow and not benchmark",
+        "vendor/fractal-defi/tests/core/test_step_immutability.py",
+        "vendor/fractal-defi/tests/core/test_strategy_transfer.py",
+        "vendor/fractal-defi/tests/core/test_strategy_total_balance.py",
+        "vendor/fractal-defi/tests/core/test_observation_sqlite_storage.py",
+        "vendor/fractal-defi/tests/core/test_execution_telemetry.py",
+        "vendor/fractal-defi/tests/core/test_pipeline.py"
+      ],
+      "exit_code": 0,
+      "log": "docs/evidence/architecture_tests.log"
+    }
+  ],
+  "graph_metadata": {
+    "lastCommit": "5a2812054f9fba669c6c829f9d8b4b9ed7cc0586",
+    "indexedAt": "2026-12-06T10:27:56.182Z",
+    "stats": {
+      "files": 451,
+      "nodes": 5961,
+      "edges": 16677,
+      "communities": 310,
+      "processes": 395,
+      "embeddings": 0
+    },
+    "capabilities": {
+      "graph": {
+        "provider": "ladybugdb",
+        "status": "available"
+      },
+      "fts": {
+        "provider": "ladybugdb-fts",
+        "status": "unavailable",
+        "skipReason": "extension-unavailable"
+      },
+      "vectorSearch": {
+        "provider": "ladybugdb-vector",
+        "status": "unavailable",
+        "exactScanLimit": 10000
+      }
+    }
+  },
+  "limitations": "Graph has no FTS/vector search and reports unresolved dynamic receivers and capped process walks; source and runtime checks remain necessary"
+}

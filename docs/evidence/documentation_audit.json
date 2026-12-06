@@ -1,0 +1,778 @@
+{
+  "checked_at_utc": "2026-12-06T10:20:41.832512+00:00",
+  "commit": "5a2812054f9fba669c6c829f9d8b4b9ed7cc0586",
+  "scope": "Offline documentation structure, literal examples and installed API signatures; no full Sphinx build or network",
+  "checks": {
+    "rst_files": 114,
+    "automodule_references": 91,
+    "missing_module_files": [],
+    "missing_toctree_pages": [],
+    "readme_inline_uses_datetime_UTC": true,
+    "packaged_quick_start_uses_timezone": true,
+    "contributing_legacy_quick_start_path_exists": false,
+    "actual_quick_start_path_exists": true,
+    "fred_requires_api_key": false,
+    "fred_default_endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv",
+    "mlflow_config_has_debug": false,
+    "experiment_config_has_debug": true,
+    "notebook_v2_strategy_cells_zero_based": [
+      26
+    ],
+    "notebook_price_loader_api_section": "futures",
+    "explicit_spot_loader_api_section": "spot",
+    "actual_generic_spot_class": "SimpleSpotExchange",
+    "sphinx_available_in_phase0_venv": false
+  },
+  "source_inventory": [
+    {
+      "path": "ARCHITECTURE.md",
+      "sha256": "af766625129daf3f30103d1f6a9066108ae22456ba57bc263eb4f9c8fea335c2",
+      "lines": 508,
+      "bytes": 22366
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "a94540df843375b3b1981c31566127fe7ac0b83d4c1a9eb8fa76353f1cc11eed",
+      "lines": 546,
+      "bytes": 38677
+    },
+    {
+      "path": "CITATION.cff",
+      "sha256": "03c3eec1ad6490f7c8d6e219f9280e233fa1830cf9b6f53f0833aa3aa2456812",
+      "lines": 36,
+      "bytes": 1125
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "30096e510231216f066c4bf01f1948e8d7a2c0ea9c5a6c19d1196061f7643358",
+      "lines": 336,
+      "bytes": 16236
+    },
+    {
+      "path": "docs/agentic-setup.md",
+      "sha256": "b131df75221d71cb24107c99791204c640c7eb5c7d7e56541450af5d43c93a8b",
+      "lines": 81,
+      "bytes": 3118
+    },
+    {
+      "path": "docs/profiles/README.md",
+      "sha256": "a146be09982d1fc111c2af30c0301be1d16c50c39bc8bb4fc03ecab4d1856235",
+      "lines": 36,
+      "bytes": 1088
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "06b80d3a78878f50be4e39b690fbb0e6b2741fafb7926746e5e8a5ef1e2699b7",
+      "lines": 9,
+      "bytes": 170
+    },
+    {
+      "path": "docs/source/conf.py",
+      "sha256": "4ac9bf5592e5e68692ba3695e89db15d3d06a9086c94a106ca95e905eaa3c142",
+      "lines": 93,
+      "bytes": 3522
+    },
+    {
+      "path": "docs/source/fractal.core.base.action.rst",
+      "sha256": "83cbbc444ceaffc6703b72a9166d76e81d09e0f37e2586c8bb88b26dab8a0da9",
+      "lines": 7,
+      "bytes": 167
+    },
+    {
+      "path": "docs/source/fractal.core.base.entity.rst",
+      "sha256": "6f46fc5d4930da860ee9a27ef3641baa218672f5bee8aa26545a1823e474bf4a",
+      "lines": 7,
+      "bytes": 167
+    },
+    {
+      "path": "docs/source/fractal.core.base.execution.rst",
+      "sha256": "68808d484b74b08513f5d30ffc9226d8a0c3597a5c7fe0c5820ed3818ae44c3c",
+      "lines": 7,
+      "bytes": 176
+    },
+    {
+      "path": "docs/source/fractal.core.base.observations.observation.rst",
+      "sha256": "d9f754ebe9db7a833d46de520ad2ee373c50cdec428285b4c340df5e5900330f",
+      "lines": 7,
+      "bytes": 221
+    },
+    {
+      "path": "docs/source/fractal.core.base.observations.observations_storage.rst",
+      "sha256": "a1a6db37844ff58483d136f6a56450fdd233bec935609790f7a6743224f48c8c",
+      "lines": 7,
+      "bytes": 250
+    },
+    {
+      "path": "docs/source/fractal.core.base.observations.rst",
+      "sha256": "d02d28d7111a9184f7b1007b71d69933cf120b195b965928233ea8bf0cab04c5",
+      "lines": 12,
+      "bytes": 294
+    },
+    {
+      "path": "docs/source/fractal.core.base.observations.sqlite_storage.rst",
+      "sha256": "80a262f5c08cebbe0a4684ece40375ca2adb11e5e7a6405a50ca6e2b29013af4",
+      "lines": 7,
+      "bytes": 232
+    },
+    {
+      "path": "docs/source/fractal.core.base.rst",
+      "sha256": "2a5bd615905d07624442c31b3f832df6b48ca79f84cc4b2bdfb2e76dff66fd75",
+      "lines": 22,
+      "bytes": 361
+    },
+    {
+      "path": "docs/source/fractal.core.base.strategy.bootstrap.rst",
+      "sha256": "516a4bc21610603cbcb405919da194ccd322f0e35981a4a7f277853c28d79926",
+      "lines": 7,
+      "bytes": 203
+    },
+    {
+      "path": "docs/source/fractal.core.base.strategy.logger.rst",
+      "sha256": "bde1139939cc2f4cad1649b044caa3a36898d955aadc96051f8fdbffd49672a5",
+      "lines": 7,
+      "bytes": 194
+    },
+    {
+      "path": "docs/source/fractal.core.base.strategy.result.rst",
+      "sha256": "aab8feb4aa3ec4d5aca8c103187e316b964924de49f8ac387274acc2f6b26901",
+      "lines": 7,
+      "bytes": 194
+    },
+    {
+      "path": "docs/source/fractal.core.base.strategy.rst",
+      "sha256": "5ddcca5326bda70a633e89d5b5d1e3abef80698b42d32b8ba05b96e70187cbcd",
+      "lines": 13,
+      "bytes": 290
+    },
+    {
+      "path": "docs/source/fractal.core.base.strategy.strategy.rst",
+      "sha256": "233eef7ee92039798aa332f057f9731f70b3b2dac09f1462ce43908e3d9acb3a",
+      "lines": 7,
+      "bytes": 200
+    },
+    {
+      "path": "docs/source/fractal.core.base.time.rst",
+      "sha256": "a734aef2155932d8a68befcb3f113eda71ccac70d12e613c486f71beac19bb7b",
+      "lines": 7,
+      "bytes": 161
+    },
+    {
+      "path": "docs/source/fractal.core.entities.base.fixed_term.rst",
+      "sha256": "cf8d75686b1bd8130c543120390511138b56ee547c8524aea767581907957079",
+      "lines": 7,
+      "bytes": 208
+    },
+    {
+      "path": "docs/source/fractal.core.entities.base.hedge.rst",
+      "sha256": "4d657099696fb2496bc39df616c7be8aacb272063eadefae93f7d82341f0f877",
+      "lines": 7,
+      "bytes": 191
+    },
+    {
+      "path": "docs/source/fractal.core.entities.base.lending.rst",
+      "sha256": "a0a490d1fb20b15e596f99d0218e3af8f788ee35ad35d21f67030cf9e5d858b1",
+      "lines": 7,
+      "bytes": 197
+    },
+    {
+      "path": "docs/source/fractal.core.entities.base.liquid_staking.rst",
+      "sha256": "6e72bda5c182ef5e832caba6d2556469c7a3c00b1ffb45e7021be56e8b10f007",
+      "lines": 7,
+      "bytes": 220
+    },
+    {
+      "path": "docs/source/fractal.core.entities.base.perp.rst",
+      "sha256": "16159afbaf5902d1079577d44d858684f3e3b7bed6fd252c6351e0841f37f184",
+      "lines": 7,
+      "bytes": 188
+    },
+    {
+      "path": "docs/source/fractal.core.entities.base.pool.rst",
+      "sha256": "c9216064944efaa13cab7c5d60aaaee6a3f8f03cbbc2d0733d14383301b0dce7",
+      "lines": 7,
+      "bytes": 188
+    },
+    {
+      "path": "docs/source/fractal.core.entities.base.rst",
+      "sha256": "22494c5b6b20c472bde3f4c5995a5b11713cd6b5adca10f56198bef71e740576",
+      "lines": 16,
+      "bytes": 405
+    },
+    {
+      "path": "docs/source/fractal.core.entities.base.spot.rst",
+      "sha256": "a9776b208be49a2e8d2322b843e28be781f931caa0b4a13dc467ab53ea45e894",
+      "lines": 7,
+      "bytes": 188
+    },
+    {
+      "path": "docs/source/fractal.core.entities.models.aave_math.rst",
+      "sha256": "a09d8752a67161f776b72003fd64ea38bf40ed566e0d29052aae44d33a4eeff0",
+      "lines": 7,
+      "bytes": 212
+    },
+    {
+      "path": "docs/source/fractal.core.entities.models.allocation_math.rst",
+      "sha256": "4449d46c168e2332fb4ca1bd2bbdaccdb8b4dbf63e20dceb54e393073dd43a8d",
+      "lines": 7,
+      "bytes": 229
+    },
+    {
+      "path": "docs/source/fractal.core.entities.models.boros_math.rst",
+      "sha256": "1644f13db76c0a9941f95f93c6b091ffaf3fe013289657f1b2ebaf555d63deb9",
+      "lines": 7,
+      "bytes": 214
+    },
+    {
+      "path": "docs/source/fractal.core.entities.models.morpho_market_sim.rst",
+      "sha256": "249caa8a63764b1ebb991b0163f85db11a7f68758d9fe840c7318a61eb2a238c",
+      "lines": 7,
+      "bytes": 237
+    },
+    {
+      "path": "docs/source/fractal.core.entities.models.morpho_math.rst",
+      "sha256": "4b1f575fb59fda857be84707c3f1a9a93c2202263ee3260d2ddce49b67ba4be8",
+      "lines": 7,
+      "bytes": 217
+    },
+    {
+      "path": "docs/source/fractal.core.entities.models.pendle_math.rst",
+      "sha256": "87b50cc51e2442859d426c4696dd0e7e1391f96692823b445f66712e540c4a4f",
+      "lines": 7,
+      "bytes": 217
+    },
+    {
+      "path": "docs/source/fractal.core.entities.models.rst",
+      "sha256": "55e7c7d5093e73d4db6eb29c1f49b7959bb66fd8844b85f354a8fe77b360f69c",
+      "lines": 24,
+      "bytes": 604
+    },
+    {
+      "path": "docs/source/fractal.core.entities.models.uniswap_v3_fees.rst",
+      "sha256": "24e19c56dcb7a0f89766136ef077f5397da7248f06389598c60a5a26f5a6928a",
+      "lines": 7,
+      "bytes": 231
+    },
+    {
+      "path": "docs/source/fractal.core.entities.protocols.aave.rst",
+      "sha256": "3be4094235d16cba0538c052ea90c28d88b0d16a787deb987da9c10dfa583ee5",
+      "lines": 7,
+      "bytes": 203
+    },
+    {
+      "path": "docs/source/fractal.core.entities.protocols.boros.rst",
+      "sha256": "3fdcf8800ad23be89863c362f4e7e35960391d44aaab7a1b6165e02226a92ca1",
+      "lines": 7,
+      "bytes": 206
+    },
+    {
+      "path": "docs/source/fractal.core.entities.protocols.hyperliquid.rst",
+      "sha256": "b32633c5e20afbeec110ef51edb74476b45d107941b13a5357f71ecf19d4899b",
+      "lines": 7,
+      "bytes": 224
+    },
+    {
+      "path": "docs/source/fractal.core.entities.protocols.morpho.rst",
+      "sha256": "26d784b97c93a9be551cb0551000dd86973c484491366fedd1c2a99f60e1a5ef",
+      "lines": 7,
+      "bytes": 209
+    },
+    {
+      "path": "docs/source/fractal.core.entities.protocols.morpho_supply.rst",
+      "sha256": "2e2b9d71c6a86674ea5e49713cc3f0d40e13dcc76f98eb0090dcab434eb568d4",
+      "lines": 7,
+      "bytes": 230
+    },
+    {
+      "path": "docs/source/fractal.core.entities.protocols.pendle_pt.rst",
+      "sha256": "1b52ee73962e81ad44a163b5b4be3c77005abe7ff96999457b4ae833e68311c0",
+      "lines": 7,
+      "bytes": 220
+    },
+    {
+      "path": "docs/source/fractal.core.entities.protocols.rst",
+      "sha256": "2ce18ffbf53de78c3eb5794ee99c7771a00df762585191a9555055d7de80e055",
+      "lines": 19,
+      "bytes": 607
+    },
+    {
+      "path": "docs/source/fractal.core.entities.protocols.steth.rst",
+      "sha256": "3bb6e9ac3ea413dc6d96a9b800dd48068902be8cef8494a15370048e25069fea",
+      "lines": 7,
+      "bytes": 206
+    },
+    {
+      "path": "docs/source/fractal.core.entities.protocols.uniswap_v2_lp.rst",
+      "sha256": "71e55291af4950d66ad0589fb9b6a501edab91b04a4555e85c73f15da03586ba",
+      "lines": 7,
+      "bytes": 234
+    },
+    {
+      "path": "docs/source/fractal.core.entities.protocols.uniswap_v3_lp.rst",
+      "sha256": "e30301002cfcff9e137ea2e271d61eb6b60f6355ba0e95d04404d570946475a4",
+      "lines": 7,
+      "bytes": 234
+    },
+    {
+      "path": "docs/source/fractal.core.entities.protocols.uniswap_v3_spot.rst",
+      "sha256": "a5267e7a1fcd791580d19e798fe7589e231eb2f46d2c69589965f6e09e64601e",
+      "lines": 7,
+      "bytes": 240
+    },
+    {
+      "path": "docs/source/fractal.core.entities.rst",
+      "sha256": "4840beac7f558dd57b5055f1279063dff30593d95eb275516229b000b1050bc2",
+      "lines": 21,
+      "bytes": 366
+    },
+    {
+      "path": "docs/source/fractal.core.entities.simple.lending.rst",
+      "sha256": "118010d363a01699e9fe02d36468810c7f8bdce486f735cae08fe40f17d2c147",
+      "lines": 7,
+      "bytes": 203
+    },
+    {
+      "path": "docs/source/fractal.core.entities.simple.liquid_staking.rst",
+      "sha256": "2caea002264b627e196ec0830e52eb0ae738187a9688742c054549700c7be5f0",
+      "lines": 7,
+      "bytes": 226
+    },
+    {
+      "path": "docs/source/fractal.core.entities.simple.perp.rst",
+      "sha256": "32e5df3223f9d366f1e4b8dc3f9dab11b85d27407553aebe5d5abc2dc86b6841",
+      "lines": 7,
+      "bytes": 194
+    },
+    {
+      "path": "docs/source/fractal.core.entities.simple.pool.rst",
+      "sha256": "8acf8f5dab6a335c81e82d01a1ca2457cc04f7b2800dee8e00f6e2e386590229",
+      "lines": 7,
+      "bytes": 194
+    },
+    {
+      "path": "docs/source/fractal.core.entities.simple.rst",
+      "sha256": "1534410e1a133b3bf903923ba2d16db5070aaa86918a6810e110ac54a1abf260",
+      "lines": 14,
+      "bytes": 340
+    },
+    {
+      "path": "docs/source/fractal.core.entities.simple.spot.rst",
+      "sha256": "a5d08859992ab0eb36f000566b0fd514b48c9dde0582665ce0a6dc3e7593828f",
+      "lines": 7,
+      "bytes": 194
+    },
+    {
+      "path": "docs/source/fractal.core.entities.single_spot_exchange.rst",
+      "sha256": "bb4d5376d3850aaec79127d210acd118b7d094d076a667977faba8fd4f545b3c",
+      "lines": 7,
+      "bytes": 225
+    },
+    {
+      "path": "docs/source/fractal.core.launcher.rst",
+      "sha256": "4c22606b09edd57a9ac811a67c19184cc7322847953c9c9f9a2f4ae1a4fcbe07",
+      "lines": 7,
+      "bytes": 158
+    },
+    {
+      "path": "docs/source/fractal.core.pipeline.rst",
+      "sha256": "cc7192bb3c21605d1b91e6e3c8b8ff021bb287f4250bb1078752ef84cf23406e",
+      "lines": 7,
+      "bytes": 158
+    },
+    {
+      "path": "docs/source/fractal.core.rst",
+      "sha256": "84d5a9085c78650a0471c675e307040def7d0ab1025f95c49b37a6663186f8e4",
+      "lines": 20,
+      "bytes": 268
+    },
+    {
+      "path": "docs/source/fractal.loaders.aave.rst",
+      "sha256": "658f91fe37a8d39189727ef56f81f47e1e79b2525e59251011ec48a8c2061201",
+      "lines": 7,
+      "bytes": 155
+    },
+    {
+      "path": "docs/source/fractal.loaders.base_loader.rst",
+      "sha256": "07f5eb9440d10c9e6cf1aa2369ddc149614b36e1634c36d7fdcc61facb006fbd",
+      "lines": 7,
+      "bytes": 178
+    },
+    {
+      "path": "docs/source/fractal.loaders.binance.binance_client.rst",
+      "sha256": "4613215f781d4b3ad6f5478edf43f5e2ed8a6a845a01d15bb4712bbf27a365d7",
+      "lines": 7,
+      "bytes": 211
+    },
+    {
+      "path": "docs/source/fractal.loaders.binance.binance_funding_rates.rst",
+      "sha256": "17ca0851bf96dfaa2955ce43700c59764ea5b01222a31996043dddb4c37d914e",
+      "lines": 7,
+      "bytes": 234
+    },
+    {
+      "path": "docs/source/fractal.loaders.binance.binance_prices.rst",
+      "sha256": "87ab2ea0833e0a5c4e72fe885b87c0bf6920f68ef6dd3c9ac228de6df2e43179",
+      "lines": 7,
+      "bytes": 211
+    },
+    {
+      "path": "docs/source/fractal.loaders.binance.rst",
+      "sha256": "54c74923eca1725eb91f2a46ab899b64b17e382d551fcd7db9ba85612b4bd3ce",
+      "lines": 12,
+      "bytes": 263
+    },
+    {
+      "path": "docs/source/fractal.loaders.boros.rst",
+      "sha256": "1c947bbdc518275049e2f22b19b360420cf8ac320c4415a65faa17d2e43ec473",
+      "lines": 7,
+      "bytes": 158
+    },
+    {
+      "path": "docs/source/fractal.loaders.defillama.defillama.rst",
+      "sha256": "c6f1cf4a5444e65c4e6e4b8788bd33c44db81ae483005ac8cfbde407a9d8e9b1",
+      "lines": 7,
+      "bytes": 200
+    },
+    {
+      "path": "docs/source/fractal.loaders.defillama.rst",
+      "sha256": "795efbfb51a1ca4ad95a2c0c64af06011bee1d4fe78211d6bf4f673d88df8734",
+      "lines": 10,
+      "bytes": 171
+    },
+    {
+      "path": "docs/source/fractal.loaders.etherscan.rst",
+      "sha256": "74b7415bd3d3d1c75fe818c05537d99414802a5178b47fe0a150fcf7f91b8f85",
+      "lines": 7,
+      "bytes": 170
+    },
+    {
+      "path": "docs/source/fractal.loaders.fred.rst",
+      "sha256": "8b171654445c35b71d0d43fc430bb40419dc6f6ca2c77bb42188ee9589f6eaa7",
+      "lines": 7,
+      "bytes": 155
+    },
+    {
+      "path": "docs/source/fractal.loaders.gmx_v1.rst",
+      "sha256": "0826e25b6cac42b87813fcc6d6e07e901a04b428b735b43bc27f5b18ac48e758",
+      "lines": 7,
+      "bytes": 163
+    },
+    {
+      "path": "docs/source/fractal.loaders.hyperliquid.rst",
+      "sha256": "75135b93080d8b9fa672223f778386683ebd664fd4a4983ca16d55117edc922d",
+      "lines": 7,
+      "bytes": 176
+    },
+    {
+      "path": "docs/source/fractal.loaders.morpho.rst",
+      "sha256": "55df909688b247aa3f23e7c3aef27d75d7fb03cc355da4f07b9f24832a5c72b5",
+      "lines": 7,
+      "bytes": 161
+    },
+    {
+      "path": "docs/source/fractal.loaders.morpho_markets.rst",
+      "sha256": "7f3363ff9fa00e534b3b886761cb1608663f583fef46e17e21ae997a2019d9f0",
+      "lines": 7,
+      "bytes": 185
+    },
+    {
+      "path": "docs/source/fractal.loaders.onchain.gas_history.rst",
+      "sha256": "f0cbfd381d6b6295ed0b32fee061ad7c3f8b216067796d0c6dbcbf613848e092",
+      "lines": 7,
+      "bytes": 202
+    },
+    {
+      "path": "docs/source/fractal.loaders.onchain.log_reader.rst",
+      "sha256": "e37c3a81eeec5497616b0d521434983ba43dcd7918f2df4aedeb7a253bd41a3f",
+      "lines": 7,
+      "bytes": 199
+    },
+    {
+      "path": "docs/source/fractal.loaders.onchain.morpho_oracle.rst",
+      "sha256": "e195f027fa8669499187fa066a2eadc1f7ac992f23795e334796a6893100eedd",
+      "lines": 7,
+      "bytes": 208
+    },
+    {
+      "path": "docs/source/fractal.loaders.onchain.rst",
+      "sha256": "6d90d3ca2b670c632e7d9a56f55e2e829d7b51c9a9707a0f091066e058337c60",
+      "lines": 13,
+      "bytes": 293
+    },
+    {
+      "path": "docs/source/fractal.loaders.onchain.uniswap_v3_swaps.rst",
+      "sha256": "a8ad7b236e644606a538a986b758b9536d2208a71851a4fa37869ff96cf19c52",
+      "lines": 7,
+      "bytes": 219
+    },
+    {
+      "path": "docs/source/fractal.loaders.pendle.rst",
+      "sha256": "0f574000c8b6b92d58ab270d59e734ec637389af5df9534db3d116018d5f7881",
+      "lines": 7,
+      "bytes": 161
+    },
+    {
+      "path": "docs/source/fractal.loaders.rpc.rst",
+      "sha256": "31714afd35036e55f5c2659b6c742d38e8b8bb4ff2f49069d60d5adea0fff295",
+      "lines": 7,
+      "bytes": 152
+    },
+    {
+      "path": "docs/source/fractal.loaders.rst",
+      "sha256": "1fe5a46cd1aa067caaffceadf927337380edc93314ef5801f437ad2872de2ba8",
+      "lines": 33,
+      "bytes": 659
+    },
+    {
+      "path": "docs/source/fractal.loaders.simulations.constant_fundings.rst",
+      "sha256": "8b51f5e5fc36c0f044b985af46a5b26ab1da2284d96be67fea716bbf4dc82592",
+      "lines": 7,
+      "bytes": 232
+    },
+    {
+      "path": "docs/source/fractal.loaders.simulations.monte_carlo.rst",
+      "sha256": "96164e1917c035b3fe6b0ede059cc9eb41e9f0aaed401541439171940cd37a94",
+      "lines": 7,
+      "bytes": 214
+    },
+    {
+      "path": "docs/source/fractal.loaders.simulations.monte_carlo_gbm.rst",
+      "sha256": "68514d8c34d1ec67754ed4ef831f962c7606b38701cf5c3a29dd7b911bf9c515",
+      "lines": 7,
+      "bytes": 228
+    },
+    {
+      "path": "docs/source/fractal.loaders.simulations.rst",
+      "sha256": "b5defa66755e7d7cb54ab09f83308ee0d2114afeb6a69d6a67e1392b629628ba",
+      "lines": 12,
+      "bytes": 277
+    },
+    {
+      "path": "docs/source/fractal.loaders.structs.rst",
+      "sha256": "c7976b351c4cbcf91af5782dd21f6d7e02789ec959865e69b87b4e7e501b0d35",
+      "lines": 7,
+      "bytes": 164
+    },
+    {
+      "path": "docs/source/fractal.loaders.thegraph.aerodrome.aerodrome.rst",
+      "sha256": "c1f1c212152c31209d2ca9c9fb953290a9eb4b5753fe18168e74fa16cbfd6126",
+      "lines": 7,
+      "bytes": 227
+    },
+    {
+      "path": "docs/source/fractal.loaders.thegraph.aerodrome.rst",
+      "sha256": "eff746dfb43f97f4e3c95064249f731dd4ef61c573d2549126f5068b86e3cc56",
+      "lines": 10,
+      "bytes": 198
+    },
+    {
+      "path": "docs/source/fractal.loaders.thegraph.base_graph_loader.rst",
+      "sha256": "70233c5fa37a0871ffd8d650199c89028eefa71a214bdc9221afccd02096deb7",
+      "lines": 7,
+      "bytes": 225
+    },
+    {
+      "path": "docs/source/fractal.loaders.thegraph.lido.rst",
+      "sha256": "b6ba29c4d688c34a9a1c97d92cf184f24c25675419a20e4486d90a44a3200969",
+      "lines": 7,
+      "bytes": 182
+    },
+    {
+      "path": "docs/source/fractal.loaders.thegraph.rst",
+      "sha256": "5032566537d5316ad2c081b8f9a4354236318b91f07a12c89fde0c7537f71a41",
+      "lines": 21,
+      "bytes": 392
+    },
+    {
+      "path": "docs/source/fractal.loaders.thegraph.uniswap_v2.rst",
+      "sha256": "5ea7dc25a9ff799c2e0706cf6449a8b430ba23f10af4f3d3658ce042f28009ab",
+      "lines": 11,
+      "bytes": 269
+    },
+    {
+      "path": "docs/source/fractal.loaders.thegraph.uniswap_v2.uniswap_v2_ethereum.rst",
+      "sha256": "e35cbcce8d5866b8fce4b91aa3857e4ef32e7aa7e983e8387100e1ccaf98180d",
+      "lines": 7,
+      "bytes": 266
+    },
+    {
+      "path": "docs/source/fractal.loaders.thegraph.uniswap_v2.uniswap_v2_pool.rst",
+      "sha256": "9ac5573051979a91d7683d505ccaa2f6a3e336796ff8aba4dae51981f44988d1",
+      "lines": 7,
+      "bytes": 254
+    },
+    {
+      "path": "docs/source/fractal.loaders.thegraph.uniswap_v3.rst",
+      "sha256": "204daacda42be0ac0a41dffe199b8e5c571b38a81192764a3895ff1699523658",
+      "lines": 15,
+      "bytes": 503
+    },
+    {
+      "path": "docs/source/fractal.loaders.thegraph.uniswap_v3.uniswap_loader.rst",
+      "sha256": "94f09f1828830fbd5510cb0eb5b0db4ad9cdd11ebbd2361ba4a92f46d55697cd",
+      "lines": 7,
+      "bytes": 249
+    },
+    {
+      "path": "docs/source/fractal.loaders.thegraph.uniswap_v3.uniswap_v3_arbitrum.rst",
+      "sha256": "4b38f1e773bc988e557886d98869d230ec61d4aa73f595ea5242ebfa925b71ca",
+      "lines": 7,
+      "bytes": 266
+    },
+    {
+      "path": "docs/source/fractal.loaders.thegraph.uniswap_v3.uniswap_v3_base.rst",
+      "sha256": "e77595eb4736964806c010c65c9da0ff55f6204ba74cc7d3690513c1ee0e9712",
+      "lines": 7,
+      "bytes": 261
+    },
+    {
+      "path": "docs/source/fractal.loaders.thegraph.uniswap_v3.uniswap_v3_ethereum.rst",
+      "sha256": "90561bda2dd6287d98db600b417d214cc4881db71be01beb0cb559e26ea83ae9",
+      "lines": 7,
+      "bytes": 266
+    },
+    {
+      "path": "docs/source/fractal.loaders.thegraph.uniswap_v3.uniswap_v3_pool.rst",
+      "sha256": "29393b60b14c983815512fba216942d8fb29cd4106a706cd9700db92c839e6a8",
+      "lines": 7,
+      "bytes": 254
+    },
+    {
+      "path": "docs/source/fractal.loaders.thegraph.uniswap_v3.uniswap_v3_spot_prices.rst",
+      "sha256": "10b4425d86266b5d41fedc262dfe18a6bb4b4fdcbc1d6802a84fc391db9fc7ae",
+      "lines": 7,
+      "bytes": 277
+    },
+    {
+      "path": "docs/source/fractal.rst",
+      "sha256": "f21860a0fe1213fa8ae931f8c05dd127d1eceb855874611672e8ad784b8cb8d1",
+      "lines": 12,
+      "bytes": 157
+    },
+    {
+      "path": "docs/source/fractal.strategies.basis_trading_strategy.rst",
+      "sha256": "4c6d30c634995509d9d0711a75c69d8c109a95c4c12b4fb5104b2b2ea4da39d6",
+      "lines": 7,
+      "bytes": 222
+    },
+    {
+      "path": "docs/source/fractal.strategies.fixed_range_liquidity_provision.rst",
+      "sha256": "ff4fb956365dad3adc2538b9ca6e70d1fa9e06cfd093afeb9885e4d650618a5a",
+      "lines": 7,
+      "bytes": 251
+    },
+    {
+      "path": "docs/source/fractal.strategies.hedged_pt.rst",
+      "sha256": "9ab57bfae2c994b7ca29ff181a9471f06acfaa7ead397b417ef725ba5a0c4d81",
+      "lines": 7,
+      "bytes": 181
+    },
+    {
+      "path": "docs/source/fractal.strategies.hyperliquid_basis.rst",
+      "sha256": "b12c8aa91c204d2c75d4bcada84d2d20999216d94e87267fe5567e78a20de6c6",
+      "lines": 7,
+      "bytes": 205
+    },
+    {
+      "path": "docs/source/fractal.strategies.leveraged_pt.rst",
+      "sha256": "493addf649c8943f2eb1ef97a8db8e122cd0c17e8560883dc54b3760f432f88c",
+      "lines": 7,
+      "bytes": 190
+    },
+    {
+      "path": "docs/source/fractal.strategies.morpho_leveraged_pt.rst",
+      "sha256": "4f84df2cccc5af9e7888d1093fa6a2647e7f2394eacb2a6b1069d9853706908a",
+      "lines": 7,
+      "bytes": 213
+    },
+    {
+      "path": "docs/source/fractal.strategies.morpho_rate_hedged_leveraged_pt.rst",
+      "sha256": "1925898b8abe7507b7e787d987d29eba5b75dddf317cb12ef6450ac2f0c45c35",
+      "lines": 7,
+      "bytes": 253
+    },
+    {
+      "path": "docs/source/fractal.strategies.morpho_supply_allocation.rst",
+      "sha256": "4a00f5fa9ea07fb750c78ae4aacd9b93242fd0aa115093b7d07558d3843b82b9",
+      "lines": 7,
+      "bytes": 224
+    },
+    {
+      "path": "docs/source/fractal.strategies.morpho_supply_common.rst",
+      "sha256": "6d0ca6ee5da62ac7229f3ac41e9b2bef1910f0033eafee1b0d709c3b646a523f",
+      "lines": 7,
+      "bytes": 215
+    },
+    {
+      "path": "docs/source/fractal.strategies.morpho_supply_rotation.rst",
+      "sha256": "52bc5852a8d67b71e83ba13550ca6808d3ddaea04578df3278643a7ad4474439",
+      "lines": 7,
+      "bytes": 218
+    },
+    {
+      "path": "docs/source/fractal.strategies.perp_hedged_pt.rst",
+      "sha256": "547d5862fc0ff7524f911b0fb16f655dd0da9e7b3975da81370a14b4d8ca6910",
+      "lines": 7,
+      "bytes": 198
+    },
+    {
+      "path": "docs/source/fractal.strategies.rate_hedged_leveraged_pt.rst",
+      "sha256": "11b9e5a7520a9cc0c3fc6e3da98f47b4b3f1badfbe31774cae843097b042d1c9",
+      "lines": 7,
+      "bytes": 230
+    },
+    {
+      "path": "docs/source/fractal.strategies.rst",
+      "sha256": "057a70fbc648b0e89c0630983d597dfa384200cdf404043b072c8f85c3aeae33",
+      "lines": 22,
+      "bytes": 692
+    },
+    {
+      "path": "docs/source/fractal.strategies.tau_reset_strategy.rst",
+      "sha256": "4edc03852872377991b32a7a2c6db735c08ae967afc340394d7ae885be2d85d7",
+      "lines": 7,
+      "bytes": 210
+    },
+    {
+      "path": "docs/source/index.rst",
+      "sha256": "e91fa33aa522d2bda8ee61a61651e7cb983039ddbbc4335f069972e4697c9b3d",
+      "lines": 54,
+      "bytes": 1802
+    },
+    {
+      "path": "docs/source/installation.rst",
+      "sha256": "1ec32f51e11f3eb560708e9d734118a4392101148b1bd4fce85bf17b871ad9ab",
+      "lines": 15,
+      "bytes": 345
+    },
+    {
+      "path": "docs/source/introduction.rst",
+      "sha256": "76636360e87bd228aad2c58157b36a2195afe95190068bfd0dafd385a152d89d",
+      "lines": 130,
+      "bytes": 5687
+    },
+    {
+      "path": "docs/source/modules.rst",
+      "sha256": "744af4a125f470bf5df4fb5d6b8c7e9a841507c9bf37dd7755c646c5dd534376",
+      "lines": 7,
+      "bytes": 65
+    },
+    {
+      "path": "examples/dex_replication_backtest/README.md",
+      "sha256": "36b5335a6076aa9e4c87b416d76222cc99a2a7cceb09aeaec48391bc9d74cdfe",
+      "lines": 114,
+      "bytes": 6139
+    },
+    {
+      "path": "examples/quick_start/quick_start.ipynb",
+      "sha256": "7a74e2c49b8a4353bc2a06ffe9cb09a1e7d6cce5e41fe9e664f6a3682f5e3984",
+      "lines": 1147,
+      "bytes": 312421
+    },
+    {
+      "path": "README.md",
+      "sha256": "53d23bf0533efba6c65793884744504b5596caf487e43e22150542057e23a211",
+      "lines": 239,
+      "bytes": 10575
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+﻿node : 
+строка:2 знак:254
++ ...  = 'never'; node 'C:/Users/vcoj0/OneDrive/Рабочий стол/Defi/FinalProj ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  GitNexus Analyzer (1.6.12)
+
+  GitNexus Analyzer (1.6.12)
+Warning: npm 11.x can crash while installing gitnexus via npx (npm/arborist "node.target is null"). Prefer: pnpm --allo
+w-build=@ladybugdb/core --allow-build=gitnexus --allow-build=tree-sitter dlx gitnexus@latest analyze or npm install -g 
+gitnexus@latest. See https://github.com/abhigyanpatwari/GitNexus/issues/1939
+(node:25912) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security 
+vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2K
+index schema changed (built by an unidentified GitNexus build, this build is 60fc01e4e4ed); forcing a full re-analyze so the database is recreated from the current schema.
+[2K
+analysis capabilities changed (missing:graph.class-framework-annotations); forcing a full rebuild so persisted feature evidence is complete.
+[2K
+analyzer runner identity changed (stamped schema missing, this build uses schema 4); forcing a full rebuild so the index provenance matches the analyzer and dependency/native runtime that produced it.
+{"level":40,"time":1796552873396,"name":"gitnexus","truncation":{"truncated":true,"entryPointCandidatesDropped":365,"en
+tryPointsUnexplored":0,"walksCutByBudget":18,"tracesDepthCapped":0,"calleesDropped":186,"processesDropped":0},"msg":"[p
+rocesses] 395 flows reported, but whole flows are MISSING: 365 of 565 candidate entry point(s) never ranked in, 0 ranke
+d entry point(s) never traced, 0 deduplicated flow(s) dropped at maxProcesses, 0 trace(s) cut at maxTraceDepth, 186 cal
+lee(s) skipped at maxBranching, 18 walk(s) cut by the per-entry trace budget. An absent flow does NOT mean the code pat
+h does not exist."}
+{"level":40,"time":1796552876120,"name":"gitnexus","msg":"GitNexus: FTS extension unavailable; continuing without FTS f
+eatures. extension install policy is \"never\""}
+[2K
+FTS extension unavailable; skipping search-index creation. Full-text/BM25 search will be disabled until the LadybugDB FTS extension is installed once with network access (GITNEXUS_LBUG_EXTENSION_INSTALL=auto) or pre-installed for offline use. Run `gitnexus doctor` for details.
+
+  Repository indexed successfully (9.5s)
+
+  5 961 nodes | 16 677 edges | 310 clusters | 395 flows
+  C:\Users\vcoj0\OneDrive\Рабочий стол\Defi\FinalProject\vendor\fractal-defi
+
+  Warning: full-text/BM25 search is disabled — the LadybugDB FTS extension was unavailable.
+  Install it once with network access (GITNEXUS_LBUG_EXTENSION_INSTALL=auto), then run
+  `gitnexus analyze --repair-fts` to build the search indexes. Run `gitnexus doctor` for details.
+
