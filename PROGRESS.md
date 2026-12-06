@@ -120,3 +120,33 @@
 **Нерешённое:** исторические lending/pool данные и совместимый общий период, funding/price availability, LP interpolation/fees и execution допущения остаются техническими задачами будущей разрешённой фазы. До публикации — очистка старой истории/публикационная копия и способ передачи полного transcript. Финальный ответ этой сессии ещё нужно добавить экспортом после завершения; отдельные использованные диалоги ChatGPT при наличии сохранить вручную. Точные правила LMS/время сдачи требуют внешнего уточнения.
 
 **Решения пользователя и далее:** выбрать одно из трёх направлений и явно разрешить Phase 1; сейчас решения не приняты. Предлагаемый следующий этап по PLAN — Environment and baseline с проверкой реальных данных и воспроизведением baseline. Гипотезы не формулировались, стратегия/модель не выбирались. **Работа остановлена после завершения Phase 0.**
+
+## 2026-12-06 — отдельное уточнение lending access по материалам HW5
+
+**Поручение и границы:** пользователь разрешил read-only изучить HW5, его загрузчики, analysis.ipynb, API-конфигурацию и локальные credentials; проверить альтернативу Aave 403. Phase 1, выбор стратегии и исследовательские гипотезы явно исключены. Это отдельное техническое уточнение, а не переход фазы.
+
+**Сделано:** прочитаны старый fetch_data.py, документация/конфигурация, notebook sources/пояснения и сохранённые API evidence. Встроенный notebook snapshot распакован без исполнения кода. Выявлено расхождение: README/скрипт описывают 49 Graph observations и старую ошибку Etherscan, а notebook содержит 683 Graph events и 2 632 346 Etherscan Transfer events с более поздним V2 downloader. Старые загрузчики/ноутбук не запускались. Существующий Etherscan key считан в память из HW5 .env без копирования и вывода. Graph Network key не найден в .env и при ограниченном поиске известных форматов в 66 текстовых файлах; THEGRAPH_URL — публичный Metis 0xGraph. Проверены реальные исторические supply rate observations, сеть Ethereum и reserve USDC служат диагностическими targets, не выбором активов исследования.
+
+**Результаты:** 22 ограниченные read-only API-пробы, 502 644 байта ответов. Etherscan key работает: getLogs вернул 3 события за январь 2024 и 10 за ноябрь 2026; отдельные 2 лога одного блока полностью совпали с Blast RPC по ID/rate/index. Blast архивные eth_call вернули supply rate, liquidityIndex и normalized income на блоках 19 000 000 и 24 000 000; точный integer ray расчёт совпал на обоих. Metis вернул по 3 события в двух малых исторических окнах. Aave GraphQL остаётся 403; unauthenticated Graph gateway — HTTP 200 с errors и без данных. DeFiLlama Yield chart отвечает, но официально deprecated; сохранены лишь метаданные/2 sample rows, полный ряд на диск не переносился. Альтернатива 403 подтверждена технически, полный lending benchmark ещё не получен.
+
+**Файлы:** созданы docs/LENDING_DATA_ACCESS.md, scripts/phase0/probe_lending_access.py, scripts/phase0/check_lending_access.py, docs/evidence/lending_access_probe.json и lending_access_checks.json. Обновлены PLAN.md, DECISIONS.md (D013), этот журнал, docs/DATA_AVAILABILITY.md и ENVIRONMENT_REVIEW.md. Для Keccak добавлены только eth-hash 0.7.1 и pycryptodome 3.24.1 в существующий .venv-phase0 и requirements-phase0.lock.txt (111 pins); upstream commit и прочие версии не менялись. Сохранён snapshot доступного полного диалога в llm_transcripts; финальный ответ потребуется добавить после завершения сессии.
+
+**Основные выполненные команды:**
+
+```powershell
+& ./.venv-phase0/Scripts/python.exe -m pip install --cache-dir .cache/pip 'eth-hash[pycryptodome]==0.7.1'
+& ./.venv-phase0/Scripts/python.exe -X utf8 scripts/phase0/probe_lending_access.py --online
+& ./.venv-phase0/Scripts/python.exe -X utf8 scripts/phase0/probe_lending_access.py --followup
+& ./.venv-phase0/Scripts/python.exe -X utf8 scripts/phase0/probe_lending_access.py --refresh-local
+& ./.venv-phase0/Scripts/python.exe -X utf8 scripts/phase0/check_lending_access.py
+& ./.venv-phase0/Scripts/python.exe -m pip check
+git diff --check
+```
+
+Также выполнены read-only rg/Get-Content/git status/diff, ограниченные официальные web-проверки документации, in-memory чтение/redaction HW5 и export_session.py --source для текущего диалога. Начальная попытка Python stdin с кириллическим literal path остановилась из-за shell encoding; исправлено вычислением пути относительно cwd. Первый запуск probe остановился на отсутствии eth_utils до сетевых вызовов; заменено на минимальный eth-hash dependency. Попытка чтения через старый HW5 Python с -B не дошла до кода из-за pyvenv.cfg; прежняя среда не восстанавливалась. Эти ошибки не выдаются за успешные API-пробы.
+
+**Фактически проверено:** 19/19 offline evidence checks, включая точную финансовую арифметику ray на реальных архивных значениях; pip check exit 0; все 111 pins соответствуют installed versions; ключ отсутствует в записанных результатах и экспортах. До/после проб совпали хеши 92 файлов HW5, включая .env, без публикации его хеша; excluded runtime/.venv/.git и cache directories раскрыты. Source hashes HW5 дополнительно сверены после подготовки отчёта. Vendor не менялся; commit/push/публикация не выполнялись. Новых исторических backtests, ноутбуков EDA или стратегических тестов не запускали.
+
+**Ограничения:** Blast getLogs за 101 блок получил 400/-32600, один блок доступен; два дополнительных eth_call получили 429 и не повторялись. State-versus-event comparison именно в этих блоках не выполнен, сверка независимых журналов выполнена. Длинные периоды, pagination полноты, upgrades ABI, rate-to-step adapter и время доступности данных требуют дальнейшей отдельной работы. Free DeFiLlama yield endpoints не гарантированы долгосрочно. Полный transcript нужно обновить после финального ответа; при недоступности локального лога — сохранить эту сессию вручную. Исследовательские решения остаются пользователю.
+
+**Следующий этап:** обсуждение направления и отдельное явное разрешение Phase 1; до этого никакой полноценной реализации dataset/baseline. Для завершения текущей проверки решений не требуется. Стратегия, гипотезы и модель не выбраны.

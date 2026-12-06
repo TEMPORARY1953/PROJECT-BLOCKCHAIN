@@ -1,9 +1,10 @@
 # Полные диалоги использования LLM
 
-Сохранены **целые доступные сообщения пользователя и ассистента**, без сокращения и пересказа, для двух локальных сессий Phase 0:
+Сохранены **целые доступные сообщения пользователя и ассистента**, без сокращения и пересказа, для трёх локальных сессий Phase 0 и отдельного уточнения lending access:
 
 - `phase0-01a24ac9-b6c1-7d53-8f21-8506bcf97195.jsonl` — техническая разведка и её дополнения.
 - `phase0-01a24afb-bfba-7562-b942-e217a0ce72e5.jsonl` — закрытие Phase 0, семинар и проверка приватности.
+- `phase0-01a24b4d-7654-7481-9582-80aba83af35b.jsonl` — read-only HW5 и проверка альтернатив исторических ставок Aave. Snapshot до финального ответа; экспорт нужно обновить после завершения.
 
 Соседние `.metadata.json` фиксируют время snapshot, число сообщений, SHA256 и наличие финального ответа на момент экспорта.
 
@@ -15,6 +16,7 @@
 $phase0Sessions = Join-Path $env:USERPROFILE '.codex/sessions/2026/12/06'
 & ./.venv-phase0/Scripts/python.exe scripts/phase0/export_session.py --source (Join-Path $phase0Sessions 'rollout-2026-12-06T12-57-43-01a24ac9-b6c1-7d53-8f21-8506bcf97195.jsonl')
 & ./.venv-phase0/Scripts/python.exe scripts/phase0/export_session.py --source (Join-Path $phase0Sessions 'rollout-2026-12-06T13-52-22-01a24afb-bfba-7562-b942-e217a0ce72e5.jsonl')
+& ./.venv-phase0/Scripts/python.exe scripts/phase0/export_session.py --source (Join-Path $phase0Sessions 'rollout-2026-12-06T15-21-37-01a24b4d-7654-7481-9582-80aba83af35b.jsonl')
 ```
 
 Если этот локальный session-файл более недоступен, сохранить полный диалог вручную из приложения, включая запросы и окончательные ответы. Отдельно нужны все использованные в проекте сессии ChatGPT (предшествующее планирование, научная консультация и последующие обсуждения) и другие сессии Codex. Доступа к ним в текущей задаче не было; не считать их экспортированными.

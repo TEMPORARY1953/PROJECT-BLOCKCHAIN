@@ -1,0 +1,775 @@
+{
+  "started_at_utc": "2026-12-06T12:27:06.107285+00:00",
+  "scope": "access reconnaissance only; not Phase 1",
+  "local_review": {
+    "credentials": {
+      "COINGECKO_API_KEY": {
+        "present": false,
+        "placeholder": true,
+        "host": null
+      },
+      "ETHERSCAN_API_KEY": {
+        "present": true,
+        "placeholder": false,
+        "host": null
+      },
+      "ETH_RPC_URL": {
+        "present": true,
+        "placeholder": false,
+        "host": "eth-mainnet.public.blastapi.io"
+      },
+      "THEGRAPH_URL": {
+        "present": true,
+        "placeholder": false,
+        "host": "metisapi.0xgraph.xyz"
+      }
+    },
+    "graph_gateway_key_present_in_env": false,
+    "graph_credential_pattern_scan": {
+      "text_files": 66,
+      "candidates": 0,
+      "scope": "32-hex gateway path and named key assignments; not a universal secret detector"
+    },
+    "configured_api_key_absent_from_decoded_snapshot": true,
+    "notebook": {
+      "cells": 31,
+      "code_executed_by_probe": false,
+      "graph_rows": 683,
+      "graph_unique_ids": 683,
+      "graph_timestamp_min": 1763865197,
+      "graph_timestamp_max": 1794981716,
+      "graph_columns": [
+        "availableLiquidity",
+        "id",
+        "liquidityRate",
+        "timestamp",
+        "variableBorrowRate"
+      ],
+      "graph_distinct_timestamps": 610,
+      "graph_max_gap_seconds": 1512127,
+      "graph_coverage": {
+        "complete": true,
+        "rows": 683,
+        "pages": [
+          683,
+          0
+        ],
+        "meta": {
+          "block": {
+            "number": 23449617,
+            "timestamp": 1795356437
+          },
+          "hasIndexingErrors": false
+        }
+      },
+      "etherscan": {
+        "complete": true,
+        "events": 2632346,
+        "requested_start_utc": "2025-11-23T00:00:00Z",
+        "requested_end_exclusive_utc": "2026-11-22T00:00:00Z",
+        "retrieved_at_utc": "2026-11-22T15:34:55.556105+00:00"
+      },
+      "etherscan_range_count": 513,
+      "embedded_transfers": 2632346,
+      "refresh_etherscan_default_false": true
+    },
+    "legacy_etherscan_status": {
+      "status": "0",
+      "message": "NOTOK",
+      "result": "Missing/Invalid API Key"
+    },
+    "source_hashes": {
+      "fetch_data.py": "1e819c3136b172f30d9fad050f99b2902196a111a8366e2518e4d323b5da6c74",
+      "analysis.ipynb": "6765dcf52461b1995f28bf2e4f52bda405341ba0deda5a1057a2527fb88b8c3b",
+      "README.md": "3ee533779b89e6c4c7627909b57f7035e278f0e2cf9623c210869c71a05c3ac2",
+      "REPORT.md": "0262598d638a2fda694b1c7af78c28a076b11008317071babef28a35ca6e2fc8",
+      "requirements.txt": "cc95ffcde01b307f6099b0f21fd766ec98846233a2cd2c390211cebfeb2e050e",
+      ".env.example": "eba64902cabff62257a021ae0362b243538b730394f1d0f34795a33b259770c3"
+    }
+  },
+  "requests": [
+    {
+      "name": "aave_typename",
+      "at_utc": "2026-12-06T12:27:19.255270+00:00",
+      "host": "api.v3.aave.com",
+      "http_status": 403,
+      "bytes_read": 5659,
+      "content_type": "text/html",
+      "json": false,
+      "data_returned": false
+    },
+    {
+      "name": "metis_meta_reserves",
+      "at_utc": "2026-12-06T12:27:19.369980+00:00",
+      "host": "metisapi.0xgraph.xyz",
+      "http_status": 200,
+      "bytes_read": 872,
+      "content_type": "application/json,application/json",
+      "json": true,
+      "data": {
+        "reserves": [
+          {
+            "id": "0x420000000000000000000000000000000000000a0xb9fabd7500b2c6781c35dd48d54f81fc2299d7af",
+            "symbol": "WETH",
+            "decimals": 18
+          },
+          {
+            "id": "0x4c078361fc9bbb78df910800a991c7c3dd2f6ce00xb9fabd7500b2c6781c35dd48d54f81fc2299d7af",
+            "symbol": "m.DAI",
+            "decimals": 18
+          },
+          {
+            "id": "0xbb06dca3ae6887fabf931640f67cab3e3a16f4dc0xb9fabd7500b2c6781c35dd48d54f81fc2299d7af",
+            "symbol": "m.USDT",
+            "decimals": 6
+          },
+          {
+            "id": "0xdeaddeaddeaddeaddeaddeaddeaddeaddead00000xb9fabd7500b2c6781c35dd48d54f81fc2299d7af",
+            "symbol": "Metis",
+            "decimals": 18
+          },
+          {
+            "id": "0xea32a96608495e54156ae48931a7c20f0dcc1a210xb9fabd7500b2c6781c35dd48d54f81fc2299d7af",
+            "symbol": "m.USDC",
+            "decimals": 6
+          }
+        ],
+        "_meta": {
+          "deployment": "QmRpF1B7kthDVkwCgKML2ZrMY1DGJ9pywmYn2Abk8bixBF",
+          "block": {
+            "number": 23497866,
+            "timestamp": 1796560023,
+            "hash": "0xdac1e355acdf80525d66d3f2a4f74b1747724aabc2743dea896187f8be56eba1"
+          },
+          "hasIndexingErrors": false
+        }
+      }
+    },
+    {
+      "name": "metis_history_2024",
+      "at_utc": "2026-12-06T12:27:19.674040+00:00",
+      "host": "metisapi.0xgraph.xyz",
+      "http_status": 200,
+      "bytes_read": 813,
+      "content_type": "application/json,application/json",
+      "json": true,
+      "query": "{ reserveParamsHistoryItems(first:3,orderBy:timestamp,orderDirection:asc,block:{number:23497866},where:{reserve:\"0xea32a96608495e54156ae48931a7c20f0dcc1a210xb9fabd7500b2c6781c35dd48d54f81fc2299d7af\",timestamp_gte:1704067200,timestamp_lt:1704153600}) { id timestamp liquidityRate variableBorrowRate liquidityIndex } }",
+      "graphql_error": false,
+      "data": {
+        "reserveParamsHistoryItems": [
+          {
+            "id": "10395413:0:0x9fe972791ca69f0d8dd6ca790f2f3f9163230084fbff52dff85831b2a696980a:11:11",
+            "timestamp": 1704136190,
+            "liquidityRate": "22233745470737117892370441",
+            "variableBorrowRate": "37046638499593659874732373",
+            "liquidityIndex": "1007768457114159647666357744"
+          },
+          {
+            "id": "10395413:0:0x9fe972791ca69f0d8dd6ca790f2f3f9163230084fbff52dff85831b2a696980a:6:6",
+            "timestamp": 1704136190,
+            "liquidityRate": "22233745470737117892370441",
+            "variableBorrowRate": "37046638499593659874732373",
+            "liquidityIndex": "1007768457114159647666357744"
+          },
+          {
+            "id": "10395413:0:0x9fe972791ca69f0d8dd6ca790f2f3f9163230084fbff52dff85831b2a696980a:9:9",
+            "timestamp": 1704136190,
+            "liquidityRate": "22233745470737117892370441",
+            "variableBorrowRate": "37046638499593659874732373",
+            "liquidityIndex": "1007768457114159647666357744"
+          }
+        ]
+      }
+    },
+    {
+      "name": "metis_history_2026",
+      "at_utc": "2026-12-06T12:27:19.747329+00:00",
+      "host": "metisapi.0xgraph.xyz",
+      "http_status": 200,
+      "bytes_read": 807,
+      "content_type": "application/json,application/json",
+      "json": true,
+      "query": "{ reserveParamsHistoryItems(first:3,orderBy:timestamp,orderDirection:asc,block:{number:23497866},where:{reserve:\"0xea32a96608495e54156ae48931a7c20f0dcc1a210xb9fabd7500b2c6781c35dd48d54f81fc2299d7af\",timestamp_gte:1793491200,timestamp_lt:1794096000}) { id timestamp liquidityRate variableBorrowRate liquidityIndex } }",
+      "graphql_error": false,
+      "data": {
+        "reserveParamsHistoryItems": [
+          {
+            "id": "23352755:0:0x2dd1f4c700669a44165d25d78bae6fe356cab68b918a40f26e5de06b7a784068:1:1",
+            "timestamp": 1793512925,
+            "liquidityRate": "190110877560963609765846",
+            "variableBorrowRate": "68502860784305781041648898",
+            "liquidityIndex": "1101311788379323018831066642"
+          },
+          {
+            "id": "23356428:0:0x0d62957321b144f502ed7b86b2f637ef3f519a4c4aeda1787896ca1c03361360:2:2",
+            "timestamp": 1793578915,
+            "liquidityRate": "190385712903732943970058",
+            "variableBorrowRate": "68523917072137413297282690",
+            "liquidityIndex": "1101312289281158555235240524"
+          },
+          {
+            "id": "23357287:4:0xdc4afca14773b758a7747cad9be6217a95651a5da16808fc354c66800845f2f3:14:14",
+            "timestamp": 1793599333,
+            "liquidityRate": "190385712903732943970058",
+            "variableBorrowRate": "68523917072137413297282690",
+            "liquidityIndex": "1101312289281158555235240524"
+          }
+        ]
+      }
+    },
+    {
+      "name": "graph_ethereum_no_key",
+      "at_utc": "2026-12-06T12:27:19.838492+00:00",
+      "host": "gateway.thegraph.com",
+      "http_status": 200,
+      "bytes_read": 67,
+      "content_type": "application/json",
+      "json": true,
+      "graphql_error": true,
+      "data_returned": false
+    },
+    {
+      "name": "etherscan_usdc_historical_logs",
+      "at_utc": "2026-12-06T12:27:20.112489+00:00",
+      "host": "api.etherscan.io",
+      "http_status": 200,
+      "bytes_read": 2579,
+      "content_type": "application/json",
+      "json": true,
+      "params_without_key": {
+        "chainid": 1,
+        "module": "logs",
+        "action": "getLogs",
+        "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+        "fromBlock": 19000000,
+        "toBlock": 19000100,
+        "topic0": "0x804c9b842b2748a22bb64b345453a3de7ca54a6ca45ce00d415894979e22897a",
+        "topic1": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "topic0_1_opr": "and",
+        "page": 1,
+        "offset": 3
+      },
+      "api_status": "1",
+      "success": true,
+      "logs": {
+        "count": 3,
+        "decoded": [
+          {
+            "blockNumber": "0x121eae0",
+            "blockHash": "0xa85833caecf4490baf06589ae7f0f401094bea506a0bde518dd0bfe54b386149",
+            "transactionHash": "0x87943ddda572657d19025c1edaf30a2cebd495f4191c86e24d1f9c42a63ca810",
+            "logIndex": "0x87",
+            "liquidityRate": "68182035160276273570813207",
+            "liquidityIndex": "1036728854574118567829071942",
+            "supply_apr_fraction": "0.068182035160276273570813207"
+          },
+          {
+            "blockNumber": "0x121eae0",
+            "blockHash": "0xa85833caecf4490baf06589ae7f0f401094bea506a0bde518dd0bfe54b386149",
+            "transactionHash": "0x995d9e4bb25046fc71d5a04be29c7a74e39e4ddd5d581731ff7d632410603d03",
+            "logIndex": "0x159",
+            "liquidityRate": "68224895383049815716948785",
+            "liquidityIndex": "1036728854574118567829071942",
+            "supply_apr_fraction": "0.068224895383049815716948785"
+          },
+          {
+            "blockNumber": "0x121eaf6",
+            "blockHash": "0xc8f6a7f36beaae7ad33a2a78eb35c0be49a610fbdc8494d237aa28971bfe5679",
+            "transactionHash": "0x8794103f492d7a3e1aed04b6ed2672109577d081a93b126ed814f1d79d9e2246",
+            "logIndex": "0x92",
+            "liquidityRate": "68310915616576864329953702",
+            "liquidityIndex": "1036729446688193212419150106",
+            "supply_apr_fraction": "0.068310915616576864329953702"
+          }
+        ]
+      }
+    },
+    {
+      "name": "blast_chain",
+      "at_utc": "2026-12-06T12:27:20.625492+00:00",
+      "host": "eth-mainnet.public.blastapi.io",
+      "http_status": 200,
+      "bytes_read": 39,
+      "content_type": "application/json",
+      "json": true,
+      "method": "eth_chainId",
+      "params": [],
+      "chain_id_hex": "0x1"
+    },
+    {
+      "name": "blast_block_19000000",
+      "at_utc": "2026-12-06T12:27:20.881808+00:00",
+      "host": "eth-mainnet.public.blastapi.io",
+      "http_status": 200,
+      "bytes_read": 12729,
+      "content_type": "application/json",
+      "json": true,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x121eac0",
+        false
+      ],
+      "block": {
+        "number": "0x121eac0",
+        "hash": "0xcf384012b91b081230cdf17a3f7dd370d8e67056058af6b272b3d54aa2714fac",
+        "timestamp": "0x65a2e1c3"
+      }
+    },
+    {
+      "name": "blast_reserve_19000000",
+      "at_utc": "2026-12-06T12:27:21.044065+00:00",
+      "host": "eth-mainnet.public.blastapi.io",
+      "http_status": 200,
+      "bytes_read": 998,
+      "content_type": "application/json",
+      "json": true,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+          "data": "0x35ea6a75000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        "0x121eac0"
+      ],
+      "reserve": {
+        "abi_words": 15,
+        "liquidityIndex": "1036727712623290053422854272",
+        "liquidityRate": "64327332599696859014198176",
+        "supply_apr_fraction": "0.064327332599696859014198176",
+        "last_update_timestamp": 1705173287
+      }
+    },
+    {
+      "name": "blast_income_19000000",
+      "at_utc": "2026-12-06T12:27:21.206483+00:00",
+      "host": "eth-mainnet.public.blastapi.io",
+      "http_status": 200,
+      "bytes_read": 102,
+      "content_type": "application/json",
+      "json": true,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+          "data": "0xd15e0053000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        "0x121eac0"
+      ],
+      "normalized_income_ray": "1036728042520196068695761598"
+    },
+    {
+      "name": "blast_block_24000000",
+      "at_utc": "2026-12-06T12:27:21.375606+00:00",
+      "host": "eth-mainnet.public.blastapi.io",
+      "http_status": 200,
+      "bytes_read": 19813,
+      "content_type": "application/json",
+      "json": true,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x16e3600",
+        false
+      ],
+      "block": {
+        "number": "0x16e3600",
+        "hash": "0x738cc1716ea1f08adac2d4e2230aedcee2d5cd3f65d66d5d3597e05d710a3d50",
+        "timestamp": "0x693cadf3"
+      }
+    },
+    {
+      "name": "blast_reserve_24000000",
+      "at_utc": "2026-12-06T12:27:21.541515+00:00",
+      "host": "eth-mainnet.public.blastapi.io",
+      "http_status": 200,
+      "bytes_read": 998,
+      "content_type": "application/json",
+      "json": true,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+          "data": "0x35ea6a75000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        "0x16e3600"
+      ],
+      "reserve": {
+        "abi_words": 15,
+        "liquidityIndex": "1155659192378865772412630558",
+        "liquidityRate": "35321152199912554553054243",
+        "supply_apr_fraction": "0.035321152199912554553054243",
+        "last_update_timestamp": 1765584203
+      }
+    },
+    {
+      "name": "blast_income_24000000",
+      "at_utc": "2026-12-06T12:27:21.699560+00:00",
+      "host": "eth-mainnet.public.blastapi.io",
+      "http_status": 200,
+      "bytes_read": 102,
+      "content_type": "application/json",
+      "json": true,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+          "data": "0xd15e0053000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        "0x16e3600"
+      ],
+      "normalized_income_ray": "1155659409832822832301204479"
+    },
+    {
+      "name": "blast_usdc_logs_2024",
+      "at_utc": "2026-12-06T12:27:21.861655+00:00",
+      "host": "eth-mainnet.public.blastapi.io",
+      "http_status": 400,
+      "bytes_read": 202,
+      "content_type": "application/json",
+      "json": true,
+      "method": "eth_getLogs",
+      "params": [
+        {
+          "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+          "fromBlock": "0x121eac0",
+          "toBlock": "0x121eb24",
+          "topics": [
+            "0x804c9b842b2748a22bb64b345453a3de7ca54a6ca45ce00d415894979e22897a",
+            "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+          ]
+        }
+      ],
+      "rpc_error_code": -32600
+    },
+    {
+      "name": "defillama_yield_chart",
+      "at_utc": "2026-12-06T12:27:22.024624+00:00",
+      "host": "yields.llama.fi",
+      "http_status": 200,
+      "bytes_read": 222210,
+      "content_type": "application/json",
+      "json": true,
+      "data_returned": true
+    }
+  ],
+  "hw5_unchanged": true,
+  "hw5_verified_file_count": 92,
+  "hw5_excluded_directories": [
+    ".git",
+    ".ipynb_checkpoints",
+    ".runtime",
+    ".venv",
+    "__pycache__"
+  ],
+  "finished_at_utc": "2026-12-06T12:30:22.808955+00:00",
+  "followup_requests": [
+    {
+      "name": "etherscan_block_2026",
+      "at_utc": "2026-12-06T12:28:47.871132+00:00",
+      "host": "api.etherscan.io",
+      "http_status": 200,
+      "bytes_read": 49,
+      "content_type": "application/json",
+      "json": true,
+      "params_without_key": {
+        "chainid": 1,
+        "module": "block",
+        "action": "getblocknobytime",
+        "timestamp": 1793491200,
+        "closest": "before"
+      },
+      "api_status": "1",
+      "block_number": 26316188
+    },
+    {
+      "name": "etherscan_logs_crosscheck_2024",
+      "at_utc": "2026-12-06T12:28:48.946291+00:00",
+      "host": "api.etherscan.io",
+      "http_status": 200,
+      "bytes_read": 1733,
+      "content_type": "application/json",
+      "json": true,
+      "params_without_key": {
+        "chainid": 1,
+        "module": "logs",
+        "action": "getLogs",
+        "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+        "fromBlock": 19000032,
+        "toBlock": 19000032,
+        "topic0": "0x804c9b842b2748a22bb64b345453a3de7ca54a6ca45ce00d415894979e22897a",
+        "topic1": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "topic0_1_opr": "and",
+        "page": 1,
+        "offset": 10
+      },
+      "api_status": "1",
+      "logs": {
+        "count": 2,
+        "decoded": [
+          {
+            "blockNumber": "0x121eae0",
+            "blockHash": "0xa85833caecf4490baf06589ae7f0f401094bea506a0bde518dd0bfe54b386149",
+            "transactionHash": "0x87943ddda572657d19025c1edaf30a2cebd495f4191c86e24d1f9c42a63ca810",
+            "logIndex": "0x87",
+            "liquidityRate": "68182035160276273570813207",
+            "liquidityIndex": "1036728854574118567829071942",
+            "supply_apr_fraction": "0.068182035160276273570813207"
+          },
+          {
+            "blockNumber": "0x121eae0",
+            "blockHash": "0xa85833caecf4490baf06589ae7f0f401094bea506a0bde518dd0bfe54b386149",
+            "transactionHash": "0x995d9e4bb25046fc71d5a04be29c7a74e39e4ddd5d581731ff7d632410603d03",
+            "logIndex": "0x159",
+            "liquidityRate": "68224895383049815716948785",
+            "liquidityIndex": "1036728854574118567829071942",
+            "supply_apr_fraction": "0.068224895383049815716948785"
+          }
+        ]
+      }
+    },
+    {
+      "name": "blast_reserve_crosscheck_2024",
+      "at_utc": "2026-12-06T12:28:49.098322+00:00",
+      "host": "eth-mainnet.public.blastapi.io",
+      "http_status": 429,
+      "bytes_read": 247,
+      "content_type": "application/json",
+      "json": true,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+          "data": "0x35ea6a75000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        "0x121eae0"
+      ],
+      "rpc_error_code": 429,
+      "rpc_error_category": "request_rejected"
+    },
+    {
+      "name": "etherscan_logs_2026",
+      "at_utc": "2026-12-06T12:28:49.913786+00:00",
+      "host": "api.etherscan.io",
+      "http_status": 200,
+      "bytes_read": 8488,
+      "content_type": "application/json",
+      "json": true,
+      "params_without_key": {
+        "chainid": 1,
+        "module": "logs",
+        "action": "getLogs",
+        "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+        "fromBlock": 26316188,
+        "toBlock": 26316288,
+        "topic0": "0x804c9b842b2748a22bb64b345453a3de7ca54a6ca45ce00d415894979e22897a",
+        "topic1": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "topic0_1_opr": "and",
+        "page": 1,
+        "offset": 10
+      },
+      "api_status": "1",
+      "logs": {
+        "count": 10,
+        "decoded": [
+          {
+            "blockNumber": "0x1918d9e",
+            "blockHash": "0x6cf509fb70dc48283a4b304c74e866a11e85ab6663eb8c446ed86bc7aa25ebad",
+            "transactionHash": "0x05024f3ab81d5cf27577032508af4667632451bd643fffc1334302e39497304c",
+            "logIndex": "0x25a",
+            "liquidityRate": "38066416135389768432116378",
+            "liquidityIndex": "1192014075398636200540781953",
+            "supply_apr_fraction": "0.038066416135389768432116378"
+          },
+          {
+            "blockNumber": "0x1918d9e",
+            "blockHash": "0x6cf509fb70dc48283a4b304c74e866a11e85ab6663eb8c446ed86bc7aa25ebad",
+            "transactionHash": "0xadf2a9c9a9ad410e7d0247696c491413d5f4e77636f0f560f0721f38a7f29e93",
+            "logIndex": "0x3be",
+            "liquidityRate": "38066425884389511564047870",
+            "liquidityIndex": "1192014075398636200540781953",
+            "supply_apr_fraction": "0.03806642588438951156404787"
+          },
+          {
+            "blockNumber": "0x1918da3",
+            "blockHash": "0x5b0cbd2045f6fa7db8fa1f12cb13e043bc2665a7ce3b2d7956b5398714e5a190",
+            "transactionHash": "0xf835b44ad9b5d06b239d1c196778b4cb0f8c583ef8fbf48a7d832f68420c99d3",
+            "logIndex": "0x15d",
+            "liquidityRate": "38066393004645290384464611",
+            "liquidityIndex": "1192014161729906090782935585",
+            "supply_apr_fraction": "0.038066393004645290384464611"
+          },
+          {
+            "blockNumber": "0x1918da8",
+            "blockHash": "0xf20688af1099a950e615f8a7b9c391e90c556aa4ae00e575ee2ac878e5ee801d",
+            "transactionHash": "0x34088b51568d35f5f3a15f61b6f07c4f598bc04821a3b8dab68815f0f5e7e2db",
+            "logIndex": "0x5",
+            "liquidityRate": "38066403767765353316641116",
+            "liquidityIndex": "1192014248061107665199634650",
+            "supply_apr_fraction": "0.038066403767765353316641116"
+          },
+          {
+            "blockNumber": "0x1918da9",
+            "blockHash": "0x64ca9f9fe7db32a54356b4c0d8d9dd1b31f387ae03f056e14c16e2c24659de53",
+            "transactionHash": "0xa4291dbaec2d06cc988e7633160356d302a273863e3e23b21721157c39740359",
+            "logIndex": "0x24c",
+            "liquidityRate": "38066404067102242867822827",
+            "liquidityIndex": "1192014265327354112544890864",
+            "supply_apr_fraction": "0.038066404067102242867822827"
+          },
+          {
+            "blockNumber": "0x1918daf",
+            "blockHash": "0x70042c886cab708ecbd1faf4caa0344573d522a61b09c8d33730d8ab7934c350",
+            "transactionHash": "0x969209acadcea8ba41fee62f5834370f4f4f73d85836f9171a13aead3104fe71",
+            "logIndex": "0x63",
+            "liquidityRate": "38066556776273846254696946",
+            "liquidityIndex": "1192014368924835111862435687",
+            "supply_apr_fraction": "0.038066556776273846254696946"
+          },
+          {
+            "blockNumber": "0x1918daf",
+            "blockHash": "0x70042c886cab708ecbd1faf4caa0344573d522a61b09c8d33730d8ab7934c350",
+            "transactionHash": "0x5f597833e061e5d449859cc0b684e8b94b0220863f718fec88d7959ebac698cc",
+            "logIndex": "0x86",
+            "liquidityRate": "38066559929523134226046921",
+            "liquidityIndex": "1192014368924835111862435687",
+            "supply_apr_fraction": "0.038066559929523134226046921"
+          },
+          {
+            "blockNumber": "0x1918daf",
+            "blockHash": "0x70042c886cab708ecbd1faf4caa0344573d522a61b09c8d33730d8ab7934c350",
+            "transactionHash": "0xf2a04681eab28b57dfa34b8d053895aa2f9e3a01cca1ccec096313ba3c5e0e0e",
+            "logIndex": "0x95",
+            "liquidityRate": "38066407690730765594552167",
+            "liquidityIndex": "1192014368924835111862435687",
+            "supply_apr_fraction": "0.038066407690730765594552167"
+          },
+          {
+            "blockNumber": "0x1918db2",
+            "blockHash": "0x18b047b3d46bf7854024f3ee3ce7ef97002a3448327df4fb7062126fe755d9d1",
+            "transactionHash": "0x7dfd078087e30d6fcf3308ae7c07afeaa5397bca623096f245001a8b8c5afea9",
+            "logIndex": "0x4b",
+            "liquidityRate": "38066406869526628719833231",
+            "liquidityIndex": "1192014420723585044170567448",
+            "supply_apr_fraction": "0.038066406869526628719833231"
+          },
+          {
+            "blockNumber": "0x1918dbc",
+            "blockHash": "0x9ae633dcfa51640f86a8de72c236d1ea46bb07a5ed99eda5d37b0c7826943a76",
+            "transactionHash": "0x0c68701e480698b8ed4ab44780e1ae906d7888aa2cfc62c8bc5dee36f6bd8b1e",
+            "logIndex": "0x7b",
+            "liquidityRate": "38069864981913480568581446",
+            "liquidityIndex": "1192014593386088596708933902",
+            "supply_apr_fraction": "0.038069864981913480568581446"
+          }
+        ]
+      }
+    },
+    {
+      "name": "blast_reserve_2026",
+      "at_utc": "2026-12-06T12:28:50.067586+00:00",
+      "host": "eth-mainnet.public.blastapi.io",
+      "http_status": 429,
+      "bytes_read": 247,
+      "content_type": "application/json",
+      "json": true,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+          "data": "0x35ea6a75000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        "0x1918d9c"
+      ],
+      "rpc_error_code": 429,
+      "rpc_error_category": "request_rejected"
+    },
+    {
+      "name": "blast_logs_one_block",
+      "at_utc": "2026-12-06T12:28:50.293890+00:00",
+      "host": "eth-mainnet.public.blastapi.io",
+      "http_status": 200,
+      "bytes_read": 1680,
+      "content_type": "application/json",
+      "json": true,
+      "method": "eth_getLogs",
+      "params": [
+        {
+          "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+          "fromBlock": "0x121eae0",
+          "toBlock": "0x121eae0",
+          "topics": [
+            "0x804c9b842b2748a22bb64b345453a3de7ca54a6ca45ce00d415894979e22897a",
+            "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+          ]
+        }
+      ],
+      "logs": {
+        "count": 2,
+        "decoded": [
+          {
+            "blockNumber": "0x121eae0",
+            "blockHash": "0xa85833caecf4490baf06589ae7f0f401094bea506a0bde518dd0bfe54b386149",
+            "transactionHash": "0x87943ddda572657d19025c1edaf30a2cebd495f4191c86e24d1f9c42a63ca810",
+            "logIndex": "0x87",
+            "liquidityRate": "68182035160276273570813207",
+            "liquidityIndex": "1036728854574118567829071942",
+            "supply_apr_fraction": "0.068182035160276273570813207"
+          },
+          {
+            "blockNumber": "0x121eae0",
+            "blockHash": "0xa85833caecf4490baf06589ae7f0f401094bea506a0bde518dd0bfe54b386149",
+            "transactionHash": "0x995d9e4bb25046fc71d5a04be29c7a74e39e4ddd5d581731ff7d632410603d03",
+            "logIndex": "0x159",
+            "liquidityRate": "68224895383049815716948785",
+            "liquidityIndex": "1036728854574118567829071942",
+            "supply_apr_fraction": "0.068224895383049815716948785"
+          }
+        ]
+      }
+    },
+    {
+      "name": "defillama_chart_metadata",
+      "at_utc": "2026-12-06T12:28:50.463309+00:00",
+      "host": "yields.llama.fi",
+      "http_status": 200,
+      "bytes_read": 222210,
+      "content_type": "application/json",
+      "json": true,
+      "chart": {
+        "pool_id": "aa70268e-4b52-42bf-a116-608b370f9501",
+        "rows_received_not_persisted": 1400,
+        "columns": [
+          "apy",
+          "apyBase",
+          "apyBase7d",
+          "apyReward",
+          "il7d",
+          "pricePerShare",
+          "timestamp",
+          "tvlUsd"
+        ],
+        "timestamp_min": "2023-02-06T23:01:24.670000+00:00",
+        "timestamp_max": "2026-12-06T12:01:57.418000+00:00",
+        "duplicate_timestamps": 0,
+        "min_gap_seconds": 28791.229,
+        "max_gap_seconds": 143996.777,
+        "apyBase_null_count": 0,
+        "diagnostic_samples": [
+          {
+            "timestamp": "2023-02-06T23:01:24.670Z",
+            "apy": 1.80182,
+            "apyBase": 1.80182,
+            "apyReward": null
+          },
+          {
+            "timestamp": "2026-12-06T12:01:57.418Z",
+            "apy": 2.90687,
+            "apyBase": 2.90687,
+            "apyReward": null
+          }
+        ]
+      }
+    }
+  ],
+  "followup_started_at_utc": "2026-12-06T12:28:47.344537+00:00",
+  "local_refreshed_at_utc": "2026-12-06T12:30:07.136612+00:00"
+}

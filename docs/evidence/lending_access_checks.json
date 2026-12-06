@@ -1,0 +1,43 @@
+{
+  "checked_at_utc": "2026-12-06T12:36:13.729184+00:00",
+  "checks": {
+    "hw5_unchanged_during_probes": true,
+    "hw5_sources_still_match": true,
+    "aave_403_recorded": true,
+    "graph_ethereum_no_data": true,
+    "etherscan_key_works_2024_2026": true,
+    "independent_log_values_match": true,
+    "event_signature": true,
+    "normalized_income_exact_19000000": true,
+    "apr_units_19000000": true,
+    "normalized_income_exact_24000000": true,
+    "apr_units_24000000": true,
+    "metis_old_and_recent_rows": true,
+    "embedded_graph_unique_ids": true,
+    "no_detected_graph_key": true,
+    "key_absent_from_decoded_snapshot": true,
+    "configured_key_absent_from_outputs": true,
+    "probe_scripts_parse": true,
+    "all_lock_versions_installed": true,
+    "no_whitespace_errors_new_docs": true
+  },
+  "passed": 19,
+  "total": 19,
+  "normalized_income": [
+    {
+      "block": 19000000,
+      "elapsed_since_last_update_seconds": 156,
+      "exact_ray_match": true
+    },
+    {
+      "block": 24000000,
+      "elapsed_since_last_update_seconds": 168,
+      "exact_ray_match": true
+    }
+  ],
+  "network_requests": 22,
+  "response_bytes_read": 502644,
+  "lock_pins": 111,
+  "evidence_sha256": "06e6db339be5b0ccf1c533a4cdf02e46cdd986a1760f34955cf4b2583c364def",
+  "limits": "No notebook execution, full-period quality audit, strategy or backtest. 429 responses retained."
+}

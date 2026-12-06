@@ -1,5 +1,7 @@
 # Python и зависимости fractal-defi
 
+**Дополнение 06.12.2026 (проверка lending access по отдельному поручению):** в существующий `.venv-phase0` добавлены только `eth-hash==0.7.1` и `pycryptodome==3.24.1` для Keccak event signature и RPC selectors; lock обновлён до **111 pins**, `pip check` пройден. Остальные версии не менялись. Ниже сохранён первоначальный аудит 109 pins и его исторические результаты; они не пересчитаны для 111 пакетов. Текущие pins отдельно проверены в `docs/evidence/lending_access_checks.json`. Подробности: [LENDING_DATA_ACCESS.md](LENDING_DATA_ACCESS.md). Phase 1 не начата.
+
 Проверено 06.12.2026 в рамках Phase 0. Источник: [setup.py закреплённого commit](https://github.com/Logarithm-Labs/fractal-defi/blob/5a2812054f9fba669c6c829f9d8b4b9ed7cc0586/setup.py), `requirements.txt`, `.pre-commit-config.yaml`, `.github/workflows/ci.yml`, requirements примеров и Dockerfile; все пути ниже относительны `vendor/fractal-defi`. Пакет `1.4.0`, commit `5a2812054f9fba669c6c829f9d8b4b9ed7cc0586`.
 
 **Факты, проверенные offline:** AST установочных файлов, metadata установленного пакета, все 109 записей текущего freeze и `pip check`. Новая установка, cross-version resolver и бэктесты не проводились. Полные результаты: [evidence/dependency_audit.json](evidence/dependency_audit.json).
