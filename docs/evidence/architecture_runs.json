@@ -65,7 +65,7 @@
     {
       "name": "architecture_tests",
       "command": [
-        "C:\\Users\\vcoj0\\OneDrive\\Рабочий стол\\Defi\\FinalProject\\.venv-phase0\\Scripts\\python.exe",
+        "<WORKSPACE>\\.venv-phase0\\Scripts\\python.exe",
         "-m",
         "pytest",
         "-c",

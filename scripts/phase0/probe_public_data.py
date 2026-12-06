@@ -11,6 +11,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from privacy_utils import public_response
 
 OUT = Path("docs/evidence/public_api_probe.json")
 CAP = 1024 * 1024
@@ -84,7 +85,11 @@ def run():
                         payload = json.loads(raw)
                     except (ValueError, UnicodeDecodeError):
                         payload = raw.decode("utf-8", errors="replace")
-                    entry["response"] = payload
+                    stored_payload = public_response(payload)
+                    if stored_payload != payload:
+                        entry["privacy_redactions"] = ["client_ip_in_error_html"]
+                        entry["sha256_scope"] = "original response bytes, before privacy redaction"
+                    entry["response"] = stored_payload
                     if isinstance(payload, list):
                         entry["rows"] = len(payload)
                     if isinstance(payload, dict) and "universe" in payload:

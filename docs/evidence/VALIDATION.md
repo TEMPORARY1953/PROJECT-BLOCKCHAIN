@@ -28,7 +28,7 @@ API-пробы проверяют доступность конкретных т
 Исходный Python не был в PATH. Доступный runtime выбран по локальному пути; в другом окружении заменить только путь на свой CPython 3.12.
 
 ```powershell
-$phase0Python = 'C:/Users/vcoj0/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'
+$phase0Python = Join-Path $env:USERPROFILE '.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'
 git -c http.sslBackend=openssl clone --depth 1 https://github.com/Logarithm-Labs/fractal-defi.git vendor/fractal-defi
 git -C vendor/fractal-defi rev-parse HEAD
 & $phase0Python -m venv .venv-phase0
@@ -44,7 +44,8 @@ git -C vendor/fractal-defi rev-parse HEAD
 Рендер PDF:
 
 ```powershell
-& 'C:/Users/vcoj0/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/poppler/Library/bin/pdftoppm.exe' -scale-to 1200 -png materials/project_blockchain.pdf tmp/pdfs/assignment
+$phase0Poppler = Join-Path $env:USERPROFILE '.cache/codex-runtimes/codex-primary-runtime/dependencies/native/poppler/Library/bin/pdftoppm.exe'
+& $phase0Poppler -scale-to 1200 -png materials/project_blockchain.pdf tmp/pdfs/assignment
 ```
 
 Извлечение текста:
@@ -74,7 +75,21 @@ Lock фиксирует фактические версии, но не hashes wh
 
 ## Что не проверено
 
-Семинар, полное data coverage/quality, исторический lending baseline, The Graph gateway с ключом, воспроизведение всех benchmark на реальных данных, новая стратегия/гипотеза, калибровка, итоговые performance metrics и whitepaper. Phase 1 не разрешена и не начата.
+Полное data coverage/quality, исторический lending baseline, The Graph gateway с ключом, воспроизведение всех benchmark на реальных данных, новая стратегия/гипотеза, калибровка, итоговые performance metrics и whitepaper. Сверка предоставленной расшифровки семинара после 30:00 с PDF завершена при закрытии Phase 0; аудио/видео не проверялось. Phase 1 не разрешена и не начата.
+
+## Закрытие Phase 0: семинар и приватность
+
+Прочитан `materials/webinar.docx` от первой отметки после 30:00 (00:30:16.729) до 01:01:13.230. Дословный фрагмент и hashes — `webinar_after_30min.txt` / `.metadata.json`; сверка с PDF — `../REQUIREMENTS_ANALYSIS.md`. Новые финансовые, архитектурные, dependency и live API-проверки не выполнялись.
+
+```powershell
+& ./.venv-phase0/Scripts/python.exe -X utf8 scripts/phase0/extract_webinar.py
+& ./.venv-phase0/Scripts/python.exe -X utf8 scripts/phase0/sanitize_phase0_evidence.py
+& ./.venv-phase0/Scripts/python.exe -X utf8 scripts/phase0/audit_repository_privacy.py
+```
+
+Audit проверяет текущие nonignored файлы, PDF/DOCX content/metadata и достижимую историю: один commit, 57 blobs. Секреты не подтверждены. IP/локальные пути очищены в technical evidence; исходные рыночные ответы и exit codes не менялись. В этом разделе команды выполняют только extraction/offline privacy work. Logs/argv теперь содержат `<WORKSPACE>` / `<USERPROFILE>`; `privacy_sanitization.json` сохраняет хеши до/после. Старый Git commit и полные диалоги остаются ограничением перед публикацией; см. `../REPOSITORY_PRIVACY.md`.
+
+Проверка новых артефактов: `python -X utf8 scripts/phase0/check_finalization.py`, exit 0. Побайтные source/extract hashes и snapshot hashes совпали; Python syntax и локальные ссылки корректны. Сравнение JSON с исходным Git blob подтвердило неизменность всех market observations, HTTP statuses, requests и timestamps, кроме явно удалённого IP в error HTML. Отчёт содержит 549 слов / 4510 символов и занимает **2 страницы A4 при 11pt**, line-height 1.15, боковые поля 18 мм; обе страницы временного preview просмотрены. Markdown не задаёт универсальной пагинации: это явная проверка объёма, preview остаётся в игнорируемом tmp. Результаты — `finalization_checks.json`.
 
 ## Дополнительная проверка README и документации
 

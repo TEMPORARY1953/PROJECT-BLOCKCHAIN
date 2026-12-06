@@ -1,0 +1,9 @@
+{
+  "source": "materials/webinar.docx",
+  "source_sha256": "a3bdc513b7dbdb47bfe870d856aa9a7868f9411281e460255f338681cabff4ae",
+  "output": "docs/evidence/webinar_after_30min.txt",
+  "output_sha256": "ded313a713664d082bae763b910de4760ce108d088a0c11925be4527fdd26b94",
+  "first_timestamp": "00:30:16.729",
+  "last_timestamp": "01:01:13.230",
+  "scope": "All document body paragraphs from the first timestamp >=30:00, in document order; no paraphrase; no audio verification"
+}

@@ -5,6 +5,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from privacy_utils import public_text, public_value
 
 
 def main():
@@ -39,8 +40,8 @@ def main():
         completed = subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                    encoding="utf-8", errors="replace", timeout=600, check=False)
         log_path = evidence / (name + ".log")
-        log_path.write_text(completed.stdout, encoding="utf-8")
-        results.append(dict(name=name, command=command, started_at_utc=started,
+        log_path.write_text(public_text(completed.stdout), encoding="utf-8")
+        results.append(dict(name=name, command=public_value(command), started_at_utc=started,
                             exit_code=completed.returncode, log=str(log_path.relative_to(root))))
         (evidence / "validation_runs.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
         print(name, "exit", completed.returncode, completed.stdout[-1200:], flush=True)

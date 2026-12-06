@@ -5,6 +5,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from privacy_utils import public_text, public_value
 
 
 def main():
@@ -34,7 +35,7 @@ def main():
         done = subprocess.run(command, cwd=root / "vendor/fractal-defi", env=env,
                               capture_output=True, encoding="utf-8", errors="replace", timeout=180, check=False)
         path = root / "docs/evidence" / (name + ".log")
-        path.write_text(done.stdout + "\nSTDERR:\n" + done.stderr, encoding="utf-8")
+        path.write_text(public_text(done.stdout + "\nSTDERR:\n" + done.stderr), encoding="utf-8")
         results.append(dict(name=name, args=args, exit_code=done.returncode, log=path.relative_to(root).as_posix()))
         print(name, "exit", done.returncode, flush=True)
     tests = ["test_step_immutability.py", "test_strategy_transfer.py", "test_strategy_total_balance.py",
@@ -46,8 +47,8 @@ def main():
     print("Running upstream architecture tests", flush=True)
     done = subprocess.run(command, env=env, capture_output=True, encoding="utf-8", errors="replace", timeout=180, check=False)
     path = root / "docs/evidence/architecture_tests.log"
-    path.write_text(done.stdout + "\nSTDERR:\n" + done.stderr, encoding="utf-8")
-    results.append(dict(name="architecture_tests", command=command, exit_code=done.returncode,
+    path.write_text(public_text(done.stdout + "\nSTDERR:\n" + done.stderr), encoding="utf-8")
+    results.append(dict(name="architecture_tests", command=public_value(command), exit_code=done.returncode,
                         log=path.relative_to(root).as_posix()))
     metadata = json.loads((root / "tmp/gitnexus-fractal/meta.json").read_text(encoding="utf-8"))
     summary = dict(checked_at_utc=datetime.now(timezone.utc).isoformat(), commands=results,

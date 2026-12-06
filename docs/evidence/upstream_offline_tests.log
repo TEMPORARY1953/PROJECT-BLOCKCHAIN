@@ -173,7 +173,7 @@ vendor\fractal-defi\tests\core\test_uniswap_v3_lp.py::test_negative_gas_cost_rej
 ============================== warnings summary ===============================
 tests/core/test_strategy_result_risk_metrics.py::test_zero_balance_transition_keeps_ratio_metrics_finite
 tests/core/test_strategy_derived_metrics.py::test_turnover_ignores_non_positive_nav_bars
-  C:\Users\vcoj0\OneDrive\Рабочий стол\Defi\FinalProject\.venv-phase0\Lib\site-packages\pandas\core\nanops.py:1324: RuntimeWarning: invalid value encountered in subtract
+  <WORKSPACE>\.venv-phase0\Lib\site-packages\pandas\core\nanops.py:1324: RuntimeWarning: invalid value encountered in subtract
     sqr = (avg - values) ** 2
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

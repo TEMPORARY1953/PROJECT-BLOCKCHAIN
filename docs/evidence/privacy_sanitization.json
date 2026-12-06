@@ -1,0 +1,249 @@
+{
+  "scope": "Technical logs and availability evidence only; full LLM conversations and original teaching materials are unchanged",
+  "changes": [
+    {
+      "path": "docs/evidence/api_followup.json",
+      "categories": [
+        "client_ip_in_error_html"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "d72e0ec9d55935fffdcc7958141b5457c0515d5174a930983018257c90db8003",
+      "after_sha256": "20156e56872dc65dd942db314e36ba1006dc0bcccd7db8417d87c2bcdb4e7572"
+    },
+    {
+      "path": "docs/evidence/architecture_graph_list.log",
+      "categories": [
+        "local_machine_paths"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "67e0c5002778251f28db0d9f82f4cacdbe3f36d238854edf9dd6be9a63ea5833",
+      "after_sha256": "ad7be248d54056a423cf998235cb000c62661563dac51a6d1c1cd47e8f5c8c4d"
+    },
+    {
+      "path": "docs/evidence/architecture_graph_status.log",
+      "categories": [
+        "local_machine_paths"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "862bf100b574ec6c59902d8c870e1bfeb3950169447c1bfe324baad558266486",
+      "after_sha256": "3fa8c9eb3155fead567b03a87bf68ecc44e45c87f1c7497f8aaa31a260818e78"
+    },
+    {
+      "path": "docs/evidence/architecture_runs.json",
+      "categories": [
+        "local_machine_paths"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "bde09ac52b43312cc38e61968ec75ea7a26f1836193e2caea9eef139b4b8579e",
+      "after_sha256": "94529bf5d488913228d55a4e37051ded246976a8e0ca1b9dd30c13a944932c2c"
+    },
+    {
+      "path": "docs/evidence/architecture_tests.log",
+      "categories": [
+        "local_machine_paths"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "12f8563f9d084a198cc88ae162737b2ace05d63ec0cdea18a7bde90e36a029ee",
+      "after_sha256": "af4e580dfc484a0aff063b1ecc3bfb30fb37b841fe34cc339e4a1c5aa87fa1ce"
+    },
+    {
+      "path": "docs/evidence/gitnexus_bootstrap.log",
+      "categories": [
+        "local_machine_paths"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "79cc3e65877708c1317b90d216846985e52b2934e9db889e240275a52a86ceac",
+      "after_sha256": "c5cd18035ab53c79d83652eaa8ca7330e983ca7475e4a39308714e0cbf127506"
+    },
+    {
+      "path": "docs/evidence/gitnexus_retry.log",
+      "categories": [
+        "local_machine_paths"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "ace31f66f6507638b729937b75be553e0c2291a4246d4fbb99ee1eda2df20e6f",
+      "after_sha256": "078f9652b4c225ac3a711c08ba6ae90d208afc644b3573b47e149662900d39eb"
+    },
+    {
+      "path": "docs/evidence/install.log",
+      "categories": [
+        "local_machine_paths"
+      ],
+      "original_encoding": "utf-16",
+      "before_sha256": "785fea6d6c6bb3b2432877ab5889797eb756c41bc5b6540dabcb389022da0d3e",
+      "after_sha256": "c26469a86f0a8ee33607218699cb845526e827175e15ad0a5b17af2db8fdbc95"
+    },
+    {
+      "path": "docs/evidence/public_api_probe.json",
+      "categories": [
+        "client_ip_in_error_html"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "79701820642fab642aa76fc7d7da73e65f5d668931cfaa1736f02cdbb661e529",
+      "after_sha256": "5199e2d4cb73c50e8d0dd68589419951a0717b8481a5d9e97d54459bee9e4c78"
+    },
+    {
+      "path": "docs/evidence/upstream_offline_tests.log",
+      "categories": [
+        "local_machine_paths"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "a4fa07b7d2dd9eadd574e3e56be5a6b1257fb44d3cb6d7593fb3ca1c117a970a",
+      "after_sha256": "5702018315c53af2d6bb56b5b803c3496689012bffd8f59300cc430511566425"
+    },
+    {
+      "path": "docs/evidence/validation_runs.json",
+      "categories": [
+        "local_machine_paths"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "0163f8a9e773bcbbbaf23e8b84ecb4715cbaca5ad3b5e075357cb8fdf50ac97d",
+      "after_sha256": "87ebbe2510f6709249a30158cec1a7452b1e2ab6edf4285ce5178bc7dc364530"
+    },
+    {
+      "path": "docs/evidence/gitnexus_bootstrap.log",
+      "categories": [
+        "local_machine_paths"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "c5cd18035ab53c79d83652eaa8ca7330e983ca7475e4a39308714e0cbf127506",
+      "after_sha256": "be0a7a644cb76a8b465d1f00533cce0160734afbdbcb30509bd8fba4115e4e3f"
+    },
+    {
+      "path": "docs/evidence/api_followup.json",
+      "categories": [
+        "line_endings_to_lf"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "20156e56872dc65dd942db314e36ba1006dc0bcccd7db8417d87c2bcdb4e7572",
+      "after_sha256": "19c19d58a48b895a7b7bb32117c40ffb88a8f89aea8ea8c156d610916a23a06d"
+    },
+    {
+      "path": "docs/evidence/architecture_graph_list.log",
+      "categories": [
+        "line_endings_to_lf"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "ad7be248d54056a423cf998235cb000c62661563dac51a6d1c1cd47e8f5c8c4d",
+      "after_sha256": "986037a4e9d1a84bf5c5a29d16d66c87f50ddcb4d17d14c8eef997523c80cc66"
+    },
+    {
+      "path": "docs/evidence/architecture_graph_status.log",
+      "categories": [
+        "line_endings_to_lf"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "3fa8c9eb3155fead567b03a87bf68ecc44e45c87f1c7497f8aaa31a260818e78",
+      "after_sha256": "ae7edcbeab86b9b868ea31e276641397bbf9579bb3ccfe3eeb5f1d51d03a546e"
+    },
+    {
+      "path": "docs/evidence/architecture_runs.json",
+      "categories": [
+        "line_endings_to_lf"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "94529bf5d488913228d55a4e37051ded246976a8e0ca1b9dd30c13a944932c2c",
+      "after_sha256": "511fba5f324fcebe7a6c67edadf135f8e387305ba44da19b2bb63827672fe0d5"
+    },
+    {
+      "path": "docs/evidence/architecture_tests.log",
+      "categories": [
+        "line_endings_to_lf"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "af4e580dfc484a0aff063b1ecc3bfb30fb37b841fe34cc339e4a1c5aa87fa1ce",
+      "after_sha256": "960c52af994141de343b8221df27273889125ddf0cedd96023dc7271538591cb"
+    },
+    {
+      "path": "docs/evidence/gitnexus_bootstrap.log",
+      "categories": [
+        "line_endings_to_lf"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "be0a7a644cb76a8b465d1f00533cce0160734afbdbcb30509bd8fba4115e4e3f",
+      "after_sha256": "c5d59720f40126bcdd9ccc3acf7fca36ec2948adb9ec58784594cf860cd35594"
+    },
+    {
+      "path": "docs/evidence/gitnexus_retry.log",
+      "categories": [
+        "line_endings_to_lf"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "078f9652b4c225ac3a711c08ba6ae90d208afc644b3573b47e149662900d39eb",
+      "after_sha256": "d23f3ad602145e5f78ee38d6d0090e259ea7aaefc7cee94716785775f3681348"
+    },
+    {
+      "path": "docs/evidence/install.log",
+      "categories": [
+        "line_endings_to_lf"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "c26469a86f0a8ee33607218699cb845526e827175e15ad0a5b17af2db8fdbc95",
+      "after_sha256": "7e2c55bbba137009e76ce285ff755e76cf169692a8ae1c4d3fa284f85ad7904e"
+    },
+    {
+      "path": "docs/evidence/public_api_probe.json",
+      "categories": [
+        "line_endings_to_lf"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "5199e2d4cb73c50e8d0dd68589419951a0717b8481a5d9e97d54459bee9e4c78",
+      "after_sha256": "2d9d161f39fb15f2ac9368502ce3ccb41fbc3a2e40e05c4595a282ef9b1d4121"
+    },
+    {
+      "path": "docs/evidence/upstream_offline_tests.log",
+      "categories": [
+        "line_endings_to_lf"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "5702018315c53af2d6bb56b5b803c3496689012bffd8f59300cc430511566425",
+      "after_sha256": "7c9e7d13b6335f6717a6cefd75ed1ab5ee56379400dcf31f843152e45b0b68e2"
+    },
+    {
+      "path": "docs/evidence/validation_runs.json",
+      "categories": [
+        "line_endings_to_lf"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "87ebbe2510f6709249a30158cec1a7452b1e2ab6edf4285ce5178bc7dc364530",
+      "after_sha256": "ea525b52484c319af0881ba24aba3fe058e0196a83b9813e4d3b1de018fd6242"
+    },
+    {
+      "path": "docs/evidence/webinar_after_30min.metadata.json",
+      "categories": [
+        "line_endings_to_lf"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "8987f4c0928bd117b4e49f4fdf61bc9cdf028c483c44a7df0889472d61481059",
+      "after_sha256": "95ee5874e0362c67b86e0f5eefafcf66978b9e63e5086db802b1060b65c6a9e6"
+    },
+    {
+      "path": "docs/evidence/gitnexus_bootstrap.log",
+      "categories": [
+        "log_trailing_whitespace"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "c5d59720f40126bcdd9ccc3acf7fca36ec2948adb9ec58784594cf860cd35594",
+      "after_sha256": "c02657bbec1ba1c36014ee47a9ad8b8c2ae77f71584f8e751bc0a7820eb773a0"
+    },
+    {
+      "path": "docs/evidence/gitnexus_retry.log",
+      "categories": [
+        "log_trailing_whitespace"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "d23f3ad602145e5f78ee38d6d0090e259ea7aaefc7cee94716785775f3681348",
+      "after_sha256": "5878d40c9514dcd58b3fa1ad1c0595cbfb8653f5291c5f3ff8121d9597ab79cd"
+    },
+    {
+      "path": "docs/evidence/install.log",
+      "categories": [
+        "log_trailing_whitespace"
+      ],
+      "original_encoding": "utf-8",
+      "before_sha256": "7e2c55bbba137009e76ce285ff755e76cf169692a8ae1c4d3fa284f85ad7904e",
+      "after_sha256": "a3e7763a338d342f4aed81843ad983a38126cb3f2eb8fb2304c09ce8af5bdd8d"
+    }
+  ],
+  "sanitized_at_utc": "2026-12-06T11:03:13.277833+00:00"
+}

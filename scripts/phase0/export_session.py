@@ -25,7 +25,7 @@ def main():
     header = rows[0]["payload"]
     if Path(header["cwd"]).resolve() != root:
         raise ValueError("Selected session belongs to another workspace")
-    session_id = header.get("session_id", header["id"])
+    session_id = header.get("session_id") or header["id"]
     messages = []
     for row in rows:
         payload = row.get("payload", {})
@@ -49,7 +49,8 @@ def main():
                 last_event_utc=rows[-1].get("timestamp"), source_event_count=len(rows), message_count=len(messages),
                 sha256=hashlib.sha256(exported).hexdigest(), bytes=len(exported),
                 scope="Complete user/assistant message contents; no internal instructions, reasoning or tool telemetry",
-                status="Available conversation at snapshot time; ongoing session, final response may be absent")
+                last_message_is_final=bool(messages and messages[-1]["role"] == "assistant" and messages[-1]["channel"] == "final"),
+                status="Available conversation at snapshot time; only messages already written to the source are included")
     out.with_suffix(".metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(json.dumps(meta, indent=2))
 

@@ -1,0 +1,390 @@
+{
+  "checked_at_utc": "2026-12-06T11:05:31.399034+00:00",
+  "scope": "Git tracked + untracked nonignored files; all reachable refs, unique blobs; PDF text/metadata and DOCX XML included",
+  "limitations": "Regex heuristics, not proof of absence. Ignores caches/dependencies, unreachable objects, reflogs and external sessions. Transcript originals are retained. Git author metadata is normal provenance and not included.",
+  "files_scanned": 72,
+  "commits_scanned": 1,
+  "history_blobs_scanned": 57,
+  "current_findings": [
+    {
+      "path": "llm_transcripts/phase0-01a24ac9-b6c1-7d53-8f21-8506bcf97195.jsonl",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 9,
+          "lines": [
+            1,
+            11
+          ],
+          "severity": "review_privacy"
+        }
+      ]
+    },
+    {
+      "path": "llm_transcripts/phase0-01a24afb-bfba-7562-b942-e217a0ce72e5.jsonl",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 8,
+          "lines": [
+            1
+          ],
+          "severity": "review_privacy"
+        }
+      ]
+    },
+    {
+      "path": "materials/project_blockchain.pdf",
+      "findings": [
+        {
+          "category": "ipv4",
+          "count": 1,
+          "lines": [
+            1
+          ],
+          "severity": "review_privacy"
+        }
+      ]
+    },
+    {
+      "path": "scripts/phase0/audit_repository_privacy.py",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 1,
+          "lines": [
+            23
+          ],
+          "severity": "review_privacy"
+        }
+      ]
+    }
+  ],
+  "history_findings": [
+    {
+      "path": "docs/evidence/VALIDATION.md",
+      "blob": "95ef180c5ce9157d2eabd00479e921568d8e748e",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 2,
+          "lines": [
+            31,
+            47
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "docs/evidence/api_followup.json",
+      "blob": "fe53d122e0ab46afa2407297836f66b05fb9966d",
+      "findings": [
+        {
+          "category": "ipv4",
+          "count": 2,
+          "lines": [
+            113,
+            124
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "docs/evidence/architecture_graph_list.log",
+      "blob": "7e9dfa3aff9dc539d9ffb7d58c5bfe01519d2955",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 1,
+          "lines": [
+            5
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "docs/evidence/architecture_graph_status.log",
+      "blob": "19ff58e07cf9a5f77f1dc89fffcb89538a93ff2d",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 2,
+          "lines": [
+            1,
+            2
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "docs/evidence/architecture_runs.json",
+      "blob": "ed69f58dd8ec3236d62f884c715c5f26d1aa150d",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 1,
+          "lines": [
+            68
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "docs/evidence/architecture_tests.log",
+      "blob": "fb652a83a0dd9f80d5ca94324d63ef52643d0438",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 5,
+          "lines": [
+            58,
+            62,
+            66,
+            70,
+            74
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "docs/evidence/gitnexus_bootstrap.log",
+      "blob": "e3742bab58f8668e3289ff68c38768ec78fffada",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 13,
+          "lines": [
+            3,
+            19,
+            25,
+            26,
+            28,
+            30,
+            33,
+            36,
+            39,
+            41,
+            43,
+            45,
+            48
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "docs/evidence/gitnexus_retry.log",
+      "blob": "ab631801085365a030b9f37b386981bfa2f3efc4",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 2,
+          "lines": [
+            3,
+            37
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "docs/evidence/install.log",
+      "blob": "b4b44bc5cc615a295e84b2531e2c3724ef5f7c66",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 3,
+          "lines": [
+            1,
+            359,
+            371
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "docs/evidence/public_api_probe.json",
+      "blob": "38b7d16b229d56f19f11616c13bd6a3b69d59321",
+      "findings": [
+        {
+          "category": "ipv4",
+          "count": 1,
+          "lines": [
+            2529
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "docs/evidence/upstream_offline_tests.log",
+      "blob": "5fbbdb127979068345eaf38eaf1ee2a4beaa8590",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 1,
+          "lines": [
+            176
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "docs/evidence/validation_runs.json",
+      "blob": "5d7677723f3e35a7f6f5d4c25a973a310b99fe83",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 4,
+          "lines": [
+            5,
+            17,
+            27,
+            37
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "llm_transcripts/README.md",
+      "blob": "1b4097c8784bb9482c16d7dcc0db27aec4cdf399",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 1,
+          "lines": [
+            10
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "llm_transcripts/phase0-01a24ac9-b6c1-7d53-8f21-8506bcf97195.jsonl",
+      "blob": "ce41035fe56d2ca594cc2ff7ac31b4fe7cb51b41",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 9,
+          "lines": [
+            1,
+            11
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "materials/project_blockchain.pdf",
+      "blob": "40d0939837a63fa625a812f103f160279d47884a",
+      "findings": [
+        {
+          "category": "ipv4",
+          "count": 1,
+          "lines": [
+            1
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    }
+  ],
+  "skipped": [],
+  "file_sha256": {
+    ".gitignore": "a401b564879f84e219ba2e9a4fa50a898bfbb4bbd3aa0f3d744560b496d561fb",
+    "AGENTS.md": "f12a9d778a666dcf815bfc65cc3439db273e9924c43173501e97789e5acdde54",
+    "DECISIONS.md": "c44278049ed34b463da7c85b5170672b855fe3424a74fe210c0caf78e05e78a1",
+    "PLAN.md": "544dd14f7048da354e77d189a4e85db3cc377ce27b15dca74aba5c758902315c",
+    "PROGRESS.md": "3b6c551552d416b3332b6f9995e6be5b4539652e010b8f552d711d81e0c596b7",
+    "PROJECT.md": "6853d2304c6e55293451ab1af56046d34e07b480fcbfa59102e7569b76cd3b2a",
+    "docs/ARCHITECTURE_MAP.md": "108440f10ec0d30bdb1dcacb23d162f95800cd8ea968802a6a9d65e0c000c3b6",
+    "docs/DATA_AVAILABILITY.md": "28202a8a4667b0f2206e7ca68d861070f7a639ea5be2ae7e1c09de2156c99443",
+    "docs/ENVIRONMENT_REVIEW.md": "460d68a8d06653c1f511ab05219be275709fa5c81feb9046c393213e76e36a2c",
+    "docs/FRACTAL_REVIEW.md": "1e9a0a3958284c6c6abf9519e5e9fb5c91a9c50fc7e3ca7ebf9c0268c0a8b218",
+    "docs/PHASE0_SUMMARY.md": "87b9821737c6dc2880df321cfe9691e5da398c27da061f48b383c3658d2d906b",
+    "docs/REPOSITORY_PRIVACY.md": "b976ca79bd0ce035413b10c26d44f59890d9d6666138d1adc0ab14c8f88110b0",
+    "docs/REQUIREMENTS_ANALYSIS.md": "f1410e73bb3c110800fc45bbd94aedbfb6a66f70428e393a3c186262bf4af2a3",
+    "docs/STRATEGY_COMPARISON.md": "ea7fb1368e653b003c20e13ca7ae07a82158b0ac3fddc8255b78dde3086562bc",
+    "docs/evidence/VALIDATION.md": "7b2f8cb6c54c0976f1a430a569c1b39c7df0475c4f83c346191c42da8805aa22",
+    "docs/evidence/api_followup.json": "19c19d58a48b895a7b7bb32117c40ffb88a8f89aea8ea8c156d610916a23a06d",
+    "docs/evidence/architecture_graph_execute.log": "936a7efeb74234f3d6f7f40f687b947b363ff016ec8a4ab2ceac1e0cd836de47",
+    "docs/evidence/architecture_graph_list.log": "986037a4e9d1a84bf5c5a29d16d66c87f50ddcb4d17d14c8eef997523c80cc66",
+    "docs/evidence/architecture_graph_query.log": "ef4cb3b4bb1bb43f75b0af1d570a177758140abd96fac14d5c69f4b267be797f",
+    "docs/evidence/architecture_graph_status.log": "ae7edcbeab86b9b868ea31e276641397bbf9579bb3ccfe3eeb5f1d51d03a546e",
+    "docs/evidence/architecture_graph_step.log": "86513a6b32841e5c8250e356392dc857668fee49d65da3f8edd3fc17735246ab",
+    "docs/evidence/architecture_probe.json": "f0f982672a58f1571344c9f8eefed025769c53c26dd02d45de3c8f8ee8c7261c",
+    "docs/evidence/architecture_runs.json": "511fba5f324fcebe7a6c67edadf135f8e387305ba44da19b2bb63827672fe0d5",
+    "docs/evidence/architecture_tests.log": "960c52af994141de343b8221df27273889125ddf0cedd96023dc7271538591cb",
+    "docs/evidence/assignment_extracted.txt": "0f173fca12ef0b3cd00e6ff0d8ccbc042db4abad559aa270e558f382753b40eb",
+    "docs/evidence/dependency_audit.json": "9b62d5a917435e2de7c247cdb60989a53494de2d980e7bdb03efdea7378fb559",
+    "docs/evidence/documentation_audit.json": "fecb692f77a124105c7570af3474e4394e125d4489311ae8de3c48e9f4f85b12",
+    "docs/evidence/examples_audit.json": "02887581aaa50d3ec9daf39ddccb8fb7c869da277287b193808d207a8d4fbb6d",
+    "docs/evidence/examples_graph_BasisTradingStrategy.log": "559b0aef176774faca5b0edf7504d08c797c7b8b71fa00a6128bc18e5e067bd5",
+    "docs/evidence/examples_graph_FixedRangeLiquidityProvision.log": "d1cd2359cb3e94e36da80cf2711890ab84fd5feb34d37bc9d405012a0000f940",
+    "docs/evidence/examples_graph_TauResetStrategy.log": "b5c0a72aaab8607348b03d1e15e4746554a637b1a7e6befff7dc03e60a54835c",
+    "docs/evidence/finalization_checks.json": "d1dfde53a1137e870fc172a5432a4d30fa82e91a33008edb7e1a7c1e6a50080f",
+    "docs/evidence/gitignore_check.json": "f3984fa9ef53d218b76e8985963cda58bbcef13a84a80632b23fea5e8c328c30",
+    "docs/evidence/gitnexus_bootstrap.log": "c02657bbec1ba1c36014ee47a9ad8b8c2ae77f71584f8e751bc0a7820eb773a0",
+    "docs/evidence/gitnexus_retry.log": "5878d40c9514dcd58b3fa1ad1c0595cbfb8653f5291c5f3ff8121d9597ab79cd",
+    "docs/evidence/install.log": "a3e7763a338d342f4aed81843ad983a38126cb3f2eb8fb2304c09ce8af5bdd8d",
+    "docs/evidence/loader_smoke.json": "5229baeac22cab61579f6bfb24f5a2421dabc0b06a5073afe8e1201c32c42eca",
+    "docs/evidence/loader_smoke.log": "ada1ac33398021abe9f66e67401877854b3bd371826db524be79c0c071108820",
+    "docs/evidence/pip_check.log": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+    "docs/evidence/privacy_sanitization.json": "b062ee5375f9363a7279f0d7e3aada4e2a3ae6191285068a8d94a3663ac504cd",
+    "docs/evidence/public_api_probe.json": "2d9d161f39fb15f2ac9368502ce3ccb41fbc3a2e40e05c4595a282ef9b1d4121",
+    "docs/evidence/quick_start_synthetic.log": "e512a9062d62f9449852f42e3ed710d76dfa2ee0f2da0e75fe1be8222987dce2",
+    "docs/evidence/upstream.json": "dd1464ae9c4672c57118e9e80794ab0379692ad2de6e7c5e5ac9264d4cf447c6",
+    "docs/evidence/upstream_offline_tests.log": "7c9e7d13b6335f6717a6cefd75ed1ab5ee56379400dcf31f843152e45b0b68e2",
+    "docs/evidence/validation_runs.json": "ea525b52484c319af0881ba24aba3fe058e0196a83b9813e4d3b1de018fd6242",
+    "docs/evidence/webinar_after_30min.metadata.json": "95ee5874e0362c67b86e0f5eefafcf66978b9e63e5086db802b1060b65c6a9e6",
+    "docs/evidence/webinar_after_30min.txt": "ded313a713664d082bae763b910de4760ce108d088a0c11925be4527fdd26b94",
+    "llm_transcripts/README.md": "875477f7e06a60168f20dab679e8c3374141db1bc92e78c534f0de3dca7bcaef",
+    "llm_transcripts/phase0-01a24ac9-b6c1-7d53-8f21-8506bcf97195.jsonl": "e2f0821e1e07ad0694bb440f210e6ea70eeecd0845c0da5db149eabbcd468443",
+    "llm_transcripts/phase0-01a24ac9-b6c1-7d53-8f21-8506bcf97195.metadata.json": "a215973b9cfa69ee802a9657cae0d8568e054c2f048eae54a4a3f2e5e1a6f1b1",
+    "llm_transcripts/phase0-01a24afb-bfba-7562-b942-e217a0ce72e5.jsonl": "52a14088fffde20aef58935e7fa1b85ed199c7275c1d93fcd1098c2056a97f97",
+    "llm_transcripts/phase0-01a24afb-bfba-7562-b942-e217a0ce72e5.metadata.json": "af17833487d3cb4ed97985f5a4b492a483eddd2f55bdcaf6460add8ae57e379c",
+    "materials/project_blockchain.pdf": "2d57b69c6ccadda04392eb3bd8caebc40fbadbdc53442d7a0729c40e594315da",
+    "materials/webinar.docx": "a3bdc513b7dbdb47bfe870d856aa9a7868f9411281e460255f338681cabff4ae",
+    "requirements-phase0.lock.txt": "82a0420dffeb4c742012e3b117f14538c39bc07c738ff14887392ba0779097f0",
+    "scripts/phase0/audit_dependencies.py": "5c84d6e34e78c85c1b3f689ed512d985c1fc87a5bbff0087a81164d16a9c84a4",
+    "scripts/phase0/audit_documentation.py": "78f67565f5eaa926a9a85f2bc892e7acc050f8984121daac18326402f005a5d0",
+    "scripts/phase0/audit_examples.py": "3c1234c49cc079239b2ff508aa43693b55bd8cc11ea7eb0aac212522636f2ad2",
+    "scripts/phase0/audit_repository_privacy.py": "ef2ff7d6b603866ad2db9024c6d477b0215dc2c4801226050e81dab960fad2d0",
+    "scripts/phase0/capture_evidence.py": "0c200c201f3675628030e35291af025f22d82f7dbe5dc4c494a5732b0f03a0fc",
+    "scripts/phase0/check_finalization.py": "d132553a23c923ba3289d43b30fefd3463685c463974d9109f09d7a0891b1f07",
+    "scripts/phase0/check_loaders.py": "6459c2029dbe56f67d8ac107c17ebad470029e684597371afeb87acbf5a49116",
+    "scripts/phase0/export_session.py": "981fbadc378a83e1f5f69ebf6d78ff0f15ee37c3adfe461f53831e8f7d91496a",
+    "scripts/phase0/extract_webinar.py": "5e060cb8b3a200f7456bb91b6bb50092ed14cd547bad1c77870496ae77372e64",
+    "scripts/phase0/privacy_utils.py": "82241ea1397fd60ce60d53843c46d332cc40e6edf6ef80afbf8d573764915914",
+    "scripts/phase0/probe_architecture.py": "27a402a6613bd55812807f24bfc393ded2b87e528b05620980e710ca4d4761cc",
+    "scripts/phase0/probe_followup.py": "17e967c5f37ccbe89a4ed03ff7aa91ac7d2c6884b8d44dab82905325c0ae228d",
+    "scripts/phase0/probe_public_data.py": "9faffdb45c6c1d1c00167151321320f9f722442d23f57a4485a4a04778f77ac9",
+    "scripts/phase0/run_architecture_checks.py": "3a7a5e28dd17dbd1cb87fb01b4884ca9c9bec2da81a101b0eaffd4f86226260a",
+    "scripts/phase0/run_validation.py": "96e63d3b8b7ca0870939f960c24aab6d46a2669a6242fb6dcb96dc16e8c455ca",
+    "scripts/phase0/sanitize_phase0_evidence.py": "921367b1fd3c91883c2d79a954f4d5c589400fd2ff14a50f0f050bff1b3010b4"
+  }
+}

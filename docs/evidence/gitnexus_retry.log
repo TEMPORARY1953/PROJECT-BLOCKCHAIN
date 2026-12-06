@@ -1,17 +1,17 @@
-﻿node : 
+﻿node :
 строка:2 знак:254
-+ ...  = 'never'; node 'C:/Users/vcoj0/OneDrive/Рабочий стол/Defi/FinalProj ...
++ ...  = 'never'; node '<USERPROFILE>/OneDrive/Рабочий стол/Defi/FinalProj ...
 +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
- 
+
   GitNexus Analyzer (1.6.12)
 
   GitNexus Analyzer (1.6.12)
 Warning: npm 11.x can crash while installing gitnexus via npx (npm/arborist "node.target is null"). Prefer: pnpm --allo
-w-build=@ladybugdb/core --allow-build=gitnexus --allow-build=tree-sitter dlx gitnexus@latest analyze or npm install -g 
+w-build=@ladybugdb/core --allow-build=gitnexus --allow-build=tree-sitter dlx gitnexus@latest analyze or npm install -g
 gitnexus@latest. See https://github.com/abhigyanpatwari/GitNexus/issues/1939
-(node:25912) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security 
+(node:25912) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security
 vulnerabilities, as the arguments are not escaped, only concatenated.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 [2K
@@ -34,7 +34,7 @@ FTS extension unavailable; skipping search-index creation. Full-text/BM25 search
   Repository indexed successfully (9.5s)
 
   5 961 nodes | 16 677 edges | 310 clusters | 395 flows
-  C:\Users\vcoj0\OneDrive\Рабочий стол\Defi\FinalProject\vendor\fractal-defi
+  <WORKSPACE>\vendor\fractal-defi
 
   Warning: full-text/BM25 search is disabled — the LadybugDB FTS extension was unavailable.
   Install it once with network access (GITNEXUS_LBUG_EXTENSION_INSTALL=auto), then run

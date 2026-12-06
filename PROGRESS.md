@@ -93,3 +93,30 @@
 **Дополнительные зависимости:** web3, Sphinx, ipykernel, CatBoost/HDBSCAN/statsmodels отсутствуют и не нужны для уже выполненных subset checks. Stock DEX replication/notebook/ML examples потребуют своих пакетов. Docker server использует MLflow 2.14.1, текущий client — 3.18.0; end-to-end совместимость не проверялась и несовместимость не утверждается.
 
 **Решения пользователя/далее:** для этой технической проверки решений не требуется. Семинар всё ещё нужен для сверки требований. Phase 1 и финальная research environment — только после явного разрешения. Snapshot доступного диалога дополнен, финальный ответ потребует обновления экспорта.
+
+## 2026-12-06 — Phase 0 завершена
+
+**Сделано:** после добавления пользователем `materials/webinar.docx` прочитан весь фрагмент после 30:00: 00:30:16.729–01:01:13.230. Сохранены дословное извлечение и SHA256; официальный PDF использован по уже проверенному тексту, повторный рендер не требовался. В REQUIREMENTS_ANALYSIS.md добавлена таблица сопоставления с таймкодами: отрицательный результат допустим; формализация, калибровка при необходимости, baseline/costs и полный LLM transcript обязательны; обсуждавшиеся hedged AMM и опционы не расширяют автоматически список PDF. Защита и оставшиеся правила LMS отделены от научных требований.
+
+**Документы:** обновлены PLAN.md (Phase 0 complete, Phase 1 not started), REQUIREMENTS_ANALYSIS.md, STRATEGY_COMPARISON.md, DECISIONS.md, VALIDATION.md и этот журнал. Созданы `docs/PHASE0_SUMMARY.md` (все шесть запрошенных пунктов, 549 слов / 4510 символов) и `docs/REPOSITORY_PRIVACY.md`. Временный A4 preview итогового Markdown занимает две страницы при 11pt; обе просмотрены, конечный артефакт — Markdown.
+
+**Privacy:** offline scan текущих tracked/untracked nonignored файлов и всех достижимых refs (1 commit, 57 blobs), включая PDF/DOCX text/metadata и UTF-16 log. Подтверждённых credentials не найдено. Из technical evidence удалены три вхождения клиентского IP в Cloudflare HTML и локальные пути; нормализованы encoding/line endings технических копий. Сохранены хеши преобразований, HTTP statuses, requests, timestamps и рыночные ответы. Browser version в metadata PDF — ложное IPv4-совпадение; author metadata DOCX пусты. Полные диалоги не изменялись. Старый commit всё ещё содержит IP/пути: готовность к открытой публикации не заявляется, Git history не переписывалась.
+
+**Скрипты/артефакты:** добавлены extract_webinar.py, audit_repository_privacy.py, privacy_utils.py, sanitize_phase0_evidence.py, check_finalization.py и evidence JSON/TXT. В двух probe-скриптах и двух diagnostic runners добавлена очистка будущих сохраняемых копий; export_session.py уточняет snapshot metadata. Сами probes/runners не запускались. Экспортированы целые доступные сообщения обеих локальных сессий; README транскриптов обновлён.
+
+**Команды из корня проекта (все через `./.venv-phase0/Scripts/python.exe`):**
+
+```powershell
+& ./.venv-phase0/Scripts/python.exe -X utf8 scripts/phase0/extract_webinar.py
+& ./.venv-phase0/Scripts/python.exe -X utf8 scripts/phase0/sanitize_phase0_evidence.py
+& ./.venv-phase0/Scripts/python.exe -X utf8 scripts/phase0/audit_repository_privacy.py
+& ./.venv-phase0/Scripts/python.exe -X utf8 scripts/phase0/check_finalization.py
+```
+
+Также выполнены read-only `git status`, `git ls-files`, `git rev-list --all`, `git ls-tree`, `git cat-file`, `git show`, `git diff --check`, локальные чтения и два `export_session.py --source ...` по инструкции `llm_transcripts/README.md`. Сеть, новые установки, API-пробы, финансовые/архитектурные тесты, grid и исторические backtests не выполнялись. Vendor не редактировался. Commit/push/публикация не выполнялись.
+
+**Фактически проверено:** извлечение таймкодов и source/extract hashes; целостность snapshot exports; syntax Python; локальные ссылки новых документов; сохранность market content обоих API evidence JSON относительно HEAD после удаления IP; двухстраничный объём summary; отсутствие новых whitespace errors по `git diff --check`. Доказательства — finalization_checks.json и repository_privacy_audit.json. Ранее выполненные 170/52 теста использованы как сохранённые результаты, а не объявлены новыми прогонами.
+
+**Нерешённое:** исторические lending/pool данные и совместимый общий период, funding/price availability, LP interpolation/fees и execution допущения остаются техническими задачами будущей разрешённой фазы. До публикации — очистка старой истории/публикационная копия и способ передачи полного transcript. Финальный ответ этой сессии ещё нужно добавить экспортом после завершения; отдельные использованные диалоги ChatGPT при наличии сохранить вручную. Точные правила LMS/время сдачи требуют внешнего уточнения.
+
+**Решения пользователя и далее:** выбрать одно из трёх направлений и явно разрешить Phase 1; сейчас решения не приняты. Предлагаемый следующий этап по PLAN — Environment and baseline с проверкой реальных данных и воспроизведением baseline. Гипотезы не формулировались, стратегия/модель не выбирались. **Работа остановлена после завершения Phase 0.**

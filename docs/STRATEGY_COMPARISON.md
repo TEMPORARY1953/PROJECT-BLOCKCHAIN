@@ -2,7 +2,7 @@
 
 Дата 06.12.2026. **Ни одно направление не выбрано. Гипотезы улучшений не предлагаются.**
 
-Основание: [требования](REQUIREMENTS_ANALYSIS.md), [код fractal-defi](FRACTAL_REVIEW.md), [доступность данных](DATA_AVAILABILITY.md). Проверенная версия: [commit 5a2812054f9fba669c6c829f9d8b4b9ed7cc0586](https://github.com/Logarithm-Labs/fractal-defi/tree/5a2812054f9fba669c6c829f9d8b4b9ed7cc0586). PDF `materials/project_blockchain.pdf`, стр. 1, п. 8 задаёт обязательные benchmark; семинар пока недоступен.
+Основание: [требования](REQUIREMENTS_ANALYSIS.md), [код fractal-defi](FRACTAL_REVIEW.md), [доступность данных](DATA_AVAILABILITY.md). Проверенная версия: [commit 5a2812054f9fba669c6c829f9d8b4b9ed7cc0586](https://github.com/Logarithm-Labs/fractal-defi/tree/5a2812054f9fba669c6c829f9d8b4b9ed7cc0586). PDF `materials/project_blockchain.pdf`, стр. 1, п. 8 задаёт обязательные benchmark; сверка семинара после 30:00 завершена в REQUIREMENTS_ANALYSIS.md. Устные дополнительные семейства не расширяют эту сравнительную тройку без согласования.
 
 ## Сравнительная таблица
 

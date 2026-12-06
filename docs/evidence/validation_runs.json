@@ -2,7 +2,7 @@
   {
     "name": "pip_check",
     "command": [
-      "C:\\Users\\vcoj0\\OneDrive\\Рабочий стол\\Defi\\FinalProject\\.venv-phase0\\Scripts\\python.exe",
+      "<WORKSPACE>\\.venv-phase0\\Scripts\\python.exe",
       "-m",
       "pip",
       "check"
@@ -14,7 +14,7 @@
   {
     "name": "quick_start_synthetic",
     "command": [
-      "C:\\Users\\vcoj0\\OneDrive\\Рабочий стол\\Defi\\FinalProject\\.venv-phase0\\Scripts\\python.exe",
+      "<WORKSPACE>\\.venv-phase0\\Scripts\\python.exe",
       "vendor/fractal-defi/examples/quick_start/quick_start.py"
     ],
     "started_at_utc": "2026-12-06T10:11:05.155870+00:00",
@@ -24,7 +24,7 @@
   {
     "name": "loader_smoke",
     "command": [
-      "C:\\Users\\vcoj0\\OneDrive\\Рабочий стол\\Defi\\FinalProject\\.venv-phase0\\Scripts\\python.exe",
+      "<WORKSPACE>\\.venv-phase0\\Scripts\\python.exe",
       "scripts/phase0/check_loaders.py"
     ],
     "started_at_utc": "2026-12-06T10:11:12.426316+00:00",
@@ -34,7 +34,7 @@
   {
     "name": "upstream_offline_tests",
     "command": [
-      "C:\\Users\\vcoj0\\OneDrive\\Рабочий стол\\Defi\\FinalProject\\.venv-phase0\\Scripts\\python.exe",
+      "<WORKSPACE>\\.venv-phase0\\Scripts\\python.exe",
       "-m",
       "pytest",
       "-c",

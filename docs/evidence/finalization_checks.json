@@ -1,0 +1,14 @@
+{
+  "api_followup.json_market_content_preserved": true,
+  "public_api_probe.json_market_content_preserved": true,
+  "webinar_source_and_extract_hashes": true,
+  "phase0_scripts_syntax": true,
+  "transcript_snapshot_hashes": true,
+  "closing_document_links": true,
+  "summary_size": {
+    "words": 549,
+    "characters": 4510,
+    "pages": 2,
+    "layout": "A4, 11pt sans-serif, line-height 1.15, side margins 18mm"
+  }
+}

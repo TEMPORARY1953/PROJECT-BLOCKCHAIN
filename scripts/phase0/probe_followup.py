@@ -4,6 +4,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from privacy_utils import public_response
 
 
 def main():
@@ -43,7 +44,10 @@ def main():
                     if name == "rpc_historical_block" and isinstance(payload, dict) and isinstance(payload.get("result"), dict):
                         payload["result"] = {key: payload["result"].get(key) for key in ("number", "hash", "timestamp", "baseFeePerGas")}
                         row["response_selection"] = "block metadata only"
-                    row["response"] = payload
+                    stored_payload = public_response(payload)
+                    if stored_payload != payload:
+                        row["privacy_redactions"] = ["client_ip_in_error_html"]
+                    row["response"] = stored_payload
         except Exception as error:
             row["error"] = f"{type(error).__name__}: {error}"
         rows.append(row)

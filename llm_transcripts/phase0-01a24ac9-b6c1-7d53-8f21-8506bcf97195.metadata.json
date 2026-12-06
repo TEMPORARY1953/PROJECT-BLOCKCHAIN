@@ -1,12 +1,13 @@
 {
   "session_id": "01a24ac9-b6c1-7d53-8f21-8506bcf97195",
   "source_filename": "rollout-2026-12-06T12-57-43-01a24ac9-b6c1-7d53-8f21-8506bcf97195.jsonl",
-  "copied_at_utc": "2026-12-06T10:39:57.844950+00:00",
-  "last_event_utc": "2026-12-06T10:39:55.818Z",
-  "source_event_count": 672,
-  "message_count": 26,
-  "sha256": "df1ebbaa44f5dc0bfd3d5586556244ce2b6f8969ab6dbdf95ad57a8816331d1c",
-  "bytes": 39268,
+  "copied_at_utc": "2026-12-06T11:00:09.849198+00:00",
+  "last_event_utc": "2026-12-06T10:45:17.943Z",
+  "source_event_count": 743,
+  "message_count": 30,
+  "sha256": "e2f0821e1e07ad0694bb440f210e6ea70eeecd0845c0da5db149eabbcd468443",
+  "bytes": 42602,
   "scope": "Complete user/assistant message contents; no internal instructions, reasoning or tool telemetry",
-  "status": "Available conversation at snapshot time; ongoing session, final response may be absent"
+  "last_message_is_final": false,
+  "status": "Available conversation at snapshot time; only messages already written to the source are included"
 }
