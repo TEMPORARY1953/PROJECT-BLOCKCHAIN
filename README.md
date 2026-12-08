@@ -1,4 +1,24 @@
-# Spot-Perpetual Basis Trading: carry против lending
+# Spot-Perpetual Basis Trading
+
+Расширенное исследование BTCUSDT Binance и Aave V3 Ethereum USDT. Модели обучены на 2023, параметры выбраны по 2024, 2025 использован для post-hoc диагностики. Независимый интервал V2 охватывает январь–ноябрь 2026 года. Проект проверяет асимметричное и частичное восстановление плеча, эмпирический маржинальный барьер, прогноз funding и разделение горизонтов.
+
+- [Итоговый whitepaper V2](output/pdf/whitepaper-v2.pdf) и [результаты V2](results/extension/SUMMARY.md).
+- [Выполненный notebook](notebooks/extension.ipynb), [протокол и гипотезы](docs/EXTENSION_PROTOCOL.md), [модель](MODEL.md), [подготовка к защите](DEFENSE.md).
+- [Часовые данные и контрольные суммы](results/data/extension_manifest.json), [параметры перед holdout](configs/extension_frozen.json).
+- V1 сохранена на локальном Git checkpoint `4e7907c`. [Whitepaper V1](output/pdf/whitepaper.pdf), [результаты V1](results/SUMMARY.md), [ноутбук V1](notebooks/research.ipynb).
+
+## Воспроизведение V2
+
+С чистого окружения выполните `scripts/bootstrap.ps1`. Затем запустите команды из корня проекта в подготовленной среде. Два portable snapshots в `results/data/` позволяют пересчитать результаты без внешних API и учётных данных. Калибровка проверяет совпадение с сохранённым lock.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/bootstrap.ps1
+powershell -ExecutionPolicy Bypass -File scripts/reproduce_extension.ps1
+```
+
+Для повторной загрузки источников выполните `fetch_extension.py binance`, `fetch_extension.py aave` и `prepare_extension_data.py`. Aave требует локальной настройки бесплатного Etherscan block lookup, описанной в [данных](data/README.md). Исторические команды V1 ниже.
+
+## Исходное исследование V1
 
 Финальный учебный проект DeFi. Воспроизводимое исследование long BTC spot /
 short BTCUSDT perpetual Binance с альтернативным размещением USDT в Aave V3 Ethereum.

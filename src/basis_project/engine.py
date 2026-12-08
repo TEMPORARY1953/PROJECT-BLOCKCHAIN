@@ -230,6 +230,17 @@ class AdaptiveBasis(OriginalBasis):
             self._act("SPOT", "withdraw", amount_in_notional=all_cash),
         ]
 
+    def _abort_to_cash(self):
+        # An intraday deposit cannot earn the next full daily index increment.
+        self.stopped = True
+        self.active = False
+        return [
+            self._act(
+                "SPOT", "sell",
+                amount_in_product=self.get_entity("SPOT").internal_state.amount,
+            )
+        ]
+
     def predict(self):
         self.t += 1
         if self.t == 1:
@@ -244,9 +255,10 @@ class AdaptiveBasis(OriginalBasis):
             ]
         if self.stopped:
             return []
+        if not self.row.get("tradable", True):
+            return []
         if self.get_entity("HEDGE").liquidations:
-            self.stopped = True
-            return self._close()
+            return self._abort_to_cash()
         row = self.row
         lev = self.target
         if self.mode == "vol":
@@ -268,7 +280,9 @@ class AdaptiveBasis(OriginalBasis):
         )
         cost += 2 * self.config["gas_per_transfer_usdt"] / self.config["capital"]
         threshold = (
-            row.lend_apr + cost * 365 / self.config["min_holding_days"] + self.hurdle
+            row.lend_apr
+            + cost * 365 / self.config.get("amortization_days", self.config["min_holding_days"])
+            + self.hurdle
         )
         signal = row[f"carry_{self.lookback}"] * lev / (1 + lev)
         can_switch = (
@@ -310,8 +324,9 @@ class LendingOnly(BaseStrategy):
         return []
 
 
-def run(df, config, kind="original", leverage=2, lookback=30, hurdle=0, band=None):
-    if kind in ("carry", "vol", "lending"):
+def run(df, config, kind="original", leverage=2, lookback=30, hurdle=0, band=None, policy=None):
+    has_lending = kind in ("carry", "vol", "lending", "forecast")
+    if has_lending:
         if (
             not np.isfinite(df.lend_return.to_numpy()).all()
             or not df.get("lend_available", pd.Series(True, index=df.index)).all()
@@ -319,17 +334,20 @@ def run(df, config, kind="original", leverage=2, lookback=30, hurdle=0, band=Non
             raise ValueError(
                 "Aave unavailable or undefined index return in selected simulation window"
             )
-    cls = {
-        "original": OriginalBasis,
-        "static": StaticBasis,
-        "carry": AdaptiveBasis,
-        "vol": AdaptiveBasis,
-        "lending": LendingOnly,
-    }[kind]
-    kwargs = {"leverage": leverage} if kind != "lending" else {}
-    if kind in ("carry", "vol"):
-        kwargs.update(lookback=lookback, hurdle=hurdle, mode=kind)
-    strategy = cls(config, **kwargs)
+    if policy is None:
+        cls = {
+            "original": OriginalBasis,
+            "static": StaticBasis,
+            "carry": AdaptiveBasis,
+            "vol": AdaptiveBasis,
+            "lending": LendingOnly,
+        }[kind]
+        kwargs = {"leverage": leverage} if kind != "lending" else {}
+        if kind in ("carry", "vol"):
+            kwargs.update(lookback=lookback, hurdle=hurdle, mode=kind)
+        strategy = cls(config, **kwargs)
+    else:
+        strategy = policy
     if band is not None and kind in ("original", "static"):
         strategy._params.MIN_LEVERAGE = leverage / band
         strategy._params.MAX_LEVERAGE = leverage * band
@@ -339,6 +357,7 @@ def run(df, config, kind="original", leverage=2, lookback=30, hurdle=0, band=Non
     for stamp, row in df.iterrows():
         strategy.row = row
         strategy.stamp = stamp
+        strategy.is_terminal = stamp == df.index[-1]
         states = {}
         if kind != "lending":
             states.update(
@@ -351,7 +370,7 @@ def run(df, config, kind="original", leverage=2, lookback=30, hurdle=0, band=Non
                     funding_cash_per_btc=row.funding_cash_per_btc,
                 ),
             )
-        if kind in ("carry", "vol", "lending"):
+        if has_lending:
             lending_income += (
                 strategy.get_entity("LEND").internal_state.collateral * row.lend_return
             )
@@ -431,6 +450,13 @@ def run(df, config, kind="original", leverage=2, lookback=30, hurdle=0, band=Non
         max_leverage=float(result.leverage.max()),
         active_fraction=float((result.quantity > 0).mean()),
     )
+    if policy is not None:
+        summary.update(
+            rebalances=getattr(policy, "rebalances", 0),
+            cap_breaches_pre_action=getattr(policy, "chance_breaches", 0),
+            cap_actions=getattr(policy, "cap_actions", 0),
+            horizon_entries=str(getattr(policy, "entries", {})),
+        )
     return result, summary
 
 

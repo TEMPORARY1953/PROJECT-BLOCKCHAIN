@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-12-08T20:20:42.600779+00:00",
+  "protocol_sha256": "a2f32ad69d18a918dc5014542df444607657fc9b2e09dc3dcf990cd3ca49bd86",
+  "v1_data_sha256": "8efc94103d1ab6e51756345d06a0c02c58eea27e2e9831467af358baac1719b5",
+  "model_fit_end_exclusive": "2024-01-01",
+  "calibration_end": "2025-01-01",
+  "risk_rules": {
+    "low_multiple": 0.5,
+    "high_multiple": 1.5,
+    "fraction": 0.25,
+    "probability": 0.05,
+    "funding_buffer": 0.002,
+    "target_fraction": 0.8
+  },
+  "forecast_model_by_horizon": {
+    "1": "ridge",
+    "7": "ridge",
+    "14": "ridge",
+    "30": "ridge"
+  },
+  "regime_daily_vol_median": 0.5098886686154704
+}

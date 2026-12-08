@@ -194,3 +194,8 @@ Mathematical model: MODEL.md. Пользователь разрешил науч
 Data sources: Binance public REST; Aave native Ethereum archive state; Etherscan V2 block lookup.
 
 Historical period: 2023-02–2025-12; EDA2023, calibration2024, test2025.
+
+Расширение V2 сохраняет V1 и проверяет H4–H8 на отдельном интервале
+02.01–01.12.2026 UTC. В исследовании V2 год 2025 используется для post-hoc
+аудита совпадения H1, H2 и Lending. См. [протокол V2](docs/EXTENSION_PROTOCOL.md)
+и [итог](results/extension/SUMMARY.md).

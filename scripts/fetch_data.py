@@ -132,7 +132,7 @@ def binance():
     print(f"Binance completed: {len(manifest)} files", flush=True)
 
 
-def binance_rest():
+def binance_rest(start_date="2023-02-01", end_date="2026-01-01"):
     """Equivalent public REST source when large binary archive downloads stall."""
     manifest = []
     for kind, base, endpoint in [
@@ -142,7 +142,7 @@ def binance_rest():
     ]:
         out = RAW / "binance" / kind
         out.mkdir(parents=True, exist_ok=True)
-        for month in pd.date_range("2023-02-01", "2025-12-01", freq="MS", tz="UTC"):
+        for month in pd.date_range(start_date, end_date, freq="MS", inclusive="left", tz="UTC"):
             path = out / (month.strftime("%Y-%m") + ".json")
             if not path.exists():
                 start = int(month.timestamp() * 1000)
@@ -177,8 +177,9 @@ def binance_rest():
         print(f"{kind} completed", flush=True)
     path = RAW / "binance/funding.json"
     if not path.exists():
-        start = int(pd.Timestamp("2023-01-01", tz="UTC").timestamp() * 1000)
-        end = int(pd.Timestamp("2026-01-01", tz="UTC").timestamp() * 1000)
+        funding_start = "2023-01-01" if start_date == "2023-02-01" else start_date
+        start = int(pd.Timestamp(funding_start, tz="UTC").timestamp() * 1000)
+        end = int(pd.Timestamp(end_date, tz="UTC").timestamp() * 1000)
         rows = []
         while start < end:
             obj = get(
@@ -201,7 +202,7 @@ def binance_rest():
     # Funding settlement may occur milliseconds AFTER the nominal boundary.
     # Fetch a 2-second buffer so terminal 00:00 cash flow is not silently lost.
     rows = json.loads(path.read_text())
-    terminal = int(pd.Timestamp("2026-01-01", tz="UTC").timestamp() * 1000)
+    terminal = int(pd.Timestamp(end_date, tz="UTC").timestamp() * 1000)
     if int(rows[-1]["fundingTime"]) < terminal:
         extra = get(
             "https://fapi.binance.com/fapi/v1/fundingRate",
@@ -220,8 +221,8 @@ def binance_rest():
         {
             "file": path.relative_to(ROOT).as_posix(),
             "url": "https://fapi.binance.com/fapi/v1/fundingRate",
-            "start": "2023-01-01",
-            "end_inclusive": "2026-01-01 plus 1999ms boundary buffer",
+            "start": start_date,
+            "end_inclusive": f"{end_date} plus 1999ms boundary buffer",
             "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         }
     )
@@ -249,7 +250,7 @@ class RateGate:
             self.last = time.monotonic()
 
 
-def aave():
+def aave(start_date="2023-02-01", end_date="2026-01-01"):
     env = dotenv_values(ROOT.parent / "HW5/.env")
     key = env.get("ETHERSCAN_API_KEY")
     rpc = env.get("ETH_RPC_URL") or "https://eth-mainnet.public.blastapi.io"
@@ -332,7 +333,7 @@ def aave():
         path.write_text(json.dumps(row, indent=2), encoding="utf-8")
         return row
 
-    stamps = pd.date_range("2023-02-01", "2026-01-01", freq="D", tz="UTC")
+    stamps = pd.date_range(start_date, end_date, freq="D", tz="UTC")
     with cf.ThreadPoolExecutor(max_workers=3) as executor:
         for i, row in enumerate(executor.map(sample, stamps)):
             if i % 30 == 0:

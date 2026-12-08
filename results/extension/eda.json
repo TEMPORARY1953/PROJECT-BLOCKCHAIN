@@ -1,0 +1,14 @@
+{
+  "hours": 8015,
+  "days": 334,
+  "funding_daily_lag1": 0.8276678950768153,
+  "funding_daily_lag7": 0.49074315532084445,
+  "trade_basis_hourly_lag1": 0.778808979313246,
+  "trade_basis_hourly_lag24": 0.6583626468568373,
+  "funding_daily_basis_lag_corr": 0.721260575214612,
+  "basis_bps_quantiles": {
+    "0.01": -6.551361910526287,
+    "0.5": -3.897547649572286,
+    "0.99": 9.68496360383366
+  }
+}

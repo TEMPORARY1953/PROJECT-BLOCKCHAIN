@@ -1,5 +1,21 @@
 # Аудит официальных требований
 
+## V2
+
+| Требование PDF задания | Артефакт V2 |
+|---|---|
+| Постановка, математическая модель и улучшение | MODEL.md, docs/EXTENSION_PROTOCOL.md, whitepaper-v2.pdf, стр. 1–2 |
+| Реальные исторические данные и разделение периодов | data/README.md, results/data/extension_manifest.json, whitepaper-v2.pdf, стр. 3 |
+| Калибровка и протокол бэктеста | configs/extension_protocol.json, configs/extension_frozen.json, results/extension/risk_calibration.csv |
+| fractal-defi, исходная стратегия, Aave и статическое плечо | src/basis_project/, results/extension/holdout_metrics.csv |
+| PnL, годовая доходность, Sharpe, просадка, оборот и расходы | results/extension/SUMMARY.md, whitepaper-v2.pdf, стр. 4–5 |
+| Ссылки и сравнение с источником | docs/LITERATURE.md, whitepaper-v2.pdf, стр. 5 |
+| Воспроизведение и полные доступные диалоги | README.md, notebooks/extension.ipynb, llm_transcripts/ |
+
+Проверки V2 в `results/extension/audit.json`, визуальный просмотр в `results/extension/pdf_review.json`. Дополнительные баллы за PR, upstream-вклад или собственную стратегию не заявлены.
+
+## V1
+
 Основание: materials/project_blockchain.pdf, страницы1–2; сверка вебинара в docs/REQUIREMENTS_ANALYSIS.md.
 
 | Пункт | Артефакт / статус |

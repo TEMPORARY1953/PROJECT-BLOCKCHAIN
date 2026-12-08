@@ -38,3 +38,8 @@ daily index ratio, не равномерно распределённый daily 
 USDT - единица учёта, $1 и отсутствие depeg не являются проверенной рыночной
 гарантией. Incentives, quote conversion и yield на CEX margin не начисляются.
 См. results/data_quality.json, MODEL.md и docs/LITERATURE.md.
+## Расширение V2
+
+В `results/data/extension_hourly.csv.gz` находятся почасовые наблюдения 2026. Снимки `extension_aave_daily.csv` включают block ID, timestamp, hash, целочисленный normalized income и APR в ray (1e27). `extension_manifest.json` фиксирует хеши release-файлов, источники и покрытие. Spot/mark/perp бар с началом t привязан к торговому close в t+1h. Funding из REST приведён к номинальной часовой границе с обязательной проверкой смещения менее 2 секунд. Терминальный settlement учитывается до оценки закрытия. Исполнение и учёт такого settlement идеализируют порядок событий в пределах нескольких миллисекунд после конца бара.
+
+`scripts/fetch_extension.py` использует бесплатные публичные Binance REST и исходный read-only Aave loader, с отдельным raw-каталогом `data/raw_extension/`. Для повторного получения Aave задайте бесплатный `ETHERSCAN_API_KEY` локально в `../HW5/.env`. Включённый cache проверяется перед сборкой, секреты в выпуск не входят. Для офлайн-расчётов используйте release snapshots.

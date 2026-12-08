@@ -1,0 +1,8 @@
+{
+  "command": "powershell -ExecutionPolicy Bypass -File scripts/reproduce_extension.ps1",
+  "scope": "Portable snapshots, existing isolated locked venv, no API requests during replay",
+  "holdout_metrics_bytes_equal": true,
+  "holdout_metrics_sha256": "96caf78a51ecd7eaa97f7b89fd34e78ebe764fa389bff53e5475e4d387f2c145",
+  "frozen_rules_reproduced": true,
+  "tests_passed": 28
+}

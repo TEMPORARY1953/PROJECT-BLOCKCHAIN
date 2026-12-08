@@ -11,15 +11,16 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def load_bars(kind):
+def load_bars(kind, raw=None, start="2023-02-01", end="2026-01-01"):
+    raw = ROOT / "data/raw" if raw is None else raw
     frames = []
-    for path in sorted((ROOT / "data/raw/binance" / kind).glob("*.json")):
+    for path in sorted((raw / "binance" / kind).glob("*.json")):
         df = pd.DataFrame(json.loads(path.read_text()))
         df.index = pd.to_datetime(df[0].astype("int64"), unit="ms", utc=True)
         values = df.iloc[:, 1:6].astype(float)
         values.columns = ["open", "high", "low", "close", "volume"]
         frames.append(values)
-    for path in sorted((ROOT / "data/raw/binance" / kind).glob("*.zip")):
+    for path in sorted((raw / "binance" / kind).glob("*.zip")):
         if (path.parent / (path.stem.replace("BTCUSDT-1h-", "") + ".json")).exists():
             continue
         with zipfile.ZipFile(path) as z:
@@ -37,7 +38,7 @@ def load_bars(kind):
         frames.append(values)
     result = pd.concat(frames).sort_index()
     expected = pd.date_range(
-        "2023-02-01", "2026-01-01", freq="h", inclusive="left", tz="UTC"
+        start, end, freq="h", inclusive="left", tz="UTC"
     )
     assert result.index.is_unique, f"Duplicate {kind} bar"
     missing = expected.difference(result.index)
@@ -65,15 +66,16 @@ def load_bars(kind):
     return result
 
 
-def load_aave(end="2026-01-01"):
+def load_aave(end="2026-01-01", raw=None, start="2023-02-01"):
+    raw = ROOT / "data/raw" if raw is None else raw
     rows = [
         json.loads(p.read_text())
-        for p in sorted((ROOT / "data/raw/aave").glob("*.json"))
+        for p in sorted((raw / "aave").glob("*.json"))
     ]
     df = pd.DataFrame(rows)
     df.index = pd.to_datetime(df.timestamp, utc=True)
     df = df.loc[df.index <= end]
-    expected = pd.date_range("2023-02-01", end, freq="D", tz="UTC")
+    expected = pd.date_range(start, end, freq="D", tz="UTC")
     assert df.index.equals(expected), f"Aave incomplete: {len(df)}/{len(expected)}"
     df["index_value"] = [
         float(Decimal(x) / Decimal(10**27)) for x in df.normalized_income_ray

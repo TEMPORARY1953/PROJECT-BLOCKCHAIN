@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "checks": {
+    "parameters_hash_and_lock": true,
+    "lock_before_holdout_evaluation": true,
+    "offline_inputs_validated": true,
+    "full_preregistered_holdout": true,
+    "hourly_calendar": true,
+    "baseline_and_controls": true,
+    "complete_ablation": true,
+    "cash_nav_and_net_pnl": true,
+    "observed_v1_gate_and_ledger_equality": true,
+    "lending_finance_identity": true,
+    "cost_and_maintenance_stress": true,
+    "paired_intervals": true,
+    "forecast_scores": true,
+    "notebook_executed": true,
+    "whitepaper_4_or_5_content_pages": true,
+    "pdf_cyrillic": true,
+    "v1_pdf_preserved": true,
+    "upstream_commit": true
+  },
+  "whitepaper_sha256": "7ecfbb8e223078f30276365d43da57602b5ec4389f866c931ca9788a814173b1"
+}

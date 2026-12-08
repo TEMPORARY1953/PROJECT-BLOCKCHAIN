@@ -1,0 +1,5 @@
+nominal_probability,spacing_hours,windows,exceedances
+0.01,1,7825,194
+0.01,168,47,2
+0.05,1,7825,524
+0.05,168,47,5

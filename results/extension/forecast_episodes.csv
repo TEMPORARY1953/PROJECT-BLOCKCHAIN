@@ -1,0 +1,2 @@
+policy,opened_utc,closed_utc,days,forecast_14_rate_bps,forecast_30_rate_bps,funding_usdt,execution_cost_usdt,gas_usdt,delta_vs_lending_usdt
+forecast_adaptive,2026-08-24 00:00:00+00:00,2026-09-28 00:00:00+00:00,35.0,40.668767662546585,83.52969899007877,477.9542461176338,302.4625020631173,20.0,-169.36329658328032

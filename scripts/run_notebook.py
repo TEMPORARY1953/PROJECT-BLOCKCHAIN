@@ -31,7 +31,7 @@ class LocalKernelSpecManager(KernelSpecManager):
 
 
 if __name__ == "__main__":
-    path = ROOT / "notebooks/research.ipynb"
+    path = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "notebooks/research.ipynb")
     nb = nbformat.read(path, as_version=4)
     km = KernelManager(
         kernel_name="python3", kernel_spec_manager=LocalKernelSpecManager()

@@ -1,0 +1,13 @@
+{
+  "pdf_sha256": "7ecfbb8e223078f30276365d43da57602b5ec4389f866c931ca9788a814173b1",
+  "visually_reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "renderer": "PyMuPDF 2.2, 1.7x raster",
+  "reviewed_at": "2026-12-08T20:32:07.614183+00:00",
+  "observed": "All five final pages inspected. Cyrillic, equations, axes, tables and references are legible, with no clipping, overlaps or missing glyphs."
+}

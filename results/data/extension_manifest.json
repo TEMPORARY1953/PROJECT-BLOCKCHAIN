@@ -1,0 +1,285 @@
+{
+  "first_bar_close": "2026-01-01T01:00:00+00:00",
+  "last_bar_close": "2026-12-01T00:00:00+00:00",
+  "hours_per_feed": 8016,
+  "funding_events": 1002,
+  "funding_max_offset_seconds": 0.026,
+  "aave_snapshots": 335,
+  "aave_max_block_age_seconds": 1,
+  "market_sha256": "3589a1a8304d639b649b5725f717e62a7df95b337583de9f234858ac77691d8e",
+  "aave_sha256": "a3f8993a2b0e7c33fcdf2066ece38baa1c225bf0f362e7a51fffb592e06583f5",
+  "binance_rest_requests": [
+    {
+      "file": "data/raw_extension/binance/spot/2026-01.json",
+      "url": "https://api.binance.com/api/v3/klines",
+      "month": "2026-01",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "943d5dbb8ebdd463095b64aa0ccbbf701ea8deaf7efbe2bab835a6bb30cd9e75"
+    },
+    {
+      "file": "data/raw_extension/binance/spot/2026-02.json",
+      "url": "https://api.binance.com/api/v3/klines",
+      "month": "2026-02",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "f1f25e4376aff692ec58ea60c47226372f3e2d3a47fbd7b3b0fd3d79f7f0b6f4"
+    },
+    {
+      "file": "data/raw_extension/binance/spot/2026-03.json",
+      "url": "https://api.binance.com/api/v3/klines",
+      "month": "2026-03",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "5b667ab054622de44d8e038d3d30aabd1c3c8799751b4d67b218ecd12f1d2234"
+    },
+    {
+      "file": "data/raw_extension/binance/spot/2026-04.json",
+      "url": "https://api.binance.com/api/v3/klines",
+      "month": "2026-04",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "ece680ec2a6899b87fa76d88a68633cfefc7bbf6554937f8375a9ac059e67604"
+    },
+    {
+      "file": "data/raw_extension/binance/spot/2026-05.json",
+      "url": "https://api.binance.com/api/v3/klines",
+      "month": "2026-05",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "e986fc04920466926e3b0ddc2b02871682c43a5d7e43b150ef47756ad2af693a"
+    },
+    {
+      "file": "data/raw_extension/binance/spot/2026-06.json",
+      "url": "https://api.binance.com/api/v3/klines",
+      "month": "2026-06",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "f753fa43a6c106c01a5d6baca5e88f2b338fd639809b38d091a371aa00d8f6c9"
+    },
+    {
+      "file": "data/raw_extension/binance/spot/2026-07.json",
+      "url": "https://api.binance.com/api/v3/klines",
+      "month": "2026-07",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "fbc2d08a9475840c52561567a3a0fb6e38ade97081f48b764beb90ceb9ce5986"
+    },
+    {
+      "file": "data/raw_extension/binance/spot/2026-08.json",
+      "url": "https://api.binance.com/api/v3/klines",
+      "month": "2026-08",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "6a243c9113f08e216928388cdcdac62291e1f9d4098e4a17fa4c778495e5e591"
+    },
+    {
+      "file": "data/raw_extension/binance/spot/2026-09.json",
+      "url": "https://api.binance.com/api/v3/klines",
+      "month": "2026-09",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "47b0d98178d4fa9456a33969bd8e7da1d3e59bed3ea44baaf88773003858339a"
+    },
+    {
+      "file": "data/raw_extension/binance/spot/2026-10.json",
+      "url": "https://api.binance.com/api/v3/klines",
+      "month": "2026-10",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "1d64e426a51f79f196961c763f4af96cd674cc5e8090d75563a3aeebc4932414"
+    },
+    {
+      "file": "data/raw_extension/binance/spot/2026-11.json",
+      "url": "https://api.binance.com/api/v3/klines",
+      "month": "2026-11",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "a7d872c3f7c912d7c584e6fd6f26dd7920ac5d62482652d3b6e936ccaf6967dc"
+    },
+    {
+      "file": "data/raw_extension/binance/perp/2026-01.json",
+      "url": "https://fapi.binance.com/fapi/v1/klines",
+      "month": "2026-01",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "fb644bbd9b603bdd36ef3eb84509ddde743e9fb1e64486700566941ae13cde3c"
+    },
+    {
+      "file": "data/raw_extension/binance/perp/2026-02.json",
+      "url": "https://fapi.binance.com/fapi/v1/klines",
+      "month": "2026-02",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "1c49aaff257a67b4e15532832494590ba99bf627a85395a46435bcc69af4f8b0"
+    },
+    {
+      "file": "data/raw_extension/binance/perp/2026-03.json",
+      "url": "https://fapi.binance.com/fapi/v1/klines",
+      "month": "2026-03",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "d0bd378dfb8537140d378f876cea66411cc6aff5b85f69a72c33f66bc4ce0b7c"
+    },
+    {
+      "file": "data/raw_extension/binance/perp/2026-04.json",
+      "url": "https://fapi.binance.com/fapi/v1/klines",
+      "month": "2026-04",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "706cead164e6120cbdfd9820ded3d68ac0e4dcfce6df79af7ae6cd5253740088"
+    },
+    {
+      "file": "data/raw_extension/binance/perp/2026-05.json",
+      "url": "https://fapi.binance.com/fapi/v1/klines",
+      "month": "2026-05",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "44fd5b3881eae6ff420f1df050cada11033f8d3304fc6fb2a448e35c84506d79"
+    },
+    {
+      "file": "data/raw_extension/binance/perp/2026-06.json",
+      "url": "https://fapi.binance.com/fapi/v1/klines",
+      "month": "2026-06",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "7eae09c44f5e2c4b5e44167d258ee492edd623a2f62ff405d76e0ae0000b013a"
+    },
+    {
+      "file": "data/raw_extension/binance/perp/2026-07.json",
+      "url": "https://fapi.binance.com/fapi/v1/klines",
+      "month": "2026-07",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "eaaf4b26839d0012825fb300f1ad3aa1dcbd99e57d324a3f658dbc6697804ba2"
+    },
+    {
+      "file": "data/raw_extension/binance/perp/2026-08.json",
+      "url": "https://fapi.binance.com/fapi/v1/klines",
+      "month": "2026-08",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "272979674f9bcb6d2957175870440aae15c1232531e5881bafeac32bf1b40e9f"
+    },
+    {
+      "file": "data/raw_extension/binance/perp/2026-09.json",
+      "url": "https://fapi.binance.com/fapi/v1/klines",
+      "month": "2026-09",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "54d42c2a68db18dfc0d0f4416be1d30e9b0664dd9ed0be42a4ff553bbb9d85da"
+    },
+    {
+      "file": "data/raw_extension/binance/perp/2026-10.json",
+      "url": "https://fapi.binance.com/fapi/v1/klines",
+      "month": "2026-10",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "fc42c37c5938e461803319b892f81631fd1d4ae3a88f16dbf886e17b35473eb5"
+    },
+    {
+      "file": "data/raw_extension/binance/perp/2026-11.json",
+      "url": "https://fapi.binance.com/fapi/v1/klines",
+      "month": "2026-11",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "6d0f12a969c3919f95ba6223956e577d4902fae3b8e68d84f634be8890638cee"
+    },
+    {
+      "file": "data/raw_extension/binance/mark/2026-01.json",
+      "url": "https://fapi.binance.com/fapi/v1/markPriceKlines",
+      "month": "2026-01",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "d43334e14d2ba7acaa051bf5a80693672fc195344b750c355c18be365ff29f77"
+    },
+    {
+      "file": "data/raw_extension/binance/mark/2026-02.json",
+      "url": "https://fapi.binance.com/fapi/v1/markPriceKlines",
+      "month": "2026-02",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "5a76234fbf14d71c5aadd7f77fcaee5fe7dae7bdd72e0f52d25d9e108067b3fc"
+    },
+    {
+      "file": "data/raw_extension/binance/mark/2026-03.json",
+      "url": "https://fapi.binance.com/fapi/v1/markPriceKlines",
+      "month": "2026-03",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "460bc9d812f55567a6a2ba09c3180fa6404ce7d2ce1c00b56193092d14db483a"
+    },
+    {
+      "file": "data/raw_extension/binance/mark/2026-04.json",
+      "url": "https://fapi.binance.com/fapi/v1/markPriceKlines",
+      "month": "2026-04",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "f2ae37b609495a06a5c0e4f652a6480118811a9c2bcdf526ccc8b33846f9d617"
+    },
+    {
+      "file": "data/raw_extension/binance/mark/2026-05.json",
+      "url": "https://fapi.binance.com/fapi/v1/markPriceKlines",
+      "month": "2026-05",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "9225e53844a91260ca51a4184c8b04f52a106e9c63cdb1890b3aa66b16b31150"
+    },
+    {
+      "file": "data/raw_extension/binance/mark/2026-06.json",
+      "url": "https://fapi.binance.com/fapi/v1/markPriceKlines",
+      "month": "2026-06",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "55e0cb7ba9291072367c8dbf859d78688fc9cfe29f605c5b7c82543777485764"
+    },
+    {
+      "file": "data/raw_extension/binance/mark/2026-07.json",
+      "url": "https://fapi.binance.com/fapi/v1/markPriceKlines",
+      "month": "2026-07",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "16b7e70ad98d1f6b34001a842f6d1066cf229ab38b1997ff10b1fbafeec7db5e"
+    },
+    {
+      "file": "data/raw_extension/binance/mark/2026-08.json",
+      "url": "https://fapi.binance.com/fapi/v1/markPriceKlines",
+      "month": "2026-08",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "af1cdd3e4e1c2bb5b3c9a07e6a94ca34d646c06d200e52dcd75856f1a03dae66"
+    },
+    {
+      "file": "data/raw_extension/binance/mark/2026-09.json",
+      "url": "https://fapi.binance.com/fapi/v1/markPriceKlines",
+      "month": "2026-09",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "84e30fec9d9857bb940d3af7e2dd69d9b897182d4c02b216c5ce34d9701f0626"
+    },
+    {
+      "file": "data/raw_extension/binance/mark/2026-10.json",
+      "url": "https://fapi.binance.com/fapi/v1/markPriceKlines",
+      "month": "2026-10",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "6c7b4c1022fa13f7bbb936874d12401cc150d12c2dd4916f907ea72daf23462b"
+    },
+    {
+      "file": "data/raw_extension/binance/mark/2026-11.json",
+      "url": "https://fapi.binance.com/fapi/v1/markPriceKlines",
+      "month": "2026-11",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "sha256": "c50e065ae961073848bee0264862b427ef3b54c38e47cf935f2a370f8b9899a5"
+    },
+    {
+      "file": "data/raw_extension/binance/funding.json",
+      "url": "https://fapi.binance.com/fapi/v1/fundingRate",
+      "start": "2026-01-01",
+      "end_inclusive": "2026-12-01 plus 1999ms boundary buffer",
+      "sha256": "41677d3698af231875f0fa672aadf58fb4d9240e0e947c179a927b0ef1274a7f"
+    }
+  ],
+  "aave_origin": "Aave V3 Ethereum USDT, archive eth_call and Etherscan block lookup"
+}
