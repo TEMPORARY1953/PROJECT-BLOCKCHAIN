@@ -32,12 +32,15 @@ def main():
         if row.get("type") != "response_item" or payload.get("type") != "message":
             continue
         role = payload.get("role")
+        channel = payload.get("channel") or payload.get("phase")
+        if channel == "final_answer":
+            channel = "final"
         if role not in ("user", "assistant"):
             continue
-        if role == "assistant" and payload.get("channel") not in (None, "commentary", "final"):
+        if role == "assistant" and channel not in (None, "commentary", "final"):
             continue
         messages.append(dict(timestamp=row.get("timestamp"), role=role,
-                             channel=payload.get("channel"), content=payload.get("content", [])))
+                             channel=channel, content=payload.get("content", [])))
     exported = ("\n".join(json.dumps(message, ensure_ascii=False) for message in messages) + "\n").encode("utf-8")
     # Refuse export of obvious credential material rather than silently redact.
     if re.search(rb"sk-(?:proj-)?[A-Za-z0-9_-]{32,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----", exported):

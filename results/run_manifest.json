@@ -1,0 +1,15 @@
+{
+  "started_at": "2026-12-08T19:48:58.614727+00:00",
+  "frozen_at": "2026-12-08T19:48:57.378537+00:00",
+  "frozen_sha256": "d0c17f7210e1574741c1ffe2c96de47d9f7ec0d23ddd41727d05b3243e69bbd5",
+  "protocol_sha256": "5d22483ffdd7771893a7bdf78c9d748060e604fadd389408330d5c215ea91c6d",
+  "source_sha256": {
+    "src/basis_project/data.py": "477ed00491a110c72f3e8f7f36eaab9ae15b3311797301d006f0e75b1235e4a0",
+    "src/basis_project/engine.py": "3fe57739500901430d9caed23ea306dc3cd8e33f06e785015db22c75ae24144d",
+    "src/basis_project/__init__.py": "00405c172fa4404666d12d009318b597766db610dc8a4f481353ab3e755e311e"
+  },
+  "test_start": "2025-01-01 00:00:00+00:00",
+  "test_end": "2026-01-01 00:00:00+00:00",
+  "test_rows": 8761,
+  "holdout_used_for_selection": false
+}

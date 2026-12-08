@@ -150,3 +150,45 @@ git diff --check
 **Ограничения:** Blast getLogs за 101 блок получил 400/-32600, один блок доступен; два дополнительных eth_call получили 429 и не повторялись. State-versus-event comparison именно в этих блоках не выполнен, сверка независимых журналов выполнена. Длинные периоды, pagination полноты, upgrades ABI, rate-to-step adapter и время доступности данных требуют дальнейшей отдельной работы. Free DeFiLlama yield endpoints не гарантированы долгосрочно. Полный transcript нужно обновить после финального ответа; при недоступности локального лога — сохранить эту сессию вручную. Исследовательские решения остаются пользователю.
 
 **Следующий этап:** обсуждение направления и отдельное явное разрешение Phase 1; до этого никакой полноценной реализации dataset/baseline. Для завершения текущей проверки решений не требуется. Стратегия, гипотезы и модель не выбраны.
+
+## 08.12.2026: финальный цикл, checkpoint 1
+
+Изучены результаты Phase 0, официальные требования и вебинар. Обновлён AGENTS.md.
+Созданы configs/protocol.json, fetch_data.py, src/basis_project и финансовые тесты.
+Команды: python -m pip install reportlab nbformat nbclient ipykernel;
+python scripts/fetch_data.py aave; python scripts/fetch_data.py binance-rest;
+python -m pytest tests -q. Последняя проверка: 9 passed. Синтетика только в tests.
+Загрузка Aave продолжается с checkpoint на каждый день; ZIP Binance зависает,
+REST доступен. Исторический бэктест ещё не выполнен. Следующее: data quality / EDA.
+
+## 2026-12-08T19:13:10.007033+00:00 — EDA 2023 и финансовая реализация
+
+Binance REST: все три ряда по25560 timestamps, один spot gap отмечен stale/no-fill. EDA2023 выполнен: funding APR7.71%, lending3.81%, отрицательные funding дни8.08%. Сформированы H1/H2; MODEL.md и docs/HYPOTHESES.md сохранены. 15 финансовых тестов passed, pip check чист. Aave archive load продолжается; калибровка и test ещё не запущены.
+
+## 2026-12-08T19:24:42.038641+00:00 — Калибровка завершена, параметры зафиксированы до test
+
+Фактически выполнены39 конфигураций на2024: results/calibration.csv, configs/frozen.json. Среди улучшений выбран carry: L0=3, D=7дней, hurdle=0. Original также выбрал L0=3. Целевой критерий original0.083802, carry0.074813, vol0.072863: на калибровке улучшения уступили baseline. Test2025 ещё не рассчитан; Aave загружает оставшиеся дни2025.
+
+## 2026-12-08T19:38:45.514929+00:00 — Полные данные и независимые исторические эксперименты
+
+Aave1066 native daily snapshots завершены; три Binance feeds25560часов,3195 funding events,816 отсутствующих marks только2023. Max block age13секунд. Test2025 и21 sensitivity runs выполнены: original3.4926%, static4.0221%, lending/carry/vol4.1275%; ликвидаций0. Carry/vol ни разу не открывали basis. Bootstrap95% CI разницы средних годовых доходов [-0.1864;1.3586]п.п., включает0. PDF5страниц и notebook созданы/выполнены, идёт итоговый аудит и чистая установка.
+
+## 2026-12-08T19:50:18.354502+00:00: завершение и критический аудит
+
+Полный цикл выполнен. 25560 timestamps каждого Binance feed,3195 funding events,
+1066 native Aave snapshots. Исправлен неопределённый доход раннего нулевого индекса:
+13 нулевых snapshots; первый positive14.02.2023, первый return15.02.2023. NaN
+сохранены, EDA APR исправлен на3.9645%, calibration/test не изменились.
+Финансовые тесты:19 passed. Аудит:34 checks passed. Чистое окружение
+.venv установлено bootstrap.ps1; полный reproduce.ps1 выполнен. Максимальная
+численная разница метрик:0.0. Повторный аудит данных не изменил параметры.
+Whitepaper5страниц, все страницы отрендерены Poppler и просмотрены. Notebook
+фактически выполнен, ошибок ячеек нет. Release-only сборка работает без raw/API.
+Результат2025: original3.4926%, static4.0221%, lending/carry/vol4.1275%, liquidation0.
+Carry/vol не открывают basis при базовых costs; CI включает0, превосходство
+не доказано. Static max hedge leverage40.98 против5.70 original, несмотря на0liquidation.
+Нулевые tradingcosts активируют carry в43.84%часов; это отдельный сценарий.
+Команды: bootstrap.ps1; reproduce.ps1; make_deliverables.py --release-only;
+run_notebook.py; audit_submission.py; check_secret_values.py; export_transcripts.py.
+Нерешённое: внешние LLM-чаты недоступны; добавить вручную, если использовались.
+Текущий transcript дополняется после final. Push/публикация/LMS не выполнялись.

@@ -73,4 +73,5 @@ Desktop.ini
 ~$*
 
 # Keep notebooks, small evidence/results, dependency locks and LLM transcripts.
+!/results/data/*.csv.gz
 # No blanket ignore for *.csv, *.ipynb, *.json, *.md, *.txt or llm_transcripts/.

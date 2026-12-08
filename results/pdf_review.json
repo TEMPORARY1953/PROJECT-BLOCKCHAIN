@@ -1,0 +1,13 @@
+{
+  "pdf_sha256": "2161cb75b7397c65f780171b66b40ad41bf1c03b278464c4201e59495bea21de",
+  "visually_reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "renderer": "Poppler pdftoppm, scale-to1600 PNG",
+  "reviewed_at": "2026-12-08T19:50:17.742584+00:00",
+  "observed": "All five pages inspected; Cyrillic, equations, tables, plots and references legible; no clipping/overlap/missing glyphs after symbol correction."
+}

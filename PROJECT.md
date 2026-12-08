@@ -185,12 +185,12 @@ https://arxiv.org/html/2411.12375v2
 
 ## Current research decisions
 
-Selected strategy: NOT SELECTED.
+Selected strategy: Spot-Perpetual Basis Trading, BTCUSDT Binance + Aave V3 Ethereum USDT.
 
-Research hypothesis: NOT FORMULATED.
+Research hypotheses: lagged funding/lending allocation and volatility-constrained leverage; docs/HYPOTHESES.md.
 
-Mathematical model: NOT DEVELOPED.
+Mathematical model: MODEL.md. Пользователь разрешил научные решения и все переходы 08.12.2026.
 
-Data sources: NOT SELECTED.
+Data sources: Binance public REST; Aave native Ethereum archive state; Etherscan V2 block lookup.
 
-Historical period: NOT SELECTED.
+Historical period: 2023-02–2025-12; EDA2023, calibration2024, test2025.

@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-06T11:05:31.399034+00:00",
+  "checked_at_utc": "2026-12-08T19:24:12.919255+00:00",
   "scope": "Git tracked + untracked nonignored files; all reachable refs, unique blobs; PDF text/metadata and DOCX XML included",
   "limitations": "Regex heuristics, not proof of absence. Ignores caches/dependencies, unreachable objects, reflogs and external sessions. Transcript originals are retained. Git author metadata is normal provenance and not included.",
-  "files_scanned": 72,
-  "commits_scanned": 1,
-  "history_blobs_scanned": 57,
+  "files_scanned": 113,
+  "commits_scanned": 3,
+  "history_blobs_scanned": 111,
   "current_findings": [
     {
       "path": "llm_transcripts/phase0-01a24ac9-b6c1-7d53-8f21-8506bcf97195.jsonl",
@@ -22,6 +22,35 @@
     },
     {
       "path": "llm_transcripts/phase0-01a24afb-bfba-7562-b942-e217a0ce72e5.jsonl",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 13,
+          "lines": [
+            1,
+            10
+          ],
+          "severity": "review_privacy"
+        }
+      ]
+    },
+    {
+      "path": "llm_transcripts/phase0-01a24b4d-7654-7481-9582-80aba83af35b.jsonl",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 10,
+          "lines": [
+            1,
+            2,
+            9
+          ],
+          "severity": "review_privacy"
+        }
+      ]
+    },
+    {
+      "path": "llm_transcripts/phase0-01a256fe-3ac6-7e80-aa3d-3e02296733f1.jsonl",
       "findings": [
         {
           "category": "local_profile_path",
@@ -61,6 +90,83 @@
     }
   ],
   "history_findings": [
+    {
+      "path": "llm_transcripts/phase0-01a24ac9-b6c1-7d53-8f21-8506bcf97195.jsonl",
+      "blob": "791c203e03d0a4974ae2ceaca928cae205e1c9d3",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 9,
+          "lines": [
+            1,
+            11
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "llm_transcripts/phase0-01a24afb-bfba-7562-b942-e217a0ce72e5.jsonl",
+      "blob": "637d1ac2b8ad83d48a8a8624650786de819405da",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 8,
+          "lines": [
+            1
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "llm_transcripts/phase0-01a24b4d-7654-7481-9582-80aba83af35b.jsonl",
+      "blob": "adaea59675cb28d7297533487ed3545ea20e4eef",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 9,
+          "lines": [
+            1,
+            2
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "materials/project_blockchain.pdf",
+      "blob": "40d0939837a63fa625a812f103f160279d47884a",
+      "findings": [
+        {
+          "category": "ipv4",
+          "count": 1,
+          "lines": [
+            1
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
+    {
+      "path": "scripts/phase0/audit_repository_privacy.py",
+      "blob": "aad75e3710d6a041146dcaabc5667f6f4fc37d51",
+      "findings": [
+        {
+          "category": "local_profile_path",
+          "count": 1,
+          "lines": [
+            23
+          ],
+          "severity": "review_privacy"
+        }
+      ],
+      "status": "scanned"
+    },
     {
       "path": "docs/evidence/VALIDATION.md",
       "blob": "95ef180c5ce9157d2eabd00479e921568d8e748e",
@@ -296,36 +402,37 @@
         }
       ],
       "status": "scanned"
-    },
-    {
-      "path": "materials/project_blockchain.pdf",
-      "blob": "40d0939837a63fa625a812f103f160279d47884a",
-      "findings": [
-        {
-          "category": "ipv4",
-          "count": 1,
-          "lines": [
-            1
-          ],
-          "severity": "review_privacy"
-        }
-      ],
-      "status": "scanned"
     }
   ],
-  "skipped": [],
+  "skipped": [
+    {
+      "path": "results/figures/exploration.png",
+      "reason": "binary_not_scanned"
+    }
+  ],
   "file_sha256": {
-    ".gitignore": "a401b564879f84e219ba2e9a4fa50a898bfbb4bbd3aa0f3d744560b496d561fb",
-    "AGENTS.md": "f12a9d778a666dcf815bfc65cc3439db273e9924c43173501e97789e5acdde54",
-    "DECISIONS.md": "c44278049ed34b463da7c85b5170672b855fe3424a74fe210c0caf78e05e78a1",
-    "PLAN.md": "544dd14f7048da354e77d189a4e85db3cc377ce27b15dca74aba5c758902315c",
-    "PROGRESS.md": "3b6c551552d416b3332b6f9995e6be5b4539652e010b8f552d711d81e0c596b7",
-    "PROJECT.md": "6853d2304c6e55293451ab1af56046d34e07b480fcbfa59102e7569b76cd3b2a",
+    ".gitignore": "d965fd45d3da0c80dd7a4e0510236faca9db5b186d926191a97affaa585bfa70",
+    "AGENTS.md": "39726e789c60d0bd91024acd08ea936b0a730c8b90739d3d8b9c11b24655c572",
+    "DECISIONS.md": "32065e89ed0c86ad02e33b4d04635784326469e38a36dd2b48fb121f22b701d4",
+    "DEFENSE.md": "608bfe8316d3b799ecd51ce95681e1af328c8692055018e97740601bd1852b64",
+    "MODEL.md": "f87aa4d04d50e66deea6b8d15402207cd8b2f227e9838d21a4f25e38cdce20d7",
+    "PLAN.md": "2b0caebbce3808117825ae2e89b4d7e9d08a92d9948772c8135f96a9bd776d57",
+    "PROGRESS.md": "49a9ab168b97e38bd7286197ec21ea81c5c9cf66a89bd9ff3f9bfcd6d6e9623b",
+    "PROJECT.md": "80ec4744a8c85e697315c36eae5c0a489feaf2a437d68b40c2623a08124127d7",
+    "README.md": "ef4b3bbce5b2d5024da5628da76a1f403d845904253e49aad22af277962277cb",
+    "configs/frozen.json": "742237e43e7ff977d43603fbd060bc41caf37110152b134ad0c8b5f7cfbb4f15",
+    "configs/protocol.json": "5d22483ffdd7771893a7bdf78c9d748060e604fadd389408330d5c215ea91c6d",
+    "data/README.md": "0a0da335a7d1b4c4fda87a3496a517d147da8fa88be7b1ca31b5e1533370b483",
     "docs/ARCHITECTURE_MAP.md": "108440f10ec0d30bdb1dcacb23d162f95800cd8ea968802a6a9d65e0c000c3b6",
-    "docs/DATA_AVAILABILITY.md": "28202a8a4667b0f2206e7ca68d861070f7a639ea5be2ae7e1c09de2156c99443",
-    "docs/ENVIRONMENT_REVIEW.md": "460d68a8d06653c1f511ab05219be275709fa5c81feb9046c393213e76e36a2c",
+    "docs/DATA_AVAILABILITY.md": "fba6546200c8b2e886bf061da17681fece9e6a2122302212f55f3bd2f1f81e11",
+    "docs/ENVIRONMENT_REVIEW.md": "d027ad1401dfeebd5899908da437c14ddcf36f9e28dd92cccb20d86af16a7afa",
     "docs/FRACTAL_REVIEW.md": "1e9a0a3958284c6c6abf9519e5e9fb5c91a9c50fc7e3ca7ebf9c0268c0a8b218",
+    "docs/HYPOTHESES.md": "8ff1a9fb00ac6162448031dcba500c9b0326695cdc398acd49e5a41e7e2b7b84",
+    "docs/LENDING_DATA_ACCESS.md": "e20ce8eb4ca6de7c06f1c81dd4fc87ec2ab04d589fe09ccb6bb7b65ae8cc9123",
+    "docs/LITERATURE.md": "11e6758b3762fc78df58b6687fd288f89034dde5f03aa282ccfe63b05fcf16b3",
     "docs/PHASE0_SUMMARY.md": "87b9821737c6dc2880df321cfe9691e5da398c27da061f48b383c3658d2d906b",
+    "docs/PLAN_PHASE0_ARCHIVE.md": "45504bdf08c7e553e8ac1a1ffab766ddafa4208aa4d019471bebde76b177b3af",
+    "docs/PROJECT_PHASE0_ARCHIVE.md": "6853d2304c6e55293451ab1af56046d34e07b480fcbfa59102e7569b76cd3b2a",
     "docs/REPOSITORY_PRIVACY.md": "b976ca79bd0ce035413b10c26d44f59890d9d6666138d1adc0ab14c8f88110b0",
     "docs/REQUIREMENTS_ANALYSIS.md": "f1410e73bb3c110800fc45bbd94aedbfb6a66f70428e393a3c186262bf4af2a3",
     "docs/STRATEGY_COMPARISON.md": "ea7fb1368e653b003c20e13ca7ae07a82158b0ac3fddc8255b78dde3086562bc",
@@ -351,6 +458,8 @@
     "docs/evidence/gitnexus_bootstrap.log": "c02657bbec1ba1c36014ee47a9ad8b8c2ae77f71584f8e751bc0a7820eb773a0",
     "docs/evidence/gitnexus_retry.log": "5878d40c9514dcd58b3fa1ad1c0595cbfb8653f5291c5f3ff8121d9597ab79cd",
     "docs/evidence/install.log": "a3e7763a338d342f4aed81843ad983a38126cb3f2eb8fb2304c09ce8af5bdd8d",
+    "docs/evidence/lending_access_checks.json": "6a7575c282c2a98f66a8ed8673d05977d6eda0cfc2a23c37d7b8f0e38635cf14",
+    "docs/evidence/lending_access_probe.json": "06e6db339be5b0ccf1c533a4cdf02e46cdd986a1760f34955cf4b2583c364def",
     "docs/evidence/loader_smoke.json": "5229baeac22cab61579f6bfb24f5a2421dabc0b06a5073afe8e1201c32c42eca",
     "docs/evidence/loader_smoke.log": "ada1ac33398021abe9f66e67401877854b3bd371826db524be79c0c071108820",
     "docs/evidence/pip_check.log": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
@@ -362,29 +471,57 @@
     "docs/evidence/validation_runs.json": "ea525b52484c319af0881ba24aba3fe058e0196a83b9813e4d3b1de018fd6242",
     "docs/evidence/webinar_after_30min.metadata.json": "95ee5874e0362c67b86e0f5eefafcf66978b9e63e5086db802b1060b65c6a9e6",
     "docs/evidence/webinar_after_30min.txt": "ded313a713664d082bae763b910de4760ce108d088a0c11925be4527fdd26b94",
-    "llm_transcripts/README.md": "875477f7e06a60168f20dab679e8c3374141db1bc92e78c534f0de3dca7bcaef",
-    "llm_transcripts/phase0-01a24ac9-b6c1-7d53-8f21-8506bcf97195.jsonl": "e2f0821e1e07ad0694bb440f210e6ea70eeecd0845c0da5db149eabbcd468443",
-    "llm_transcripts/phase0-01a24ac9-b6c1-7d53-8f21-8506bcf97195.metadata.json": "a215973b9cfa69ee802a9657cae0d8568e054c2f048eae54a4a3f2e5e1a6f1b1",
-    "llm_transcripts/phase0-01a24afb-bfba-7562-b942-e217a0ce72e5.jsonl": "52a14088fffde20aef58935e7fa1b85ed199c7275c1d93fcd1098c2056a97f97",
-    "llm_transcripts/phase0-01a24afb-bfba-7562-b942-e217a0ce72e5.metadata.json": "af17833487d3cb4ed97985f5a4b492a483eddd2f55bdcaf6460add8ae57e379c",
+    "llm_transcripts/README.md": "c3766444f64897c6bfe2e17a6aa3de56613179de64e09c3a864f1ba7657caad0",
+    "llm_transcripts/phase0-01a24ac9-b6c1-7d53-8f21-8506bcf97195.jsonl": "7461e6aadb383f6a756fac72305d65462ddc5b7b72e1677a05265047facbadec",
+    "llm_transcripts/phase0-01a24ac9-b6c1-7d53-8f21-8506bcf97195.metadata.json": "9bd833c0bfcfe615d1aae99a5cee03b2a79351d03c512e8a9dd897d172ad689c",
+    "llm_transcripts/phase0-01a24afb-bfba-7562-b942-e217a0ce72e5.jsonl": "c9ca3d6445a3e7cf4ac74413650969b8cf5b51cc13f51438a41b7ac1d6864bf1",
+    "llm_transcripts/phase0-01a24afb-bfba-7562-b942-e217a0ce72e5.metadata.json": "20eb3ef4e5d04969ce61203d1575d73f3223f99b3d81e7e803c780ef488ccb22",
+    "llm_transcripts/phase0-01a24b4d-7654-7481-9582-80aba83af35b.jsonl": "e2987c2112774d7ceb198eedd1747c386fcdffca67e4d7f771aa160c2c997c29",
+    "llm_transcripts/phase0-01a24b4d-7654-7481-9582-80aba83af35b.metadata.json": "43463c086a5095c1e5b7e556c34fabb95dd64ad30e2dff6d278acaa4ee5b1f5d",
+    "llm_transcripts/phase0-01a256fe-3ac6-7e80-aa3d-3e02296733f1.jsonl": "3be3d08e46ad168908c08a000157d1787b91ce2c5f283f06e976c14c1536b6f9",
+    "llm_transcripts/phase0-01a256fe-3ac6-7e80-aa3d-3e02296733f1.metadata.json": "80f8dfd445ed45a9abed9567eb9cf426847d2f80dfc5b30f125f2152aee7c7fc",
     "materials/project_blockchain.pdf": "2d57b69c6ccadda04392eb3bd8caebc40fbadbdc53442d7a0729c40e594315da",
     "materials/webinar.docx": "a3bdc513b7dbdb47bfe870d856aa9a7868f9411281e460255f338681cabff4ae",
-    "requirements-phase0.lock.txt": "82a0420dffeb4c742012e3b117f14538c39bc07c738ff14887392ba0779097f0",
+    "requirements-phase0.lock.txt": "2f712c09b21d7cb911de97139f20d3b50713349cb78e6d9a6285189d932ad07f",
+    "requirements.lock.txt": "6b703511b682a908dacab94097d1fc8a8b1d048f3377ff4a8a7eb032f4bf8f6a",
+    "results/calibration.csv": "affeac9cf4ed7e0efd739a231f68c3881b90d9a86998a69eb74542523cbd885b",
+    "results/eda.json": "1bd4ce85121d52ea104be251fbd0d2c06a8cf426a9126ee7acf70a4fc88d2082",
+    "results/environment.json": "c41e7695426a7a9d19150c8457b8df4d6673d79b563eeb31d66deefa9751f512",
+    "results/figures/exploration.png": "e09cecc123990491d46c493427981659855ba86bfec679955e33427d315df8c8",
+    "scripts/audit_submission.py": "d78a5cc8eefd1f6a7f91b41b8b619cda8909a588d24f90bfb216de0e1b6686b4",
+    "scripts/bootstrap.ps1": "dcebbd34613cd3598325e2d3d6c87b0631c36b2c015fa0c03d1779e6534fb7fc",
+    "scripts/capture_environment.py": "e1b0488f8e964e569a8f6913e88a193c0b7adfa2fbf98bb6cd29bc5764f48802",
+    "scripts/checkpoint.py": "ef8693eeb9d9a4cb5f51b4d47a74c44101f8f10b26807bd70e5a94ebe06c8ac7",
+    "scripts/export_transcripts.py": "b46448725bad45c1061192772489bacf2f42c58b58a5942c5d4b71ed11bc0d83",
+    "scripts/fetch_data.py": "dfb84120ff561125a09e87d93d16eedf4bb710b2835f751f8b9c5ed78a33a4f0",
+    "scripts/make_deliverables.py": "ae932f488648e3c513dbfca8147ecd152e2d500dc39e6e8973c3fa230b7c36d1",
     "scripts/phase0/audit_dependencies.py": "5c84d6e34e78c85c1b3f689ed512d985c1fc87a5bbff0087a81164d16a9c84a4",
     "scripts/phase0/audit_documentation.py": "78f67565f5eaa926a9a85f2bc892e7acc050f8984121daac18326402f005a5d0",
     "scripts/phase0/audit_examples.py": "3c1234c49cc079239b2ff508aa43693b55bd8cc11ea7eb0aac212522636f2ad2",
     "scripts/phase0/audit_repository_privacy.py": "ef2ff7d6b603866ad2db9024c6d477b0215dc2c4801226050e81dab960fad2d0",
     "scripts/phase0/capture_evidence.py": "0c200c201f3675628030e35291af025f22d82f7dbe5dc4c494a5732b0f03a0fc",
     "scripts/phase0/check_finalization.py": "d132553a23c923ba3289d43b30fefd3463685c463974d9109f09d7a0891b1f07",
+    "scripts/phase0/check_lending_access.py": "97ebf2b6c6996d8ed6041c27902b04d23e3b9781b569884072c57451cdce8d72",
     "scripts/phase0/check_loaders.py": "6459c2029dbe56f67d8ac107c17ebad470029e684597371afeb87acbf5a49116",
-    "scripts/phase0/export_session.py": "981fbadc378a83e1f5f69ebf6d78ff0f15ee37c3adfe461f53831e8f7d91496a",
+    "scripts/phase0/export_session.py": "1b1870a943fa9df025e48f563dbc6fcd11c2958897b493e1597dcf806629c4dc",
     "scripts/phase0/extract_webinar.py": "5e060cb8b3a200f7456bb91b6bb50092ed14cd547bad1c77870496ae77372e64",
     "scripts/phase0/privacy_utils.py": "82241ea1397fd60ce60d53843c46d332cc40e6edf6ef80afbf8d573764915914",
     "scripts/phase0/probe_architecture.py": "27a402a6613bd55812807f24bfc393ded2b87e528b05620980e710ca4d4761cc",
     "scripts/phase0/probe_followup.py": "17e967c5f37ccbe89a4ed03ff7aa91ac7d2c6884b8d44dab82905325c0ae228d",
+    "scripts/phase0/probe_lending_access.py": "c8f9f2ba8ac6593ef999b20662a0f80d73b3a80f1253c5f425b70f0cfa6bb958",
     "scripts/phase0/probe_public_data.py": "9faffdb45c6c1d1c00167151321320f9f722442d23f57a4485a4a04778f77ac9",
     "scripts/phase0/run_architecture_checks.py": "3a7a5e28dd17dbd1cb87fb01b4884ca9c9bec2da81a101b0eaffd4f86226260a",
     "scripts/phase0/run_validation.py": "96e63d3b8b7ca0870939f960c24aab6d46a2669a6242fb6dcb96dc16e8c455ca",
-    "scripts/phase0/sanitize_phase0_evidence.py": "921367b1fd3c91883c2d79a954f4d5c589400fd2ff14a50f0f050bff1b3010b4"
+    "scripts/phase0/sanitize_phase0_evidence.py": "921367b1fd3c91883c2d79a954f4d5c589400fd2ff14a50f0f050bff1b3010b4",
+    "scripts/reproduce.ps1": "6a51d03290cf600698e2f6c8f02bd4a481d48cb6ae90ad3595a58e38929e8beb",
+    "scripts/research.py": "90d7824601525c3417b63b44fbe1c87f3157db30c7a733a010d9a1c306d8cb8e",
+    "scripts/restore_data.py": "935216998c6a5eb30a9561619af66fcc2fe52c43dcf29d50f407eb274d77279f",
+    "scripts/run_notebook.py": "175abbf6399ca4ea8001f5588d99cb75060d90bdedb81813acb6040caf0dddb3",
+    "src/basis_project/__init__.py": "00405c172fa4404666d12d009318b597766db610dc8a4f481353ab3e755e311e",
+    "src/basis_project/data.py": "7700b29e215b0c6763745de0ba9e81af95baa2e115f9e3b07caea1f34bd1f0f4",
+    "src/basis_project/engine.py": "8d622336d217a751c36f5dd0683538e2908d34f39fc9089f10a6f8f09304174f",
+    "tests/conftest.py": "8c75b617726556b77f7765ea7fb2d37a0203fddb8c336687122f0030b78f3bf9",
+    "tests/test_finance.py": "264f79fc3be017d2f7dc260ac8b930ecb6948e672e051c051677077ab2dc02e6",
+    "tests/test_protocol.py": "2e0f5dabc246e15e704b757fafb40576fea087c25e8a1efa7476a940050ac811"
   }
 }

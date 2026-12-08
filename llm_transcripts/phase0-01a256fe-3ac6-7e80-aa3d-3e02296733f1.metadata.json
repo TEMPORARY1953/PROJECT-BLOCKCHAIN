@@ -1,0 +1,13 @@
+{
+  "session_id": "01a256fe-3ac6-7e80-aa3d-3e02296733f1",
+  "source_filename": "rollout-2026-12-08T21-50-31-01a256fe-3ac6-7e80-aa3d-3e02296733f1.jsonl",
+  "copied_at_utc": "2026-12-08T19:53:09.191012+00:00",
+  "last_event_utc": "2026-12-08T19:53:07.611Z",
+  "source_event_count": 1033,
+  "message_count": 19,
+  "sha256": "79d1dd5f88e996b22b4dae2ddf15283a05bf908eb61ca4d2cdadf41cb8fc3a63",
+  "bytes": 33644,
+  "scope": "Complete user/assistant message contents; no internal instructions, reasoning or tool telemetry",
+  "last_message_is_final": true,
+  "status": "Available conversation at snapshot time; only messages already written to the source are included"
+}

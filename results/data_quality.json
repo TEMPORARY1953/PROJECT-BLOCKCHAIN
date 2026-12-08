@@ -1,0 +1,22 @@
+{
+  "bar_rows_per_feed": 25560,
+  "funding_events": 3195,
+  "funding_marks_missing_2023_only": 816,
+  "aave_daily_observations": 1066,
+  "aave_first_positive_index": "2023-02-14 00:00:00+00:00",
+  "aave_first_valid_daily_return": "2023-02-15 00:00:00+00:00",
+  "aave_zero_index_snapshots": 13,
+  "start": "2023-02-01 01:00:00+00:00",
+  "end": "2026-01-01 00:00:00+00:00",
+  "duplicates": 0,
+  "stale_spot_hours": [
+    "2023-03-24 14:00:00+00:00"
+  ],
+  "missing_mark_perp_bars": 0,
+  "missing_funding_events": 0,
+  "max_settlement_offset_seconds": 0.029,
+  "aave_max_block_age_seconds": 13,
+  "signal_warmup_hours": 2161,
+  "sha256_processed": "3c926ae4d44899b6544d160faf909fae7cbc59c38003bde09aad2f4e3804303d",
+  "timing": "bar closes at index; decision funding rolling sum shifted 1h; Aave APR delayed 1d; actual index return only accounting"
+}

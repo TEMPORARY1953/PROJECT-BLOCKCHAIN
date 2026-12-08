@@ -1,0 +1,9 @@
+{
+  "fresh_venv": ".venv",
+  "bootstrap_completed": true,
+  "full_pipeline_replayed": true,
+  "max_numeric_metric_difference": 0.0,
+  "same_selected_parameters_after_data_quality_audit": true,
+  "checks_passed": 34,
+  "known_limits": "Windows CPython3.12.14; external LLM transcripts remain manual if used."
+}

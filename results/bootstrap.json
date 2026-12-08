@@ -1,0 +1,12 @@
+{
+  "comparison": "carry minus matched_original",
+  "block_days": 14,
+  "replicates": 5000,
+  "seed": 20261208,
+  "annual_mean_return_diff": 0.006112433877683676,
+  "ci95": [
+    -0.0018642878324897968,
+    0.013585678827968442
+  ],
+  "interpretation": "Descriptive paired interval; one market/year, candidate multiplicity not adjusted."
+}

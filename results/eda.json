@@ -1,0 +1,13 @@
+{
+  "period": "2023-02 to 2023-12 only",
+  "hours": 8015,
+  "funding_apr_mean": 0.07710540853293413,
+  "negative_funding_day_share": 0.08083832335329341,
+  "basis_mean_bps": -2.432476327652546,
+  "basis_1pct_bps": -6.551361910526287,
+  "basis_99pct_bps": 9.68496360383366,
+  "funding_daily_lag1_corr": 0.8221953101214815,
+  "lending_apr_mean": 0.039644683634460325,
+  "volatility_min": 0.22095164553003138,
+  "volatility_max": 0.6660201608733468
+}
